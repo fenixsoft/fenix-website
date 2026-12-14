@@ -309,7 +309,9 @@ p,li,dd,dt,td,th,h1,h2,h3,h4,h5{letter-spacing:0}
   footer .top{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:900px){
-  nav.main{display:none;position:fixed;inset:64px 0 0;background:#fff;flex-direction:column;padding:1.2rem clamp(2.5rem,7vw,11rem);gap:.4rem;border-bottom:1px solid var(--color-line)}
+  /* 页头带 backdrop-filter，会成为 fixed 后代的包含块（菜单被压进 65px 的页头里、链接溢出白底）；
+     改为相对页头绝对定位，挂在其正下方并撑满剩余视口（dvh 跟随移动端地址栏伸缩），矮屏可滚动 */
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;height:calc(100vh - 100%);height:calc(100dvh - 100%);overflow:auto;background:#fff;flex-direction:column;padding:1.2rem clamp(2.5rem,7vw,11rem);gap:.4rem;border-bottom:1px solid var(--color-line)}
   nav.main.open{display:flex}
   nav.main a{font-size:1.05rem;padding:.8rem 0;border-bottom:1px solid var(--color-paper-2)}
   .burger{display:block;margin-left:auto}
