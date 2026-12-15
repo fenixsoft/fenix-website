@@ -85,7 +85,7 @@ article ul,article ol{margin:.7rem 0 .7rem 1.5rem}
 article li{margin:.3rem 0;color:var(--ink-2)}
 article a{color:var(--blue);border-bottom:1px solid var(--line-2)}
 article a:hover{border-color:var(--blue)}
-article code{font-family:var(--font-mono);font-size:.86em;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:.06em .35em}
+article code{font-family:var(--font-mono);font-size:.86em;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:.06em .35em;overflow-wrap:anywhere}
 article pre{background:#0f172a;color:#e2e8f0;border-radius:var(--radius,2px);padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.65;margin:1rem 0}
 article pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
 article blockquote{margin:1rem 0;padding:.5rem 1rem;border-left:2px solid var(--line-2);color:var(--muted);background:var(--paper)}
