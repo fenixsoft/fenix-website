@@ -317,7 +317,14 @@ p,li,dd,dt,td,th,h1,h2,h3,h4,h5{letter-spacing:0}
   nav.main.open{display:flex}
   nav.main a{font-size:1.05rem;padding:.8rem 0;border-bottom:1px solid var(--color-paper-2)}
   .burger{display:block;margin-left:auto}
-  .lang{display:none}
+  /* 移动端恢复中英切换：title bar 高度与品牌标（logo/锁标）各缩 20%（64→51.2px）腾出空间；PC 端不受影响 */
+  .site .bar{height:51.2px;gap:1rem}
+  header.site .brand .logo-mark{width:26px;height:26px}
+  .brand .logo-lockup{width:139px}
+  .hact{gap:.9rem}
+  .lang{display:inline-flex}
+  /* hero 动图的 20px 右移是 PC 双栏对齐微调，移动端单栏下去掉避免偏右出界 */
+  .hero-art{transform:none}
   .hero .grid,.split,.shead{grid-template-columns:minmax(0,1fr)}
   .shead{gap:.9rem}
   .hero .grid>*,.split>*,.shead>*{min-width:0}
