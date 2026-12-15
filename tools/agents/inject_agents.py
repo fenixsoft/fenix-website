@@ -68,6 +68,8 @@ PROMPT_CSS = '''
 .apm-head .spacer{flex:1}
 .apm-close{border:1px solid var(--color-line);border-radius:var(--radius);padding:.4rem .7rem;font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--color-muted-ink);background:#fff}
 .apm-close:hover{border-color:var(--color-ink);color:var(--color-ink)}
+.apm-acts{display:flex;align-items:center;gap:.5rem;flex:none}
+.apm-esc{white-space:pre}
 .apm-src{font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--color-muted-ink);border:1px solid var(--color-line);border-radius:var(--radius);padding:.4rem .7rem;background:#fff;text-decoration:none}
 .apm-src:hover{border-color:var(--color-blue);color:var(--color-blue)}
 .apm-body .apm-loading{color:var(--color-muted-ink);font-family:var(--font-mono);font-size:13px}
@@ -88,6 +90,15 @@ PROMPT_CSS = '''
 .apm-body th,.apm-body td{border:1px solid var(--color-line);padding:.35em .6em;text-align:left;vertical-align:top}
 .apm-body th{background:var(--color-paper);font-weight:600}
 .apm-foot{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 1.3rem;border-top:1px solid var(--color-line);font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--color-muted-ink-2)}
+@media (max-width:900px){
+  /* 移动端：弹窗满屏（dvh 跟随地址栏），GitHub 与关闭按钮固定同行，无 ESC 键故隐藏 ESC 提示；PC 端不受影响 */
+  .apm{padding:0}
+  .apm-box{width:100vw;height:100vh;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+  .apm-head{flex-wrap:wrap;row-gap:.5rem}
+  .apm-head>div{min-width:0}
+  .apm-acts{margin-left:auto}
+  .apm-esc{display:none}
+}
 @media (max-width:640px){.apm-head{flex-wrap:wrap}.apm-head .spacer{display:none}}
 '''
 
@@ -236,8 +247,7 @@ MODAL_HTML = '''<!-- agent prompt modal -->
         <h3 id="apm-title"></h3>
       </div>
       <span class="spacer"></span>
-      <a class="apm-src" href="#" target="_blank" rel="noopener">GitHub</a>
-      <button class="apm-close" type="button" data-i18n="agents.close">关闭 ESC</button>
+      <span class="apm-acts"><a class="apm-src" href="#" target="_blank" rel="noopener">GitHub</a><button class="apm-close" type="button"><span data-i18n="agents.close">关闭</span><span class="apm-esc"> ESC</span></button></span>
     </div>
     <div class="apm-body"></div>
     <div class="apm-foot"><span data-i18n="agents.source">来自 fenixd 仓库 agents/ 目录</span><span class="apm-lines"></span></div>
@@ -318,8 +328,8 @@ def inject(html: str, agents: list[dict], source_base: str,
         raise SystemExit("inject_agents: modal/data tag count drift")
     if html.count('/* ---- agent prompt modal ---- */') != 1:
         raise SystemExit("inject_agents: modal CSS count != 1")
-    if html.count('.apm{position:fixed') != 1 or html.count('.apm-box{') != 1:
-        raise SystemExit("inject_agents: modal CSS duplicated (%d / %d)" % (html.count('.apm{position:fixed'), html.count('.apm-box{')))
+    if html.count('.apm{position:fixed') != 1 or html.count('.apm-foot{') != 1:
+        raise SystemExit("inject_agents: modal CSS duplicated (%d / %d)" % (html.count('.apm{position:fixed'), html.count('.apm-foot{')))
     if html.count("/* ============ agent prompt modal ============ */") != 1:
         raise SystemExit("inject_agents: modal JS count != 1")
     return html
@@ -338,11 +348,11 @@ def inject_i18n(html: str, n_agents: int | None = None) -> str:
         n_agents = int(m.group(1)) if m else html.count('data-agent-slug=')
     zh_num = _NUM_ZH.get(n_agents, str(n_agents))
     en_num = {16: "Sixteen", 17: "Seventeen"}.get(n_agents, str(n_agents))
-    d["zh"].update({"agents.view": "查看提示词 →", "agents.close": "关闭 ESC",
+    d["zh"].update({"agents.view": "查看提示词 →", "agents.close": "关闭",
                     "agents.source": "来自 fenixd 仓库 agents/ 目录",
                     "p3.stmt": zh_num + "类命名角色，各自锚定一个阶段。",
                     "p3.lede": "从方案评审到知识蒸馏，各就其位。Agent 之间通过文件交接工作，而不是聊天记录；角色清单随仓库演进持续扩展。点击卡片查看该角色的系统提示词。"})
-    d["en"].update({"agents.view": "View prompt →", "agents.close": "Close ESC",
+    d["en"].update({"agents.view": "View prompt →", "agents.close": "Close",
                     "agents.source": "From the fenixd repository agents/ directory",
                     "p3.stmt": en_num + " named roles, each anchored to a phase.",
                     "p3.lede": "From spec review to knowledge distillation, each in place. Agents hand work off through files, not chat history; the roster keeps growing with the repository. Click a card to read that role's system prompt."})
