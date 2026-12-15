@@ -51,6 +51,8 @@ nav.main a[aria-current]::after{content:"";position:absolute;left:0;right:0;bott
 .hact{display:flex;align-items:center;gap:1.1rem}
 .gh{display:inline-flex;color:var(--muted)}
 .burger{display:none}
+/* 帮助页无 i18n 引擎（仅中文单份渲染），语言切换按钮为无效控件，整体隐藏 */
+.lang{display:none}
 
 /* ---------- 布局：左侧导航 + 正文 ---------- */
 .shell{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr) var(--rail-w);gap:clamp(1.5rem,3vw,3rem);
@@ -121,7 +123,9 @@ pre.mermaid.mm-err{background:var(--paper);border:1px solid var(--line);padding:
   nav.main{display:none}
   .burger{display:block;margin-left:auto}
   .shell{grid-template-columns:minmax(0,1fr);gap:1rem}
-  nav.side{position:static;max-height:none;border:1px solid var(--line);background:var(--paper);padding:.75rem .9rem;margin-bottom:.5rem}
+  /* 文档目录盒默认隐藏，burger 按钮开合（避免长文页顶部常驻目录） */
+  nav.side{display:none}
+  nav.side.open{display:block;position:static;max-height:none;border:1px solid var(--line);background:var(--paper);padding:.75rem .9rem;margin-bottom:.5rem}
   nav.side ul{display:none}
   nav.side.open ul{display:block}
   nav.side .top{display:none}
