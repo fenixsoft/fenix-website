@@ -129,6 +129,11 @@ pre.mermaid.mm-err{background:var(--paper);border:1px solid var(--line);padding:
   nav.side ul{display:none}
   nav.side.open ul{display:block}
   nav.side .top{display:none}
+  /* 与主页面移动端页头统一：bar 高度与品牌标各缩 20%，左右边距 12px，动作区贴右 */
+  header.site .bar{height:51.2px;gap:1rem;width:calc(100% - 24px)}
+  header.site .brand .logo-mark{width:26px;height:26px}
+  .brand .logo-lockup{width:139px;height:auto}
+  .hact{gap:.9rem;margin-left:auto}
   article{max-width:none}
 }
 @media (max-width:640px){

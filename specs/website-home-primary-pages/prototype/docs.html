@@ -317,6 +317,7 @@ p,li,dd,dt,td,th,h1,h2,h3,h4,h5{letter-spacing:0}
   .burger{display:block;margin-left:auto}
   /* 移动端恢复中英切换：title bar 高度与品牌标（logo/锁标）各缩 20%（64→51.2px）腾出空间；PC 端不受影响 */
   .site .bar{height:51.2px;gap:1rem}
+  header.site .wrap{width:calc(100% - 24px)}  /* titlebar 左右间距 20→12px */
   header.site .brand .logo-mark{width:26px;height:26px}
   .brand .logo-lockup{width:139px}
   .hact{gap:.9rem;margin-left:auto}  /* 动作区贴右缘：flex 剩余空间不再堆在右侧，左右边距对称 */
@@ -1235,13 +1236,21 @@ window.PROTO_I18N = {
 /* ============ reveals & terminal & hero-art ============ */
 (function(){
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!('IntersectionObserver' in window)){
+    /* IO 不可用：直接显示全部渐显元素，避免内容永远透明 */
+    document.querySelectorAll('.rv,.term').forEach(function(el){el.classList.add('in','play','is-live')});
+    var a0=document.getElementById('heroArt'); if(a0) a0.classList.add('is-live');
+    return;
+  }
+  /* threshold 必须为 0：移动端单列下 .rv 区块可达数千 px 高，
+     18% 相交阈值在小屏永远达不到（如 667px 视口 / 4300px 区块 = 0.155），内容将永不显示 */
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(!e.isIntersecting) return;
       e.target.classList.add('in','play','is-live');
       io.unobserve(e.target);
     });
-  },{threshold:.18});
+  },{threshold:0,rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
   document.querySelectorAll('.term').forEach(function(el){io.observe(el)});
   var art=document.getElementById('heroArt');
