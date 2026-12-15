@@ -91,15 +91,17 @@ PROMPT_CSS = '''
 .apm-body th{background:var(--color-paper);font-weight:600}
 .apm-foot{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 1.3rem;border-top:1px solid var(--color-line);font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--color-muted-ink-2)}
 @media (max-width:900px){
-  /* 移动端：弹窗满屏（dvh 跟随地址栏），GitHub 与关闭按钮固定同行，无 ESC 键故隐藏 ESC 提示；PC 端不受影响 */
+  /* 移动端：弹窗满屏（dvh 跟随地址栏）；单行页头 = logo + 标题 + 关闭（长标题省略号截断）；
+     隐藏 View on GitHub（移动端无意义）与 ESC 提示（无 ESC 键）；PC 端不受影响 */
   .apm{padding:0}
   .apm-box{width:100vw;height:100vh;height:100dvh;max-height:100dvh;border:0;border-radius:0}
-  .apm-head{flex-wrap:wrap;row-gap:.5rem}
-  .apm-head>div{min-width:0}
-  .apm-acts{margin-left:auto}
+  .apm-head{flex-wrap:nowrap;align-items:center}
+  .apm-head>div{min-width:0;overflow:hidden}
+  .apm-head .meta,.apm-head h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .apm-src{display:none}
+  .apm-acts{margin-left:auto;align-self:center}
   .apm-esc{display:none}
 }
-@media (max-width:640px){.apm-head{flex-wrap:wrap}.apm-head .spacer{display:none}}
 '''
 
 PROMPT_JS = r'''
