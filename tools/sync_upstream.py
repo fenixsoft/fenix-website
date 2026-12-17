@@ -190,11 +190,16 @@ def count_zh_en(help_dir: Path) -> tuple[int, int]:
     return len(zh), len(en)
 
 
-def verify_snapshot() -> dict:
+def verify_snapshot(require_manifest: bool = True) -> dict:
     """校验仓库副本可用；返回 .source.json（缺失则给最小元数据）。
 
-    副本必须携带整棵 docs/help 子树：manifest.json（目录清单真相源，缺失即失败并
-    指名缺件）、中文 md（按 zh 集计数）、英文覆写层 en/、语义图 diagrams/、截图 images/。
+    副本必须携带整棵 docs/help 子树：manifest.json（目录清单真相源）、中文 md
+    （按 zh 集计数）、英文覆写层 en/、语义图 diagrams/、截图 images/。
+    manifest.json 的口径分两档：--check 完整性门（require_manifest=True，默认）
+    缺失即失败并指名缺件——上游结构回归须在渲染前拦截；构建期门
+    （require_manifest=False，ensure() 走这档）缺失只打印 WARN——目录清单由
+    build_site 的 load_help_catalog 回退到文件树推断，老结构上游仍可构建，
+    不让整个构建因缺 manifest 而失败。
     """
     help_dir = UPSTREAM / "docs" / "help"
     agents_dir = UPSTREAM / "agents"
@@ -202,8 +207,11 @@ def verify_snapshot() -> dict:
         raise SyncError(f"upstream/docs/help 不存在（{help_dir}）")
     manifest = help_dir / "manifest.json"
     if not manifest.is_file():
-        raise SyncError(f"upstream/docs/help 缺少 manifest.json（{manifest}）——"
-                        "目录清单真相源缺失，副本疑似损坏或上游结构变更")
+        if require_manifest:
+            raise SyncError(f"upstream/docs/help 缺少 manifest.json（{manifest}）——"
+                            "目录清单真相源缺失，副本疑似损坏或上游结构变更")
+        print("[sync] WARN upstream/docs/help 缺少 manifest.json——构建期容忍，"
+              "目录清单回退到文件树推断", file=sys.stderr)
     for sub in ("en", "diagrams", "images"):
         if not (help_dir / sub).is_dir():
             print(f"[sync] WARN upstream/docs/help 缺少 {sub}/（旧结构副本？）", file=sys.stderr)
@@ -228,14 +236,14 @@ def ensure(force_offline: bool = False) -> tuple[Path, dict, bool]:
     构建只读 UPSTREAM，不再直接触碰网络克隆目录。
     """
     if force_offline:
-        meta = verify_snapshot()
+        meta = verify_snapshot(require_manifest=False)
         return UPSTREAM, meta, False
     try:
         meta = refresh()
         return UPSTREAM, meta, True
     except Exception as exc:
         print(f"[build_site]   WARN 上游同步失败，回退到仓库副本：{exc}", file=sys.stderr)
-        meta = verify_snapshot()
+        meta = verify_snapshot(require_manifest=False)
         stale = meta.get("synced_at", "unknown")
         print(f"[build_site]   使用 upstream/ 副本（同步于 {stale}）", file=sys.stderr)
         return UPSTREAM, meta, False
