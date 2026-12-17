@@ -1015,7 +1015,8 @@ def inject_gh_data(html: str) -> str:
     window = re.sub(r'(<div class="v num">)([^<]*)(</div>)', _repl, window)
     if state["i"] < 4:
         raise BuildError("inject", f"comm-gh-stats 容器内仅 {state['i']} 处数据格（预期 4）")
-    return html[:start] + window + html[end:]
+    html = html[:start] + window + html[end:]
+    return html
 
 
 # ============================================================ 6. verify + smoke
