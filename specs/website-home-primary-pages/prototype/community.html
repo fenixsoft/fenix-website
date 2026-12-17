@@ -1252,7 +1252,7 @@ window.PROTO_I18N = {
 /* ============ lightbox ============ */
 (function(){
   var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap');
-  document.querySelectorAll('figure .imgwrap img[data-lb]').forEach(function(im){
+  document.querySelectorAll('img[data-lb]').forEach(function(im){
     im.addEventListener('click',function(){
       img.src=im.src;img.alt=im.alt;
       var k=im.getAttribute('data-lb');
