@@ -8,11 +8,16 @@
   - 副本变更进入 git diff，可审查上游到底改了什么；
   - 不复制整仓库，只取网站真正消费的两个子树，控制仓库体积。
 
-目录布局：
+目录布局（docs/help 整棵子树照搬上游，含英文覆写层与语义图）：
   upstream/
-    docs/help/**/*.md, images/*, *.txt
+    docs/help/**/*.md          中文文档（getting-started/guides/reference/runbooks/scenarios + 顶层）
+    docs/help/en/**/*.md       英文覆写层（与中文同相对路径）
+    docs/help/diagrams/**/*.svg  语义 SVG 图（diagrams/ 中文、diagrams/en/ 英文）
+    docs/help/images/*         随文截图
+    docs/help/manifest.json    目录清单真相源（顺序/分组/双语标题，fenixd --check 守护）
+    docs/help/*.txt            随文索引（llms.txt 等）
     agents/*.md
-    .source.json    {"repo","commit","synced_at","help_pages","agents"}
+    .source.json    {"repo","commit","synced_at","help_pages","help_pages_en","agents"}
 
 用法：
   python3 tools/sync_upstream.py            # 同步（联网）
@@ -60,13 +65,15 @@ def _copy_tree(src: Path, dst: Path, keep_exts: tuple[str, ...] | None = None) -
     return n
 
 
-def _write_source(commit: str | None, help_pages: int, agents: int, channel: str) -> None:
+def _write_source(commit: str | None, help_pages: int, help_pages_en: int, agents: int,
+                  channel: str) -> None:
     UPSTREAM.mkdir(parents=True, exist_ok=True)
     meta = {
         "repo": SRC_REPO_URL,
         "commit": commit,
         "synced_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "help_pages": help_pages,
+        "help_pages_en": help_pages_en,
         "agents": agents,
         "channel": channel,
     }
@@ -142,8 +149,12 @@ def refresh() -> dict:
     """联网刷新 upstream/ 副本。返回新写入的 .source.json 内容。"""
     root, commit, channel = _fetch()
     try:
-        if not (root / "docs" / "help").is_dir():
+        help_root = root / "docs" / "help"
+        if not help_root.is_dir():
             raise SyncError("上游缺少 docs/help/，疑似结构变更")
+        if not (help_root / "manifest.json").is_file():
+            raise SyncError("上游 docs/help/ 缺少 manifest.json，疑似结构变更"
+                            "（网站目录清单以其为真相源）")
         if not (root / "agents").is_dir():
             raise SyncError("上游缺少 agents/，疑似结构变更")
         # 先写到临时目录再整体替换，避免半成品
@@ -151,10 +162,12 @@ def refresh() -> dict:
         if tmp.exists():
             shutil.rmtree(tmp)
         tmp.mkdir(parents=True)
-        n_help = _copy_tree(root / "docs" / "help", tmp / "docs" / "help")
+        # 整棵子树照搬：中文/英文 md、diagrams/*.svg、images/*、manifest.json、*.txt
+        n_help = _copy_tree(help_root, tmp / "docs" / "help")
         n_agents = _copy_tree(root / "agents", tmp / "agents", keep_exts=(".md",))
-        if n_help < 5:
-            raise SyncError(f"docs/help 仅复制到 {n_help} 个文件，疑似结构变更")
+        n_zh, n_en = count_zh_en(tmp / "docs" / "help")
+        if n_help < 5 or n_zh < 5:
+            raise SyncError(f"docs/help 仅复制到 {n_help} 个文件（中文 {n_zh} 篇），疑似结构变更")
         if n_agents < 5:
             raise SyncError(f"agents/ 仅复制到 {n_agents} 个文件，疑似结构变更")
         if UPSTREAM.exists():
@@ -163,30 +176,47 @@ def refresh() -> dict:
     finally:
         if STAGE.exists():
             shutil.rmtree(STAGE, ignore_errors=True)
-    _write_source(commit, n_help, n_agents, channel)
+    _write_source(commit, n_zh, n_en, n_agents, channel)
     meta = json.loads((UPSTREAM / ".source.json").read_text(encoding="utf-8"))
-    print(f"[sync] 已同步到 upstream/：docs/help {n_help} 文件、agents {n_agents} 文件"
-          f"（通道 {channel}，commit {(commit or 'n/a')[:12]}）")
+    print(f"[sync] 已同步到 upstream/：docs/help {n_help} 文件（中文 {n_zh} 篇 / 英文 {n_en} 篇）、"
+          f"agents {n_agents} 文件（通道 {channel}，commit {(commit or 'n/a')[:12]}）")
     return meta
 
 
+def count_zh_en(help_dir: Path) -> tuple[int, int]:
+    """统计 docs/help 下的中文 / 英文 md 篇数（顶层 en/ 子树即英文覆写层）。"""
+    zh = [p for p in help_dir.rglob("*.md") if p.relative_to(help_dir).parts[0] != "en"]
+    en = list((help_dir / "en").rglob("*.md")) if (help_dir / "en").is_dir() else []
+    return len(zh), len(en)
+
+
 def verify_snapshot() -> dict:
-    """校验仓库副本可用；返回 .source.json（缺失则给最小元数据）。"""
+    """校验仓库副本可用；返回 .source.json（缺失则给最小元数据）。
+
+    副本必须携带整棵 docs/help 子树：manifest.json（目录清单真相源，缺失即失败并
+    指名缺件）、中文 md（按 zh 集计数）、英文覆写层 en/、语义图 diagrams/、截图 images/。
+    """
     help_dir = UPSTREAM / "docs" / "help"
     agents_dir = UPSTREAM / "agents"
     if not help_dir.is_dir():
         raise SyncError(f"upstream/docs/help 不存在（{help_dir}）")
-    if not agents_dir.is_dir():
-        raise SyncError(f"upstream/agents 不存在（{agents_dir}）")
-    mds = list(help_dir.rglob("*.md"))
+    manifest = help_dir / "manifest.json"
+    if not manifest.is_file():
+        raise SyncError(f"upstream/docs/help 缺少 manifest.json（{manifest}）——"
+                        "目录清单真相源缺失，副本疑似损坏或上游结构变更")
+    for sub in ("en", "diagrams", "images"):
+        if not (help_dir / sub).is_dir():
+            print(f"[sync] WARN upstream/docs/help 缺少 {sub}/（旧结构副本？）", file=sys.stderr)
     agents = list(agents_dir.glob("*.md"))
-    if len(mds) < 5:
-        raise SyncError(f"upstream/docs/help 仅 {len(mds)} 篇 markdown，副本疑似损坏")
+    n_zh, n_en = count_zh_en(help_dir)
+    if n_zh < 5:
+        raise SyncError(f"upstream/docs/help 仅 {n_zh} 篇中文 markdown，副本疑似损坏")
     if len(agents) < 5:
         raise SyncError(f"upstream/agents 仅 {len(agents)} 篇 markdown，副本疑似损坏")
     meta_path = UPSTREAM / ".source.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else {}
-    meta.setdefault("help_pages", len(mds))
+    meta.setdefault("help_pages", n_zh)
+    meta.setdefault("help_pages_en", n_en)
     meta.setdefault("agents", len(agents))
     return meta
 
