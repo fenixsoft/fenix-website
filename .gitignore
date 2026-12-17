@@ -28,6 +28,8 @@ site/dist/
 .site-cache/
 # 上游同步的暂存目录（upstream/ 本身入 git，是离线兜底副本）
 .site-cache/fenixd-stage/
+# Fenix 实现轮结果文件（run 收工产物，框架按 worktree 路径读取，不入库）
+.fenix-run-result.json
 site/.tmp-build/
 
 # CDN 刷新预热清单（workflow 运行时生成）
