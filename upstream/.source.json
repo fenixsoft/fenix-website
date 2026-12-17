@@ -1,8 +1,9 @@
 {
-  "repo": "https://github.com/fenixsoft/fenixd",
-  "commit": "d81cd3e9e50e99d804278a93090ca623c13d8a1c",
-  "synced_at": "2026-12-12T12:16:51+00:00",
-  "help_pages": 30,
+  "repo": "/mnt/docker-nvme/root/fenixd",
+  "commit": "cb9a381ae3968041a452f64748ea3ac4b210ab9a",
+  "synced_at": "2026-12-17T07:01:58+00:00",
+  "help_pages": 34,
+  "help_pages_en": 33,
   "agents": 17,
   "channel": "git"
 }

@@ -242,11 +242,11 @@ def ensure(force_offline: bool = False) -> tuple[Path, dict, bool]:
 
 
 if __name__ == "__main__":
-    if "--check" in sys.argv:
-        m = verify_snapshot()
-        print("upstream/ 副本可用：", json.dumps(m, ensure_ascii=False))
-        sys.exit(0)
     try:
+        if "--check" in sys.argv:
+            m = verify_snapshot()
+            print("upstream/ 副本可用：", json.dumps(m, ensure_ascii=False))
+            sys.exit(0)
         if "--offline" in sys.argv:
             m = verify_snapshot()
             print("upstream/ 副本可用（未联网）：", json.dumps(m, ensure_ascii=False))
