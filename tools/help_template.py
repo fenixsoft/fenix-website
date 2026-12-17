@@ -157,7 +157,8 @@ figure.help-figure figcaption{margin-top:8px;text-align:center;font-size:12px;li
 /* ---------- 灯箱（自一级页内嵌灯箱迁移：深色遮罩常量 + 站点暗色变量） ---------- */
 .lb{position:fixed;inset:0;z-index:300;background:rgba(17,20,24,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem;padding:clamp(1.2rem,5vw,4rem)}
 .lb.on{display:flex}
-.lb .frame{position:relative;display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;width:100%;overflow:hidden;cursor:grab}
+.lb .frame{position:relative;display:flex;align-items:flex-start;justify-content:flex-start;flex:1 1 auto;min-height:0;width:100%;overflow:hidden;cursor:grab}
+.lb.on.svg .frame{align-items:center;justify-content:center}
 .lb .frame.dragging{cursor:grabbing}
 .lb img{max-width:none;max-height:none;width:auto;height:auto;display:block;transform-origin:0 0;user-select:none;-webkit-user-drag:none;border:1px solid var(--dark-line);background:var(--dark);transition:transform .12s ease}
 .lb .frame.dragging img{transition:none}
