@@ -46,8 +46,8 @@
 
 ## 验证修复（原地打回第 1 轮）
 
-- [ ] 先复核失败有效性：逐条核对 `spec/changes/bilingual-help-docs-manifest/verification-report.md` 中失败场景的期望断言（状态字面量/选择器/前置数据）与产品实际行为是否相符——断言与产品不符属场景缺陷，修场景文件；确属产品行为不符才修产品代码
-- [ ] 按复核结论修复：场景缺陷改场景文件，真实产品 Bug 改产品代码
-- [ ] 修复后重跑验证确认通过
+- [x] 先复核失败有效性：逐条核对 `spec/changes/bilingual-help-docs-manifest/verification-report.md` 中失败场景的期望断言（状态字面量/选择器/前置数据）与产品实际行为是否相符——断言与产品不符属场景缺陷，修场景文件；确属产品行为不符才修产品代码（复核结论：场景断言与 tasks.md 2.1 及 help-catalog-manifest-sync spec「When the manifest is missing the build falls back to inference and prints a WARN」相符，产品 clone 步骤硬失败不符——真实产品 Bug，修产品代码）
+- [x] 按复核结论修复：场景缺陷改场景文件，真实产品 Bug 改产品代码（verify_snapshot(require_manifest) 参数化：ensure() 构建期两路径容忍缺 manifest 仅 WARN，--check/--offline 校验门保持严格；commit d7e8e61）
+- [x] 修复后重跑验证确认通过（探针复刻被修场景：缺 manifest 离线构建 BUILD_EXIT=0 且日志含 WARN；--check 缺 manifest 仍 exit 1 点名 manifest.json；恢复 manifest 离线重建回 manifest 驱动——34 卡片/34 zh/33 en，与第 1 轮 cli-build-bilingual-site 绿基线一致）
 - 派单失败指纹（受理比对基线）：cli-build-manifest-fallback=1852daa035e1
 - 修复申报探针义务（judge-repair-claim-gate）：product 修复申报前MUST 对被修场景做最小真机探针（针对修复后产物——重建/重载后实例或构建，不得对未加载修复的旧实例取证），并按 .fenix-run-result.json `verification.repair_probe` 字段（scenario_id/fingerprint/matches_dispatch）附探针签名与上述派单指纹的一致性标注；探针复现派单指纹不得申报成功（受理指纹门将拒收）
