@@ -6,19 +6,22 @@ build_site.py · fenixd-website 站点构建管线
 以 specs/website-home-primary-pages/prototype/（UI 真相源）为唯一界面来源，构建
 零外部依赖的纯静态站点到 site/dist/：
 
-    preflight   校验真相源（五页 / help 16 页 / assets 6 张 / logo / mermaid）与净化标记
+    preflight   校验真相源（五页 / assets / logo / mermaid）与净化标记
     stage       复制五页 + 静态资源（排除原型脚手架文件 annotator.js）
     sanitize    净化三类原型脚手架：仿样横幅（proto-banner）、annotator.js 引用、
                 配色 dock（data-proto-id 以 -palette-dock 结尾的元素及其 localStorage 初始化脚本块）
     render_docs 读取 upstream/ 副本（构建期自动联网刷新，失败回退副本；见
-                tools/sync_upstream.py），以原型自带的
-                渲染管线（md_to_html / help_meta 迁移版）生成 help/*.html，
-                docs.html 卡片标题/摘要/篇数同步真实文档
+                tools/sync_upstream.py），目录清单（顺序/分组/双标题）以上游
+                docs/help/manifest.json 为真相源（缺失 WARN 回退推断）；每篇中文文档
+                渲染 help/<stem>.html（lang=zh-CN），有英文覆写层的再渲染
+                help/en/<相对路径>.html（lang=en）；图片 → figure 题注、语义 SVG 图
+                构建期内联，docs.html 卡片与帮助页左导航随 manifest
     inject_gh_data  经 GitHub 公共 API 取 fenixsoft/fenixd 真实 stars/forks/open_issues，
                 注入 community.html 数据卡前三格（第四格语言为静态值，不动）；
                 API 失败降级注入 "--" 并打印 WARN，构建继续
-    verify      产物资源引用完整性（img/script/内链 href 目标存在于产物树）
-    smoke       本地 http.server 冒烟：五页 + 至少 3 篇 help 页 200，annotator.js 404
+    verify      产物完整性（zh+en 页数 / 资源引用 / 页内与跨页锚点 / lang 属性 / 渲染残留）
+    smoke       本地 http.server 冒烟：五页 + zh/en help 页 200 + 图文页标题与题注断言，
+                annotator.js 404
 
 构建全部成功后才把临时目录原子替换为 site/dist/，任何一步失败都不产出残缺站点
 （非零退出并指明失败子步骤）。标准库实现，无第三方依赖。
@@ -48,8 +51,6 @@ CACHE = ROOT / ".site-cache" / "fenixd"
 UPSTREAM = ROOT / "upstream"
 SYNC_TOOL = ROOT / "tools" / "sync_upstream.py"
 HELP_TEMPLATE_TOOL = ROOT / "tools" / "help_template.py"
-# 帮助页分组：按上游 docs/help 的一级目录名归组（与 dashboard HELP_DOC_GROUPS 同序）
-HELP_GROUP_ORDER = ["getting-started", "guides", "reference", "runbooks"]
 SRC_REPO_URL = os.environ.get("FENIXD_SRC_URL", "https://github.com/fenixsoft/fenixd")
 GH_API_URL = "https://api.github.com/repos/fenixsoft/fenixd"
 # Agent 系统提示词来源：上游 fenixd 仓库 agents/*.md（首页 03 段卡片 + 点击弹窗）。
@@ -60,11 +61,11 @@ GITHUB_BLOB_BASE = "https://github.com/fenixsoft/fenixd/blob/main"
 
 PAGES = ["index.html", "why.html", "capabilities.html", "docs.html", "community.html"]
 STATIC_FILES = ["logo-64.png", "mermaid.min.js"]
-# help 文档集随上游 fenixd 仓库演进（2026-12 起为 getting-started/guides/reference/runbooks
-# 四目录树，编号有增删），不再硬编码清单：preflight 只校验真相源侧的净化标记，
-# 实际文档集在 render_docs 阶段按克隆到的 docs/help/**/*.md 递归发现并扁平输出到 help/。
+# help 文档集随上游 fenixd 仓库演进，不再硬编码清单：preflight 只校验真相源侧的净化标记，
+# 实际文档集与卡片分组/顺序/双语标题全部由上游 docs/help/manifest.json 驱动（目录清单
+# 真相源，fenixd 侧有 --check 守护）。manifest 缺失时 WARN 并回退到文件树推断。
 # 保留一份最低基线用于发现异常（上游仓库文档被清空时构建应失败而非静默发布空文档中心）。
-EXPECTED_HELP_MIN = 12
+EXPECTED_HELP_MIN = 30
 EXPECTED_ASSETS = [
     "dash-activities.png", "dash-command.png", "dash-knowledge.png",
     "dash-overview.png", "dash-project-specs.png", "dash-spec-detail.png",
@@ -73,17 +74,9 @@ EXPECTED_ASSETS = [
     "dash-project-home.png", "dash-project-knowledge.png", "dash-codereview-resolved.png",
 ]
 
-# docs.html 文档卡片分组与标签口径（与原型 generator/build_proto.py page_docs() 一致）；
-# 真实文档集合变化时，未入表的文档归入最后一个分组（ops），标签默认 topic。
-DOC_GROUPS = [
-    ("start", "grp.1.t", ["01", "02", "03"]),
-    ("operate", "grp.2.t", ["04", "08", "09"]),
-    ("deep", "grp.3.t", ["05", "06", "07"]),
-    ("ops", "grp.4.t", ["10", "11", "12", "14", "15", "13", "00"]),
-]
-DOC_TAGS = {"04": "manual", "08": "manual", "15": "manual", "13": "manual", "00": "install"}
-# i18n 字典中文档卡键形如 d01.t / d15.d / dinst.t / d16.t
+# i18n 字典中文档卡键形如 d01-quick-start.t / d15.d / dreadme.t；分组标签键 grp.<key>.t
 DOC_KEY_RE = re.compile(r"^d(?:\d+|[a-z0-9-]+)\.(?:t|d)$")
+GRP_KEY_RE = re.compile(r"^grp\.[a-z0-9-]+\.t$")
 
 
 class BuildError(Exception):
@@ -279,78 +272,110 @@ _MD_CSS += ("pre.mermaid{background:none;border:0;padding:0;margin:16px 0;overfl
             "white-space:pre-wrap;text-align:left}")
 
 
-def _md_inline(t: str, known_stems: frozenset[str]) -> str:
+def _md_inline(t: str, ctx: dict) -> str:
+    """行内 markdown（code/strong/链接/行内图片）。链接按渲染上下文改写：
+
+    - 语言树内 .md 文档 → 同语言输出页（zh 扁平 help/<stem>.html；en 嵌套 help/en/<相对路径>.html），
+      锚点原样保留；
+    - spec/knowledge/…（仓库根相对）→ GITHUB_BLOB_BASE/<path>；
+    - 其余仓库内 .md（如 ../install.md）→ 源仓库 blob 原文；
+    - 非 md 相对资源（llms.txt 等）按输出树 relpath；
+    - 外链 / 锚点 / 站点绝对路径原样保留。
+    """
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)",
+               lambda m: f'<img src="{_esc(_img_href(m.group(2), ctx))}" alt="{_esc(m.group(1))}">', t)
 
     def _link(m):
         href = m.group(2)
-        if not href.startswith(("http://", "https://", "mailto:", "#")):
+        if not href.startswith(("http://", "https://", "mailto:", "data:", "#", "/")):
             base, sep, frag = href.partition("#")
-            # 上游文档位于子目录（guides/ 等），站内输出为扁平 help/，故跨目录相对前缀
-            # （../guides/、./）一律剥离，仅按目标文件名 stem 解析到同目录 help/<stem>.html。
-            if base.endswith(".md"):
-                stem = base.rstrip("/").rsplit("/", 1)[-1][:-3]
-                if stem in known_stems:
-                    # 站内 help/ 为扁平目录：无论上游位于哪个子目录，一律输出 help/<stem>.html
-                    # （跨目录 ../guides/xx.md 与同目录 xx.md 同构处理，保证内链完整性）
-                    href = stem + ".html" + ("#" + frag if sep else "")
-                else:
-                    # 帮助文档集之外的 .md（如 ../install.md）指向源仓库原文
-                    repo_path = posixpath.normpath("docs/help/" + base)
-                    if not repo_path.startswith(".."):
-                        href = f"{GITHUB_BLOB_BASE}/{repo_path}" + ("#" + frag if sep else "")
-            elif base and not base.startswith(("http", "//")):
-                # 非 md 的站内相对资源：站内 help/ 为扁平目录（文档），随文资源保持其在
-                # docs/help/ 下的相对布局（images/xx.png、llms.txt），故仅剥离上游文档
-                # 子目录带来的回溯前缀（../），保留资源自身的子路径。
-                stripped = base
-                while stripped.startswith("../"):
-                    stripped = stripped[3:]
-                if stripped.startswith("./"):
-                    stripped = stripped[2:]
-                href = stripped + ("#" + frag if sep else "")
-        return f'<a href="{href}">{m.group(1)}</a>'
+            if base:
+                href = _link_href(base, frag if sep else None, ctx)
+            else:
+                href = "#" + frag
+        return f'<a href="{_esc(href)}">{m.group(1)}</a>'
 
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link, t)
     return t
 
 
-def _site_header() -> str:
+def _esc(s: str) -> str:
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def _resolve_rel(src: str, ctx: dict) -> str | None:
+    """把 markdown 里的相对 src 解析为 docs/help 根相对的 posix 路径；越界返回 None。"""
+    if not src:
+        return None
+    norm = posixpath.normpath(posixpath.join(ctx["doc_dir"], src))
+    return None if norm.startswith("..") else norm
+
+
+def _img_href(src: str, ctx: dict) -> str:
+    """图片 src → 输出树相对路径（相对当前输出页所在目录）。"""
+    norm = _resolve_rel(src, ctx)
+    if norm is None:
+        return src
+    return posixpath.relpath(norm, ctx["page_dir"] or ".")
+
+
+def _link_href(base: str, frag: str | None, ctx: dict) -> str:
+    frag_s = "#" + frag if frag else ""
+    norm = _resolve_rel(base, ctx)
+    if base.endswith(".md"):
+        if norm is not None and norm in ctx["doc_lookup"]:
+            # 语言树内文档 → 同语言输出页
+            return posixpath.relpath(ctx["doc_lookup"][norm], ctx["page_dir"] or ".") + frag_s
+        if base.startswith("spec/knowledge/"):
+            # 仓库根相对的知识库链接 → GitHub 原文
+            return f"{GITHUB_BLOB_BASE}/{base}{frag_s}"
+        # 帮助文档集之外的 .md（如 ../install.md）指向源仓库原文
+        repo_path = posixpath.normpath("docs/help/" + base)
+        if not repo_path.startswith(".."):
+            return f"{GITHUB_BLOB_BASE}/{repo_path}{frag_s}"
+        return base + frag_s
+    if norm is not None:
+        # 非 md 相对资源（llms.txt 等）按输出树 relpath
+        return posixpath.relpath(norm, ctx["page_dir"] or ".") + frag_s
+    return base + frag_s
+
+
+def _site_header(prefix: str = "../") -> str:
     """从首页真相源提取 <header> 片段（含 logo、导航、语言切换），供帮助页复用。
 
-    帮助页位于 help/ 子目录，站内相对链接需提升一级（index.html → ../index.html）。
-    首次调用后缓存，避免每篇文档重复解析。
+    帮助页位于 help/ 子目录（en 覆写层更深），站内相对链接按输出深度提升
+    （help/ 一级 ../，help/en/<组>/ 三级 ../../../）。按 prefix 缓存，避免重复解析。
     """
-    global _SITE_HEADER
-    if _SITE_HEADER is not None:
-        return _SITE_HEADER
+    global _SITE_HEADER_CACHE
+    if prefix in _SITE_HEADER_CACHE:
+        return _SITE_HEADER_CACHE[prefix]
     html = (PROTO / "index.html").read_text(encoding="utf-8")
     a = html.find('<header class="site"')
     b = html.find("</header>", a) + len("</header>")
     if a < 0 or b <= a:
         raise BuildError("render", "首页缺少 <header class=\"site\">，无法构建帮助页页头")
     frag = html[a:b]
-    # 站内链接提升一级；hover/active 由 CSS 处理，保持原样
+    # 站内链接提升到站点根；hover/active 由 CSS 处理，保持原样
     def _bump(m: "re.Match[str]") -> str:
         attr, val = m.group(1), m.group(2)
         if val.startswith(("#", "http", "mailto:", "data:")) or val == "":
             return m.group(0)
-        return '%s="../%s"' % (attr, val)
-    # 帮助页在 help/ 子目录：站内 href 与相对 src（logo 图片）都需提升一级
+        return '%s="%s%s"' % (attr, prefix, val)
+    # 帮助页在 help/ 子目录：站内 href 与相对 src（logo 图片）都需提升
     frag = re.sub(r'\b(href|src)="([^"]*)"', _bump, frag)
     # 去掉 data-proto-id（帮助页不参与原型批注锚体系）与 aria-current（由各页自行判定）
     frag = re.sub(r'\s+data-proto-id="[^"]*"', "", frag)
     frag = frag.replace(' aria-current="page"', "")
     # 文档中心一项在帮助页恒为当前
-    frag = re.sub(r'(<a href="\.\./docs\.html"[^>]*?)>', r'\1 aria-current="page">', frag, count=1)
-    # 移动端菜单按钮 id 需与模板 JS 一致
-    frag = re.sub(r'id="nav-burger"', 'id="nav-burger"', frag)
-    _SITE_HEADER = frag
+    frag = re.sub(r'(<a href="%sdocs\.html"[^>]*?)>' % re.escape(prefix),
+                  r'\1 aria-current="page">', frag, count=1)
+    _SITE_HEADER_CACHE[prefix] = frag
     return frag
 
 
-_SITE_HEADER: str | None = None
+_SITE_HEADER_CACHE: dict[str, str] = {}
 
 
 def _doc_group(rel: Path) -> str:
@@ -359,24 +384,65 @@ def _doc_group(rel: Path) -> str:
     return parts[0] if len(parts) > 1 else ""
 
 
-def _doc_frontmatter(src: Path) -> tuple[str, str]:
-    """读取文档头部元信息（最后更新 / 适用版本），用于页首小字。"""
+def _doc_frontmatter(src: Path, lang: str = "zh") -> tuple[str, str]:
+    """读取文档头部元信息（最后更新 / 适用版本），用于标题行右侧弱化 aside。"""
     text = src.read_text(encoding="utf-8")
     upd = ver = ""
-    m = re.search(r"最后更新[：:]\s*([\d.-]+)", text[:1200])
+    upd_pat = r"最后更新[：:]\s*([\d.-]+)" if lang == "zh" else r"Last updated[：:]\s*([\d.-]+)"
+    m = re.search(upd_pat, text[:1200])
     if m:
         upd = m.group(1)
     # 原文形态：「适用版本：≥ v0.2.30）」——符号与版本号之间有空格，右全角括号收尾
-    m = re.search(r"适用版本[：:]\s*([^）)|\n]+?)\s*[）)|\n]", text[:1200])
+    ver_pat = (r"适用版本[：:]\s*([^）)|\n]+?)\s*[）)|\n]" if lang == "zh"
+               else r"Applies to[：:]\s*([^）)|\n]+?)\s*[）)|\n]")
+    m = re.search(ver_pat, text[:1200])
     if m:
         ver = m.group(1).strip()
     return upd, ver
 
 
-def md_to_html(src: Path, fname: str, known_stems: frozenset[str] = frozenset(),
-               *, rel: Path | None = None, docs: list[dict] | None = None,
-               current_href: str = "", lang: str = "zh") -> str:
-    """markdown → 自包含帮助页（页头 + 左侧分组导航 + 页内目录 + mermaid）。"""
+# 独立成行的 markdown 图片（截图 / 语义 SVG 图），块级渲染为 figure
+_IMG_LINE_RE = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+)\)\s*$")
+_SVG_TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S)
+
+
+def _inline_svg(svg_path: Path) -> str:
+    """读语义 SVG 源码，剥 XML 声明 / DOCTYPE，保留 class 词汇（着色交给页内 CSS）。"""
+    text = svg_path.read_text(encoding="utf-8")
+    text = re.sub(r"<\?xml[^>]*\?>\s*", "", text)
+    text = re.sub(r"<!DOCTYPE[^>]*>\s*", "", text, flags=re.S)
+    return text.strip()
+
+
+def _figure_html(alt: str, src: str, ctx: dict) -> str:
+    """独立成行的图片 → <figure>（截图 <img> / diagrams/*.svg 构建期内联）+ 题注。
+
+    题注 = 图-N / Figure N（按文档内出现序编号）+ alt；SVG 图题注取其 <title>。
+    截图 src 相对源文档目录解析到 help/images/（构建期拷贝），点击开灯箱。
+    """
+    ctx["fig_no"] += 1
+    prefix = f"图-{ctx['fig_no']}" if ctx["lang"] == "zh" else f"Figure {ctx['fig_no']}"
+    norm = _resolve_rel(src, ctx)
+    if norm is not None and norm.startswith("diagrams/") and norm.endswith(".svg"):
+        svg_text = _inline_svg(ctx["help_src"] / norm)
+        tm = _SVG_TITLE_RE.search(svg_text)
+        cap_text = re.sub(r"<[^>]+>", "", tm.group(1)).strip() if tm else alt
+        return (f'<figure class="help-figure help-figure-svg"><div class="fenix-diagram-wrap">'
+                f"{svg_text}</div><figcaption>{_esc((prefix + ' ' + cap_text).strip())}</figcaption></figure>")
+    img_src = _img_href(src, ctx)
+    return (f'<figure class="help-figure help-figure-png"><img src="{_esc(img_src)}" alt="{_esc(alt)}" '
+            f'loading="lazy"><figcaption>{_esc((prefix + " " + alt).strip())}</figcaption></figure>')
+
+
+def md_to_html(src: Path, fname: str, ctx: dict, *, docs: list[dict],
+               current_href: str, chrome: dict) -> str:
+    """markdown → 自包含帮助页（页头 + 左侧分组导航 + 页内目录 + mermaid）。
+
+    ctx 为单篇渲染上下文：lang / doc_dir（源 md 相对 docs/help 的目录）/ page_dir
+    （输出页相对 help/ 的目录，zh 扁平为 ""，en 为 en/<组>/…）/ doc_lookup（语言树内
+    .md 路径 → 输出页路径）/ fig_no（图号计数）/ help_src。chrome 为模板装配参数
+    （chrome i18n 字典、中英对应页、mermaid 兜底路径前缀、站点根前缀、分组标签）。
+    """
     out, i, lines = [], 0, src.read_text(encoding="utf-8").splitlines()
     while i < len(lines):
         t = lines[i].rstrip()
@@ -391,17 +457,21 @@ def md_to_html(src: Path, fname: str, known_stems: frozenset[str] = frozenset(),
                 buf.append(lines[i])
                 i += 1
             i += 1
-            esc = (lambda x: x.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
             if lang_ == "mermaid":
                 # 保留原文，页尾 vendor mermaid.min.js 渲染；源码同时留作失败回退
-                out.append('<pre class="mermaid">' + esc("\n".join(buf)) + "</pre>")
+                out.append('<pre class="mermaid">' + _esc("\n".join(buf)) + "</pre>")
             else:
-                out.append("<pre><code>" + esc("\n".join(buf)) + "</code></pre>")
+                out.append("<pre><code>" + _esc("\n".join(buf)) + "</code></pre>")
+            continue
+        m = _IMG_LINE_RE.match(t)
+        if m:
+            out.append(_figure_html(m.group(1), m.group(2), ctx))
+            i += 1
             continue
         m = re.match(r"^(#{1,4})\s+(.*)$", t)
         if m:
             lv = len(m.group(1))
-            htext = _md_inline(m.group(2), known_stems)
+            htext = _md_inline(m.group(2), ctx)
             hid = ""
             em = re.search(r"\{#([\w-]+)\}\s*$", htext)
             if em:
@@ -410,11 +480,12 @@ def md_to_html(src: Path, fname: str, known_stems: frozenset[str] = frozenset(),
             else:
                 plain = re.sub(r"<[^>]+>", "", htext)
                 plain = re.sub(r"[^\w\u4e00-\u9fff\s-]", "", plain).strip().lower()
-                hid = re.sub(r"[\s_]+", "-", plain) or f"h-{lv}-{len(out)}"
+                hid = re.sub(r"\s+", "-", plain) or f"h-{lv}-{len(out)}"
             if lv == 1:
                 # h1 作为页面标题，不重复出现在正文里（页首已渲染大标题）
                 pass
-            elif lv <= 3:
+            elif lv <= 4:
+                # h2-h4 均出 id：上游互链锚点有指向 h4 的（如 08-dashboard 小节）
                 out.append(f'<h{lv} id="{hid}">{htext}</h{lv}>')
             else:
                 out.append(f"<h{lv}>{htext}</h{lv}>")
@@ -432,8 +503,8 @@ def md_to_html(src: Path, fname: str, known_stems: frozenset[str] = frozenset(),
                     buf.append(row)
                 i += 1
             if buf:
-                head = "".join(f"<th>{_md_inline(c, known_stems)}</th>" for c in buf[0])
-                body = "".join("<tr>" + "".join(f"<td>{_md_inline(c, known_stems)}</td>" for c in r) + "</tr>" for r in buf[1:])
+                head = "".join(f"<th>{_md_inline(c, ctx)}</th>" for c in buf[0])
+                body = "".join("<tr>" + "".join(f"<td>{_md_inline(c, ctx)}</td>" for c in r) + "</tr>" for r in buf[1:])
                 out.append(f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>")
             continue
         if re.match(r"^\s*([-*]|\d+\.)\s+", t):
@@ -442,31 +513,31 @@ def md_to_html(src: Path, fname: str, known_stems: frozenset[str] = frozenset(),
                 items.append(re.sub(r"^\s*([-*]|\d+\.)\s+", "", lines[i]).strip())
                 i += 1
             tag = "ol" if ol else "ul"
-            out.append(f"<{tag}>" + "".join(f"<li>{_md_inline(x, known_stems)}</li>" for x in items) + f"</{tag}>")
+            out.append(f"<{tag}>" + "".join(f"<li>{_md_inline(x, ctx)}</li>" for x in items) + f"</{tag}>")
             continue
         if t.startswith(">"):
             buf = []
             while i < len(lines) and lines[i].startswith(">"):
                 buf.append(lines[i].lstrip(">").strip())
                 i += 1
-            out.append("<blockquote>" + _md_inline(" ".join(buf), known_stems) + "</blockquote>")
+            out.append("<blockquote>" + _md_inline(" ".join(buf), ctx) + "</blockquote>")
             continue
         buf = [t]
         i += 1
         while i < len(lines) and lines[i].strip() and not re.match(r"^(#{1,4}\s|```|\||\s*([-*]|\d+\.)\s|>|---)", lines[i]):
             buf.append(lines[i].strip())
             i += 1
-        out.append("<p>" + _md_inline(" ".join(buf), known_stems) + "</p>")
+        out.append("<p>" + _md_inline(" ".join(buf), ctx) + "</p>")
     body_html = "".join(out)
     title_m = re.search(r"<h1[^>]*>(.*?)</h1>", body_html) or re.match(r"^#\s+(.+)$", src.read_text(encoding="utf-8"), re.M)
     title = re.sub(r"<[^>]+>", "", title_m.group(1)).strip() if title_m else fname
     # 正文里不再重复 h1（模板渲染大标题）
     body_html = re.sub(r"<h1[^>]*>.*?</h1>", "", body_html, count=1)
-    upd, ver = _doc_frontmatter(src)
-    # 页首的「最后更新 / 适用版本」引用块已由模板渲染为元信息条，正文里不再重复
+    upd, ver = _doc_frontmatter(src, ctx["lang"])
+    # 页首的「最后更新 / 适用版本」引用块已由模板渲染为标题行 aside，正文里不再重复
     if upd or ver:
         body_html, n_meta = re.subn(
-            r"\s*<blockquote>[^<]*(?:最后更新|适用版本|Updated|Applies to)[^<]*</blockquote>", "", body_html, count=1)
+            r"\s*<blockquote>[^<]*(?:最后更新|适用版本|Last updated|Updated|Applies to)[^<]*</blockquote>", "", body_html, count=1)
         if n_meta != 1:
             raise BuildError("render", f"{fname}: 元信息引用块匹配 {n_meta} 处（预期 1）")
     import importlib
@@ -474,9 +545,9 @@ def md_to_html(src: Path, fname: str, known_stems: frozenset[str] = frozenset(),
     tpl = importlib.import_module("help_template")
     importlib.reload(tpl)
     return tpl.render_page(
-        body_html=body_html, title=title, fname=fname, lang=lang,
-        header_html=_site_header(), docs=docs or [], current_href=current_href,
-        updated=upd, version=ver)
+        body_html=body_html, title=title, fname=fname, lang=ctx["lang"],
+        header_html=_site_header(chrome["site_prefix"]), docs=docs,
+        current_href=current_href, updated=upd, version=ver, chrome=chrome)
 
 
 def help_meta(path: Path) -> tuple[str, str]:
@@ -504,11 +575,13 @@ def help_meta(path: Path) -> tuple[str, str]:
 
 
 def discover_help_mds(help_src: Path) -> list[Path]:
-    """递归发现 docs/help/**/*.md（上游 2026-12 起分 getting-started/guides/reference/runbooks 四目录）。
+    """递归发现 docs/help 下的中文文档（顶层 en/ 英文覆写层不属 zh 集，双语渲染走 en 映射）。
     同名文件跨目录冲突时后者覆盖前者并告警——输出为扁平 help/<stem>.html，不允许重名。"""
-    mds = sorted(p for p in help_src.rglob("*.md") if p.is_file())
+    mds = sorted(p for p in help_src.rglob("*.md")
+                 if p.is_file() and p.relative_to(help_src).parts[0] != "en")
     if len(mds) < EXPECTED_HELP_MIN:
-        raise BuildError("render", f"源仓库 docs/help/ 仅发现 {len(mds)} 篇文档（低于基线 {EXPECTED_HELP_MIN}，疑似上游结构变更）")
+        raise BuildError("render", f"源仓库 docs/help/ 仅发现 {len(mds)} 篇中文文档"
+                                   f"（低于基线 {EXPECTED_HELP_MIN}，疑似上游结构变更）")
     seen: dict[str, Path] = {}
     for p in mds:
         if p.stem in seen and seen[p.stem].parent != p.parent:
@@ -517,50 +590,104 @@ def discover_help_mds(help_src: Path) -> list[Path]:
     return mds
 
 
-def build_doc_metas(mds: list[Path]) -> list[dict]:
-    if not mds:
-        raise BuildError("render", "源仓库 docs/help/ 无 markdown 文档")
+def discover_en_docs(help_src: Path, zh_rels: set[str]) -> dict[str, Path]:
+    """英文覆写层映射：en/<zh 相对路径>.md → 路径（仅收录有英文版的文档）。"""
+    en_dir = help_src / "en"
+    out: dict[str, Path] = {}
+    if en_dir.is_dir():
+        for p in sorted(en_dir.rglob("*.md")):
+            rel = p.relative_to(en_dir).as_posix()
+            if rel in zh_rels:
+                out[rel] = p
+    return out
+
+
+def load_help_catalog(help_src: Path) -> dict | None:
+    """读上游目录清单 manifest.json（顺序 / 分组 / 双语标题的真相源）。
+
+    缺失时打印 WARN 并返回 None——构建回退到文件树推断（老结构上游仍可构建），
+    但顺序与分组不再有 manifest 保证。
+    """
+    mf = help_src / "manifest.json"
+    if not mf.is_file():
+        print("[WARN] upstream/docs/help 缺少 manifest.json，目录清单回退到文件树推断",
+              file=sys.stderr)
+        return None
+    return json.loads(mf.read_text(encoding="utf-8"))
+
+
+def _doc_key(name: str) -> str:
+    """i18n 文档键：manifest name 的 stem（不随编号重排漂移，跨目录唯一）。"""
+    return "d" + Path(name).stem.lower()
+
+
+def _tag_for(group: str, name: str) -> str:
+    """卡片标签口径（按分组）：reference/runbooks → manual；附录 README → install；其余 → topic。"""
+    if group in ("reference", "runbooks"):
+        return "manual"
+    if group == "" and Path(name).stem == "README":
+        return "install"
+    return "topic"
+
+
+def build_catalog(help_src: Path, mds: list[Path], en_map: dict[str, Path],
+                  catalog: dict | None) -> tuple[list[dict], list[str], list[tuple[str, dict]]]:
+    """由 manifest（或推断回退）构建文档元数据、分组渲染序与分组标签。
+
+    metas 每项：key/no/label/group/href/en_href/title/title_en/digest/digest_en/tag，
+    顺序 = manifest 顺序（回退时 = 文件树排序）。分组渲染序 = manifest groups 顺序，
+    附录组（key 为 ""，manifest 里列首位）恒排最后。
+    """
+    zh_by_rel = {p.relative_to(help_src).as_posix(): p for p in mds}
+    if catalog is not None:
+        raw = [d for d in catalog.get("docs", []) if d["name"] in zh_by_rel]
+        missing = sorted(set(zh_by_rel) - {d["name"] for d in raw})
+        if missing:
+            raise BuildError("render", "docs/help 存在 manifest 未登记的文档（上游清单与文件树"
+                                       f"不一致）：{', '.join(missing)}")
+        groups = catalog.get("groups", [])
+        group_labels = [(g.get("key", ""), {"zh": g.get("label_zh") or g.get("key") or "附录",
+                                            "en": g.get("label_en") or g.get("key") or "Appendix"})
+                        for g in groups]
+    else:
+        raw = [{"name": rel, "group": _doc_group(Path(rel)),
+                "title": help_meta(zh_by_rel[rel])[0]} for rel in sorted(zh_by_rel)]
+        dirs = sorted({d["group"] for d in raw if d["group"]})
+        group_labels = [(k, {"zh": k, "en": k}) for k in dirs] + [("", {"zh": "附录", "en": "Appendix"})]
+    group_order = [k for k, _ in group_labels if k] + ([""] if any(k == "" for k, _ in group_labels) else [])
+
     metas = []
-    for md in mds:
-        stem = md.stem
-        if stem == "README":
-            no, key, label = "00", "dinst", "INSTALL"
-        else:
-            prefix = stem.split("-", 1)[0]
-            no = prefix if prefix.isdigit() else stem
-            key, label = f"d{no}", f"{no} · HELP"
-        title, digest = help_meta(md)
-        metas.append({"no": no, "key": key, "label": label, "href": f"{stem}.html",
-                      "title": title, "digest": digest})
-    return metas
-
-
-def assign_groups(metas: list[dict]) -> dict[str, list[dict]]:
-    by_no = {m["no"]: m for m in metas}
-    remaining = set(by_no)
-    assignment: dict[str, list[dict]] = {}
-    for gid, _gkey, nos in DOC_GROUPS:
-        assignment[gid] = [by_no[n] for n in nos if n in by_no]
-        remaining -= set(nos)
-    for no in sorted(remaining):  # 未入表的新文档归入最后一个分组
-        assignment["ops"].append(by_no[no])
-    return assignment
+    for e in raw:
+        rel = e["name"]
+        stem = Path(rel).stem
+        title, digest = help_meta(zh_by_rel[rel])
+        en_path = en_map.get(rel)
+        no = stem.split("-", 1)[0] if stem.split("-", 1)[0].isdigit() else stem
+        metas.append({
+            "key": _doc_key(rel), "no": no,
+            "label": f"{no} · HELP" if no != stem else stem,
+            "group": e.get("group", ""), "href": f"{stem}.html",
+            "en_href": f"en/{rel[:-3]}.html" if en_path else None,
+            "title": title, "title_en": e.get("title_en") or title,
+            "digest": digest, "digest_en": help_meta(en_path)[1] if en_path else digest,
+            "tag": _tag_for(e.get("group", ""), rel),
+        })
+    return metas, group_order, group_labels
 
 
 def _dcard_html(m: dict) -> str:
-    tagk = DOC_TAGS.get(m["no"], "topic")
     return (f'<a class="doc-card" href="help/{m["href"]}" data-proto-id="docs-card-{m["key"]}">\n'
-            f'  <span class="no mono">{m["label"]} · <span data-i18n="tag.{tagk}">专题</span></span>\n'
+            f'  <span class="no mono">{m["label"]} · <span data-i18n="tag.{m["tag"]}">专题</span></span>\n'
             f'  <span class="tt" data-i18n="{m["key"]}.t">…</span>\n'
             f'  <span class="ds" data-i18n="{m["key"]}.d">…</span>\n'
             f'</a>')
 
 
 def _group_html(gid: str, cards: list[dict]) -> str:
-    gkey = dict((g[0], g[1]) for g in DOC_GROUPS)[gid]
+    ik = "appendix" if gid == "" else gid
     cards_html = "".join(_dcard_html(m) for m in cards)
-    return (f'<div class="doc-group" data-proto-id="docs-group-{gid}">\n'
-            f'  <h3><span data-i18n="{gkey}">…</span><span class="cnt">{len(cards)}</span></h3>\n'
+    return (f'<div class="doc-group" data-proto-id="docs-group-{ik}">\n'
+            f'  <h3><span data-i18n="grp.{ik}.t">…</span><span class="cnt">{len(cards)}</span></h3>\n'
             f'  <div class="doc-grid">{cards_html}</div>\n'
             f'</div>')
 
@@ -588,7 +715,10 @@ def _scan_json_object(text: str, start: int) -> int:
     raise BuildError("render", "PROTO_I18N 字典未闭合（真相源漂移）")
 
 
-def update_i18n_docs(html: str, metas: list[dict]) -> str:
+def update_i18n_docs(html: str, metas: list[dict],
+                     group_labels: list[tuple[str, dict]]) -> str:
+    """docs.html 的 PROTO_I18N：zh pack = manifest title + zh 摘要；en pack = title_en
+    （回退 zh title）+ en 摘要；分组标签键 grp.<key>.t 由 manifest groups 生成。"""
     marker = "window.PROTO_I18N = "
     pos = html.find(marker)
     if pos < 0:
@@ -596,75 +726,148 @@ def update_i18n_docs(html: str, metas: list[dict]) -> str:
     start = html.index("{", pos + len(marker))
     end = _scan_json_object(html, start)
     i18n = json.loads(html[start:end + 1])
-    fresh = {m["key"] + s for m in metas for s in (".t", ".d")}
+    fresh_docs = {m["key"] + s for m in metas for s in (".t", ".d")}
+    grp_key = lambda g: "grp." + ("appendix" if g == "" else g) + ".t"
+    fresh_grp = {grp_key(g) for g, _ in group_labels}
     for lang in ("zh", "en"):
         pack = i18n.get(lang)
         if not isinstance(pack, dict):
             raise BuildError("render", f"PROTO_I18N 缺少 {lang} 字典")
-        # 先删失效文档键（集合变化），再原位更新/追加（保持既有键序，diff 最小）
-        for key in [k for k in pack if DOC_KEY_RE.match(k) and k not in fresh]:
+        # 先删失效文档/分组键（集合变化），再原位更新/追加（保持既有键序，diff 最小）
+        for key in [k for k in pack if DOC_KEY_RE.match(k) and k not in fresh_docs]:
+            del pack[key]
+        for key in [k for k in pack if GRP_KEY_RE.match(k) and k not in fresh_grp]:
             del pack[key]
         for m in metas:
-            pack[m["key"] + ".t"] = m["title"]
-            pack[m["key"] + ".d"] = m["digest"]
+            pack[m["key"] + ".t"] = m["title"] if lang == "zh" else (m["title_en"] or m["title"])
+            pack[m["key"] + ".d"] = m["digest"] if lang == "zh" else (m["digest_en"] or m["digest"])
+        for g, labels in group_labels:
+            pack[grp_key(g)] = labels[lang]
     return html[:start] + json.dumps(i18n, ensure_ascii=False) + html[end + 1:]
 
 
-def rebuild_doc_groups(html: str, metas: list[dict]) -> str:
-    assignment = assign_groups(metas)
-    def _repl(m: "re.Match[str]") -> str:
-        gid = m.group(1)
-        if gid not in assignment:
-            raise BuildError("render", f"未知文档分组 docs-group-{gid}")
-        return _group_html(gid, assignment[gid])
-    html, n = re.subn(r'<div class="doc-group" data-proto-id="docs-group-([a-z-]+)">.*?</div>\n</div>',
-                      _repl, html, flags=re.S)
-    if n != len(DOC_GROUPS):
-        raise BuildError("render", f"docs.html 文档分组区块匹配 {n} 处（预期 {len(DOC_GROUPS)}）")
-    return html
+# 原型 docs.html 的静态分组区块（4 块历史形态）；构建期整块替换为 manifest 驱动的 DOM
+_DOC_GROUP_BLOCK_RE = re.compile(
+    r'<div class="doc-group" data-proto-id="docs-group-[a-z-]+">.*?</div>\n</div>', re.S)
 
 
-def render_docs(tmp: Path) -> list[dict]:
+def rebuild_doc_groups(html: str, metas: list[dict], group_order: list[str]) -> str:
+    """原型静态分组区块整块替换：组数 / 组序 / 卡片随 manifest（不再断言 4 块）。"""
+    assignment: dict[str, list[dict]] = {g: [] for g in group_order}
+    for m in metas:
+        assignment.setdefault(m["group"], []).append(m)
+    blocks = list(_DOC_GROUP_BLOCK_RE.finditer(html))
+    if not blocks:
+        raise BuildError("render", "docs.html 未找到文档分组区块（真相源漂移）")
+    generated = "".join(_group_html(g, assignment.get(g, [])) for g in group_order)
+    return html[:blocks[0].start()] + generated + html[blocks[-1].end():]
+
+
+def _nav_docs(metas: list[dict], group_order: list[str], lang: str) -> list[dict]:
+    """帮助页左侧导航清单：manifest 分组序 × manifest 文档序，标题按页面语言。"""
+    out = []
+    for g in group_order:
+        for m in metas:
+            if m["group"] != g:
+                continue
+            href = m["href"] if lang == "zh" else m["en_href"]
+            if not href:
+                continue
+            out.append({"href": href, "title": m["title"] if lang == "zh" else (m["title_en"] or m["title"]),
+                        "group": g})
+    return out
+
+
+def _chrome_i18n(group_labels: list[tuple[str, dict]]) -> dict:
+    """帮助页 chrome 的 data-i18n 字典（分组标签 + 页内目录 + 相关文档 + 上一篇/下一篇 + 灯箱）。"""
+    out: dict[str, dict[str, str]] = {"zh": {}, "en": {}}
+    for g, labels in group_labels:
+        ik = "appendix" if g == "" else g
+        out["zh"][f"grp.{ik}.t"] = labels["zh"]
+        out["en"][f"grp.{ik}.t"] = labels["en"]
+    for k, (z, e) in {"help.toc": ("本页目录", "On this page"),
+                      "help.docs": ("← 文档中心", "← Documentation"),
+                      "help.prev": ("上一篇", "Previous"),
+                      "help.next": ("下一篇", "Next"),
+                      "fig.close": ("关闭 ESC", "Close ESC")}.items():
+        out["zh"][k] = z
+        out["en"][k] = e
+    return out
+
+
+def render_docs(tmp: Path) -> dict:
+    """双语渲染帮助文档 + docs.html 卡片目录。返回 {"metas","n_zh","n_en"}。"""
     up = resolve_upstream()
     help_src = up["help"]
     if not help_src.is_dir():
         raise BuildError("clone", f"上游副本缺少 docs/help/（{help_src}）")
     mds = discover_help_mds(help_src)
-    metas = build_doc_metas(mds)
-    known_stems = frozenset(m["href"][:-5] for m in metas)  # help 集内 stem（.html 去后缀）
-    # 左侧导航清单：每篇带所属分组（上游一级目录名），顺序沿用 metas（已按编号排序）
-    by_href = {m["href"]: m for m in metas}
-    nav_docs = []
-    for md in mds:
-        m = by_href.get(md.stem + ".html")
-        if m:
-            nav_docs.append({"href": m["href"], "title": m["title"],
-                             "group": _doc_group(md.relative_to(help_src))})
-    nav_docs.sort(key=lambda d: (HELP_GROUP_ORDER.index(d["group"]) if d["group"] in HELP_GROUP_ORDER
-                                 else len(HELP_GROUP_ORDER), d["href"]))
-    for md in mds:
-        href = md.stem + ".html"
-        (tmp / "help" / href).write_text(
-            md_to_html(md, md.name, known_stems, rel=md.relative_to(help_src),
-                       docs=nav_docs, current_href=href), encoding="utf-8")
+    zh_rels = {p.relative_to(help_src).as_posix() for p in mds}
+    en_map = discover_en_docs(help_src, zh_rels)
+    catalog = load_help_catalog(help_src)
+    metas, group_order, group_labels = build_catalog(help_src, mds, en_map, catalog)
+    meta_by_rel = {}
+    for e, m in zip([d for d in (catalog or {}).get("docs", []) if d["name"] in zh_rels]
+                    if catalog else [{"name": r} for r in sorted(zh_rels)], metas):
+        meta_by_rel[e["name"]] = m
+    n_en = sum(1 for m in metas if m["en_href"])
+
+    # 语言树内 .md 路径 → 输出页路径（zh 扁平 help/<stem>.html；en 嵌套 help/en/<相对路径>.html）
+    zh_lookup = {rel: Path(rel).stem + ".html" for rel in zh_rels}
+    en_lookup = {"en/" + rel: "en/" + rel[:-3] + ".html" for rel in en_map}
+    # 导航/卡片组序统一走渲染序（附录殿后）：i18n 字典仍按 manifest 原序生成无妨
+    ordered_labels = [next(x for x in group_labels if x[0] == g) for g in group_order]
+    chrome_common = {"i18n": _chrome_i18n(group_labels), "group_labels": ordered_labels}
+    nav_zh = _nav_docs(metas, group_order, "zh")
+    nav_en = _nav_docs(metas, group_order, "en")
+
+    for rel in sorted(meta_by_rel):
+        md = help_src / rel
+        m = meta_by_rel[rel]
+        stem = Path(rel).stem
+        # zh 页：扁平输出 help/<stem>.html
+        ctx = {"lang": "zh", "doc_dir": posixpath.dirname(rel), "page_dir": "",
+               "doc_lookup": zh_lookup, "fig_no": 0, "help_src": help_src}
+        chrome = {**chrome_common, "site_prefix": "../", "mermaid_prefix": "../",
+                  "page_dir": "", "en_href": m["en_href"], "zh_href": m["href"]}
+        (tmp / "help" / m["href"]).write_text(
+            md_to_html(md, md.name, ctx, docs=nav_zh, current_href=m["href"], chrome=chrome),
+            encoding="utf-8")
+        # en 页：嵌套输出 help/en/<相对路径>.html（无英文版的文档不出 en 页）
+        if not m["en_href"]:
+            continue
+        en_rel = "en/" + rel
+        page_dir = posixpath.dirname(en_rel)
+        depth = len([s for s in page_dir.split("/") if s]) + 1  # help/ 之下层数 + help 本身
+        prefix = "../" * depth
+        ctx = {"lang": "en", "doc_dir": posixpath.dirname(en_rel), "page_dir": page_dir,
+               "doc_lookup": en_lookup, "fig_no": 0, "help_src": help_src}
+        chrome = {**chrome_common, "site_prefix": prefix, "mermaid_prefix": prefix,
+                  "page_dir": page_dir,
+                  "en_href": posixpath.relpath(m["en_href"], page_dir),
+                  "zh_href": posixpath.relpath(m["href"], page_dir)}
+        out_path = tmp / "help" / m["en_href"]
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(
+            md_to_html(help_src / en_rel, (help_src / en_rel).name, ctx,
+                       docs=nav_en, current_href=m["en_href"], chrome=chrome),
+            encoding="utf-8")
     # 上游随文资源：images/ 截图 + agent 可读索引 llms.txt（CHANGELOG 等文内链接引用）
     for extra in sorted(help_src.glob("*.txt")):
         shutil.copyfile(extra, tmp / "help" / extra.name)
-    # help 文章引用的截图随文拷贝（16-prototype-annotation 起引用 images/*.png；
-    # verify 按 page.parent 解析相对路径，help 页目标为 help/images/）。
     help_images = help_src / "images"
     if help_images.is_dir():
         (tmp / "help" / "images").mkdir()
         for img in sorted(help_images.iterdir()):
             if img.is_file():
                 shutil.copyfile(img, tmp / "help" / "images" / img.name)
+    # docs.html：卡片目录（分组 DOM 构建期生成）+ i18n 双语文档键
     docs_file = tmp / "docs.html"
     html = docs_file.read_text(encoding="utf-8")
-    html = update_i18n_docs(html, metas)
-    html = rebuild_doc_groups(html, metas)
+    html = update_i18n_docs(html, metas, group_labels)
+    html = rebuild_doc_groups(html, metas, group_order)
     docs_file.write_text(html, encoding="utf-8")
-    return metas
-
+    return {"metas": metas, "n_zh": len(metas), "n_en": n_en}
 
 # ============================================================ 4b. inject_agents
 def inject_agents(index_file: Path) -> int:
@@ -745,27 +948,68 @@ def inject_gh_data(html: str) -> str:
 
 # ============================================================ 6. verify + smoke
 REF_RE = re.compile(r'(?:src|href)="([^"]+)"')
+_RAW_MD_IMG_RE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+_ID_RE = re.compile(r'id="([^"]+)"')
 
 
-def verify(dist: Path, n_help_expected: int) -> None:
+def verify(dist: Path, counts: dict) -> None:
+    """产物完整性：页数（zh + en）、资源引用、页内锚点、lang 属性、渲染残留。"""
     pages = sorted(dist.glob("*.html"))
     helps = sorted((dist / "help").glob("*.html"))
+    en_pages = sorted((dist / "help" / "en").rglob("*.html"))
     problems: list[str] = []
     index_has_agents = 'data-agent-slug=' in (dist / "index.html").read_text(encoding="utf-8")
     if len(pages) != len(PAGES):
         problems.append(f"一级页数量 {len(pages)}（预期 {len(PAGES)}）")
-    if len(helps) != n_help_expected:
-        problems.append(f"help 页数量 {len(helps)}（预期 {n_help_expected}，与源文档数一致）")
-    for page in pages + helps:
+    if len(helps) != counts["zh"]:
+        problems.append(f"help 页数量 {len(helps)}（预期 {counts['zh']}，与 manifest/zh 文档数一致）")
+    if len(en_pages) != counts["en"]:
+        problems.append(f"help/en 页数量 {len(en_pages)}（预期 {counts['en']}，与英文覆写层数一致）")
+    ids_cache: dict[Path, set[str]] = {}
+
+    def _ids(p: Path) -> set[str]:
+        if p not in ids_cache:
+            try:
+                ids_cache[p] = set(_ID_RE.findall(p.read_text(encoding="utf-8")))
+            except OSError:
+                ids_cache[p] = set()
+        return ids_cache[p]
+
+    for page in pages + helps + en_pages:
+        rel = page.relative_to(dist).as_posix()
         text = page.read_text(encoding="utf-8")
         for ref in REF_RE.findall(text):
-            if ref.startswith(("http://", "https://", "mailto:", "data:", "#")):
+            if ref.startswith("#"):
+                # 同页锚点也要存在（如 TOC / 交叉引用 #…）
+                frag = ref[1:]
+                if frag and frag not in _ids(page):
+                    problems.append(f"{rel} -> {ref}（页内锚点不存在）")
                 continue
-            target = ref.split("#", 1)[0].split("?", 1)[0]
+            if ref.startswith(("http://", "https://", "mailto:", "data:")):
+                continue
+            target, _, frag = ref.partition("#")
+            target = target.split("?", 1)[0]
             if not target:
+                if frag and frag not in _ids(page):
+                    problems.append(f"{rel} -> {ref}（页内锚点不存在）")
                 continue
             if not (page.parent / target).exists():
-                problems.append(f"{page.relative_to(dist)} -> {ref}")
+                problems.append(f"{rel} -> {ref}")
+            elif frag:
+                tp = (page.parent / target).resolve()
+                if tp.suffix == ".html" and tp.is_file() and frag not in _ids(tp):
+                    problems.append(f"{rel} -> {ref}（目标页锚点不存在）")
+        # lang 属性：help/en/ 下恒为 en，其余帮助页恒为 zh-CN（不参与默认语言英文化）
+        if rel.startswith("help/"):
+            got = re.search(r'<html lang="([^"]+)"', text[:400])
+            expected = "en" if rel.startswith("help/en/") else "zh-CN"
+            if not got or got.group(1) != expected:
+                problems.append(f"{rel} lang={got.group(1) if got else '缺失'}（预期 {expected}）")
+        # 渲染残留：未转换的 markdown 图片 / 缺 vendor 脚本的 mermaid 块
+        if _RAW_MD_IMG_RE.search(text):
+            problems.append(f"{rel} 残留未转换的 markdown 图片 ![…](…)")
+        if '<pre class="mermaid">' in text and "mermaid.min.js" not in text:
+            problems.append(f"{rel} 存在 mermaid 块但缺 vendor 脚本引用")
     if (dist / "annotator.js").exists():
         problems.append("annotator.js 不应出现在产物中")
     # 按需加载的提示词 JSON：页面 JS 会 fetch 它，缺失即点击卡片报错
@@ -797,8 +1041,11 @@ def smoke(dist: Path) -> None:
         if not ready:
             raise BuildError("smoke", "本地 http.server 未就绪")
         help_pages = sorted(p.name for p in (dist / "help").glob("*.html"))[:3]
+        en_help_pages = sorted(p.relative_to(dist).as_posix()
+                               for p in (dist / "help" / "en").rglob("*.html"))[:2]
         must_200 = ([f"/{p}" for p in PAGES]
                     + [f"/help/{h}" for h in help_pages]
+                    + [f"/{h}" for h in en_help_pages]
                     + ["/logo-64.png", "/mermaid.min.js", f"/assets/{EXPECTED_ASSETS[0]}"])
         for path in must_200:
             try:
@@ -813,7 +1060,23 @@ def smoke(dist: Path) -> None:
         except urllib.error.HTTPError as exc:
             if exc.code != 404:
                 raise BuildError("smoke", f"annotator.js HTTP {exc.code}（预期 404）")
-        print(f"[build_site] 冒烟通过：五页 + {len(help_pages)} 篇 help 页 200，annotator.js 404")
+        # zh + en 帮助页正文断言：HTTP 取回页面，<title> 与 figure 题注（图-N / Figure N）存在
+        for tree in ("help", "help/en"):
+            pick = None
+            for p in sorted((dist / tree).rglob("*.html")):
+                if "<figure" in p.read_text(encoding="utf-8"):
+                    pick = p.relative_to(dist).as_posix()
+                    break
+            if pick is None:
+                raise BuildError("smoke", f"{tree}/ 下找不到含图（figure）的帮助页")
+            body = urllib.request.urlopen(base + "/" + pick, timeout=5).read().decode("utf-8")
+            tm = re.search(r"<title>([^<]*)</title>", body)
+            if not tm or "Fenixd" not in tm.group(1):
+                raise BuildError("smoke", f"/{pick} 标题异常（{tm.group(1) if tm else '缺失'}）")
+            if not re.search(r"<figcaption>(图-\d|Figure \d)", body):
+                raise BuildError("smoke", f"/{pick} 缺 figure 题注（图-N / Figure N）")
+        print(f"[build_site] 冒烟通过：五页 + {len(help_pages)} 篇 zh help 页 + "
+              f"{len(en_help_pages)} 篇 en help 页 200，annotator.js 404，zh/en 图文页题注断言通过")
     finally:
         proc.terminate()
         try:
@@ -843,9 +1106,10 @@ def main() -> int:
         path = TMP / name
         path.write_text(sanitize(path.read_text(encoding="utf-8"), name), encoding="utf-8")
 
-    print("[build_site] 4/6 render_docs：同步 fenixd 源仓库并渲染帮助文档")
-    metas = render_docs(TMP)
-    print(f"[build_site]   渲染 help/{len(metas)} 篇，docs.html 卡片同步 {len(metas)} 篇真实文档")
+    print("[build_site] 4/6 render_docs：同步 fenixd 源仓库并渲染帮助文档（中英双语）")
+    rendered = render_docs(TMP)
+    print(f"[build_site]   渲染 help/{rendered['n_zh']} 篇 + help/en/{rendered['n_en']} 篇，"
+          f"docs.html 卡片同步 {rendered['n_zh']} 篇真实文档")
 
     print("[build_site] 4b. inject_agents：按上游 agents/*.md 重建首页 Agent 卡片与提示词")
     n_agents = inject_agents(TMP / "index.html")
@@ -856,7 +1120,7 @@ def main() -> int:
     cfile.write_text(inject_gh_data(cfile.read_text(encoding="utf-8")), encoding="utf-8")
 
     print("[build_site] 6/6 verify：资源引用完整性 + 本地冒烟")
-    verify(TMP, n_help_expected=len(metas))
+    verify(TMP, {"zh": rendered["n_zh"], "en": rendered["n_en"]})
     if DIST.exists():
         shutil.rmtree(DIST)
     TMP.rename(DIST)  # 全部成功才产出 site/dist，不产残缺站点
