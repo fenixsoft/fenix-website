@@ -22,12 +22,23 @@ import json
 import re
 import posixpath
 
+# 首帧语言守卫（<head> 内同步执行，先于渲染）：站点语言偏好缺省英文；页面语言与偏好不一致且有对应页时
+# 立即 location.replace 到对应语言页——不会先闪中文再刷新（2026-12-17 用户指令：默认英文，按用户设置切换）
+LANG_GUARD_HEAD = r"""<script>(function(){
+  var pageLang='__PAGE_LANG__', zhHref='__ZH_HREF__', enHref='__EN_HREF__';
+  var pref='en'; try{ var s=localStorage.getItem('fenixd-proto-lang'); if(s==='zh'||s==='en') pref=s; }catch(e){}
+  window.__lang=pref;
+  var langAttr=document.documentElement;
+  if(pref==='en') langAttr.lang='en'; else langAttr.lang=pref==='zh'?'zh-CN':langAttr.lang;
+  if(pref!==pageLang){ var target=pref==='zh'?zhHref:enHref; if(target){ location.replace(target); } }
+})();</script>"""
+
 CSS = r"""
 :root{--font-sans:"Archivo","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;
 --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Microsoft YaHei UI","Microsoft YaHei",monospace;
 --ink:#000;--ink-2:#1c2127;--paper:#f6f7f9;--paper-2:#edeff3;--line:#d3d8de;--line-2:#b6bdc7;
 --muted:#5f6b7c;--muted-2:#7c8797;--blue:#0f35e0;--dark:#111418;--dark-muted:#a2acb9;--dark-line:#2e353e;
---header-h:64px;--side-w:268px;--rail-w:200px;--maxw:1280px}
+--header-h:64px;--side-w:268px;--rail-w:0px;--maxw:1280px}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--header-h) + 1rem)}
 body{font-family:var(--font-sans);font-size:16px;line-height:1.65;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
@@ -57,7 +68,8 @@ nav.main a[aria-current]::after{content:"";position:absolute;left:0;right:0;bott
 .lang.lang-off{display:none}
 
 /* ---------- 布局：左侧导航 + 正文 ---------- */
-.shell{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr) var(--rail-w);gap:clamp(1.5rem,3vw,3rem);
+/* 右栏「本页目录」已移除（2026-12-17 用户指令：空间让给正文），两列布局 */
+.shell{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);gap:clamp(1.5rem,3vw,3rem);
   width:min(var(--maxw),100% - clamp(2.5rem,7vw,11rem));margin-inline:auto;padding:clamp(1.5rem,3vw,2.5rem) 0 clamp(3rem,6vw,5rem);align-items:start}
 /* ---------- 左侧导航 ---------- */
 nav.side{position:sticky;top:calc(var(--header-h) + 1.25rem);align-self:start;max-height:calc(100vh - var(--header-h) - 2.5rem);overflow:auto;
@@ -150,15 +162,6 @@ figure.help-figure figcaption{margin-top:8px;text-align:center;font-size:12px;li
 .lb .close:hover{color:#fff;border-color:var(--dark-muted)}
 
 /* ---------- 页内目录（h2/h3） ---------- */
-.toc{position:sticky;top:calc(var(--header-h) + 1.25rem);max-height:calc(100vh - var(--header-h) - 2.5rem);overflow:auto;
-  border-left:2px solid var(--line);padding:.2rem 0 .2rem 1rem;margin:0;font-size:.8125rem;line-height:1.5}
-.toc b{display:block;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:.55rem;font-weight:500}
-.toc ul{list-style:none;margin:0}
-.toc li{margin:.22rem 0}
-.toc li a{color:var(--muted);border:0}
-.toc li a:hover{color:var(--blue)}
-.toc li.l3{padding-left:.85rem}
-.toc li.l3 a{color:var(--muted-2)}
 
 /* ---------- mermaid：对齐 dashboard，图不撑破版心 ---------- */
 pre.mermaid{background:none;border:0;padding:0;margin:1.25rem 0;overflow-x:auto;text-align:center;max-width:100%}
@@ -168,7 +171,6 @@ pre.mermaid.mm-err{background:var(--paper);border:1px solid var(--line);padding:
 /* ---------- 响应式 ---------- */
 @media (max-width:1180px){
   .shell{grid-template-columns:var(--side-w) minmax(0,1fr)}
-  .toc{display:none}
 }
 @media (max-width:900px){
   nav.main{display:none}
@@ -219,9 +221,9 @@ JS = r"""
   }
 })();
 (function(){
-  // 帮助页 chrome i18n：data-i18n 字典按页面语言应用（与站点同机制；文案已按页语言静态渲染，应用为幂等）
+  // 帮助页 chrome i18n：按站点语言偏好应用（首帧守卫脚本已保证偏好与页面语言一致，此处为幂等复核）
   var DICT=__CHROME_I18N__;
-  var lang=document.documentElement.lang==='en'?'en':'zh';
+  var lang=(function(){try{return localStorage.getItem('fenixd-proto-lang')||'en'}catch(e){return 'en'}})();
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     var v=(DICT[lang]||{})[el.getAttribute('data-i18n')];
     if(v!=null) el.textContent=v;
@@ -232,8 +234,8 @@ JS = r"""
     var z=box.getAttribute('data-href-zh')||'',e=box.getAttribute('data-href-en')||'';
     var here=location.pathname.split('/').pop();
     var bz=document.getElementById('lang-zh'),be=document.getElementById('lang-en');
-    if(bz) bz.addEventListener('click',function(){ if(z&&z!==here) location.href=z; });
-    if(be) be.addEventListener('click',function(){ if(e&&e!==here) location.href=e; });
+    if(bz) bz.addEventListener('click',function(){ try{localStorage.setItem('fenixd-proto-lang','zh')}catch(x){}; if(z&&z!==here) location.href=z; });
+    if(be) be.addEventListener('click',function(){ try{localStorage.setItem('fenixd-proto-lang','en')}catch(x){}; if(e&&e!==here) location.href=e; });
   }
   // 灯箱：figure 截图点击放大（ESC / 关闭按钮 / 点击遮罩关闭）
   var lb=document.getElementById('lb');
@@ -428,10 +430,13 @@ def render_page(*, body_html: str, title: str, fname: str, lang: str,
     return (
         '<!DOCTYPE html><html lang="' + lang_attr + '"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>' + _esc(title) + ' · Fenixd ' + help_word + '</title><style>' + CSS + '</style></head><body>'
+        '<title>' + _esc(title) + ' · Fenixd ' + help_word + '</title><style>' + CSS + '</style>'
+        + LANG_GUARD_HEAD.replace('__PAGE_LANG__', lang).replace('__ZH_HREF__', _esc(chrome.get("zh_href") or ""))
+                             .replace('__EN_HREF__', _esc(chrome.get("en_href") or ""))
+        + '</head><body>'
         + header
         + '<div class="shell">' + nav + '<article><div class="title-row"><h1>' + _esc(title) + '</h1>' + updated_html + '</div>' + body_html
-        + pager + '<p class="meta">' + foot + '</p></article>' + (toc or '<div class="toc-rail-spacer"></div>') + '</div>'
+        + pager + '<p class="meta">' + foot + '</p></article></div>'
         + LB_HTML + page_js + mm_js
         + '</body></html>'
     )
