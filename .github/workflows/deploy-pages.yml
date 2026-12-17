@@ -79,6 +79,12 @@ jobs:
             for f in specs/website-home-primary-pages/prototype/help/*.html; do
               echo "https://${CDN_DOMAIN}/help/$(basename "$f")"
             done
+            # 英文覆写层渲染页：站内输出为嵌套布局 help/en/<相对路径>.html，按 upstream
+            # 副本树（同相对路径）映射 URL，避免英文页漏预热（bilingual-help-docs-manifest 4.5）
+            find upstream/docs/help/en -name '*.md' | sort | while IFS= read -r f; do
+              rel="${f#upstream/docs/help/en/}"
+              echo "https://${CDN_DOMAIN}/help/en/${rel%.md}.html"
+            done
           } > warmup-urls.txt
           echo "预热清单 $(wc -l < warmup-urls.txt) 条："
           head -8 warmup-urls.txt

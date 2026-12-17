@@ -1,8 +1,8 @@
 # 升级与迁移
 
-> 最后更新：2026-12-03 ｜ 适用版本：≥ v0.2.30
+> 最后更新：2026-12-16 ｜ 适用版本：≥ v0.2.31
 
-fenixd 框架的版本升级、配置与数据迁移、破坏性变更应对与回退的操作手册。初装流程不在本篇（全新部署见[部署手册](../install.md)）；更新失败的现象级排查见[自动更新排障](13-self-update.md)（本篇聚焦动作序列，那篇聚焦失败原因）。
+本篇给出 fenixd 版本升级、配置与数据迁移、破坏性变更应对与回退各自的操作序列。初装流程见仓库 `docs/install.md`（部署手册）；更新失败的现象级排查见[自动更新排障](13-self-update.md)（本篇聚焦动作序列，那篇聚焦失败原因）。
 
 ## 升级路径速查
 
@@ -13,7 +13,7 @@ fenixd 框架的版本升级、配置与数据迁移、破坏性变更应对与�
 
 形态判定：`read_framework_version` 读框架根 `VERSION` 文件，缺失/不可读即源码形态：「自动更新」页签会显示形态标识，源码形态不出现一键更新按钮。
 
-## 制品形态：自动更新标准流程
+## 制品形态升级
 
 ### 1. 检查（自动，无需操作）
 
@@ -27,14 +27,14 @@ Dashboard 配置页「自动更新」页签展示当前/远端版本与最近检
 
 点击后框架执行以下编排（进度落 `status.json` 的 `apply` 段，审计落 `audits.jsonl`）：
 
-1. 下载 Release 制品 + sha256 强校验 → 解压到框架同级 staging → 按制品完整性清单断言；
-2. 存在在飞 run 时拒绝执行（等 run 完成再试）；
-3. 停全部服务化进程（各项目 daemon unit + dashboard unit）；
-4. 旧框架目录保留为同级 `fenixd.old-<时间戳>` 回滚副本；
-5. staging 原位就位（**框架根路径不变**，既有项目 `.fenix/` 骨架与 skills 软链全部继续有效）；
+1. 下载 Release 制品 + sha256 强校验 → 解压到框架同级 staging → 按制品完整性清单断言。
+2. 存在在飞 run 时拒绝执行（等 run 完成再试）。
+3. 停全部服务化进程（各项目 daemon unit + dashboard unit）。
+4. 旧框架目录保留为同级 `fenixd.old-<时间戳>` 回滚副本。
+5. staging 原位就位（**框架根路径不变**，既有项目 `.fenix/` 骨架与 skills 软链全部继续有效）。
 6. 按逆序拉起全部服务。
 
-dsh-plugins 同步更新：新版解压到旧插件目录同级，各 CLI 可管理 profile 中指向旧目录的 fenix 插件自动重注册（非 fenix 插件零触碰）。
+dsh-plugins 也会同步更新。新版解压到旧插件目录同级，各 CLI 可管理 profile 中指向旧目录的 fenix 插件自动重注册（非 fenix 插件零触碰）。
 
 ### CLI 用法（无 Dashboard 的部署）
 
@@ -45,13 +45,13 @@ python3 bin/fenix_update.py apply    # 触发一键更新（分离编排进程�
 python3 bin/fenix_update.py status   # 查看状态摘要（--json 输出完整状态）
 ```
 
-## 源码形态：手动升级
+## 源码形态升级
 
 ```bash
 cd <框架根> && git pull && python3 install.sh   # 依赖变化时重跑安装（幂等）
 ```
 
-源码形态不参与自动更新；升级前建议确认工作区干净（有本地改动先提交或暂存），升级后重启项目 daemon 与 dashboard 生效。
+源码形态不参与自动更新。升级前建议确认工作区干净（有本地改动先提交或暂存），升级后重启项目 daemon 与 dashboard 生效。
 
 ## 数据与配置迁移
 
@@ -109,8 +109,8 @@ systemctl start 'fenixd-*.service' fenix-dashboard.service
 
 ## 相关文档
 
-- [部署手册](../install.md) — §12「更新与版本演进」为升级机制的原初描述（工作方式与配置键）
+- 部署手册 `docs/install.md` §12「更新与版本演进」为升级机制的原初描述（工作方式与配置键）
 - [自动更新排障](13-self-update.md) — status.json 字段解读、常见失败原因（限流/私库凭证/Windows 占用/在飞 run 拒绝）、更新中断后半换装态的人工恢复、救援 agent
-- [FAQ 与故障排查](12-faq.md) — 升级相关的运行面问题（daemon 重启断档、重启排水窗口）
-- [配置参考 · update](../reference/09-config.md#update自动更新add-auto-update) — `update.enabled / interval_hours / mirror` 配置键
+- [故障排查](12-faq.md) — 升级相关的运行面问题（daemon 重启断档、重启排水窗口）
+- [配置参考 · update](../reference/09-config.md#update自动更新) — `update.enabled / interval_hours / mirror` 配置键
 - [安全与隐私](../guides/17-safety-privacy.md) — 更新检查的数据边界（匿名查询、凭证只读使用）
