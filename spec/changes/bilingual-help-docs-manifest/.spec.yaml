@@ -2,3 +2,5 @@ schema: spec-driven
 created: 2026-12-17
 mode: full
 title: 帮助文档双语渲染与清单同步
+title_en: Bilingual help docs rendering and catalog manifest sync
+locale: en
