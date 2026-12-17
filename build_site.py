@@ -799,6 +799,28 @@ def _nav_docs(metas: list[dict], group_order: list[str], lang: str) -> list[dict
     return out
 
 
+_SITE_NAV_I18N_CACHE: dict | None = None
+
+
+def _site_nav_i18n() -> tuple[dict, dict]:
+    """从首页真相源的 PROTO_I18N 提取页头用到的键（nav.* / brand.* / lang.*），返回 (en, zh) 两字典。"""
+    global _SITE_NAV_I18N_CACHE
+    if _SITE_NAV_I18N_CACHE is not None:
+        return _SITE_NAV_I18N_CACHE
+    html = (PROTO / "index.html").read_text(encoding="utf-8")
+    marker = "window.PROTO_I18N = "
+    pos = html.find(marker)
+    if pos < 0:
+        raise BuildError("render", "首页缺少 PROTO_I18N 字典")
+    start = html.index("{", pos + len(marker))
+    i18n = json.loads(html[start:_scan_json_object(html, start) + 1])
+    keys = [k for k in i18n.get("en", {}) if k.startswith(("nav.", "brand.", "lang."))]
+    en = {k: i18n["en"][k] for k in keys}
+    zh = {k: i18n.get("zh", {}).get(k, k) for k in keys}
+    _SITE_NAV_I18N_CACHE = (en, zh)
+    return _SITE_NAV_I18N_CACHE
+
+
 def _chrome_i18n(group_labels: list[tuple[str, dict]]) -> dict:
     """帮助页 chrome 的 data-i18n 字典（分组标签 + 页内目录 + 相关文档 + 上一篇/下一篇 + 灯箱）。"""
     out: dict[str, dict[str, str]] = {"zh": {}, "en": {}}
@@ -806,6 +828,13 @@ def _chrome_i18n(group_labels: list[tuple[str, dict]]) -> dict:
         ik = "appendix" if g == "" else g
         out["zh"][f"grp.{ik}.t"] = labels["zh"]
         out["en"][f"grp.{ik}.t"] = labels["en"]
+    # 页头站点导航（从首页真相源的 PROTO_I18N 取 nav.* 两语字典，与主站逐字同源）
+    try:
+        nav_en, nav_zh = _site_nav_i18n()
+        out["en"].update(nav_en)
+        out["zh"].update(nav_zh)
+    except Exception as exc:  # noqa: BLE001 — 页头字典缺失不阻断构建，退回静态中文
+        print(f"[build_site]   WARN：页头导航字典提取失败，帮助页导航保持中文：{exc}")
     for k, (z, e) in {"help.toc": ("本页目录", "On this page"),
                       "help.docs": ("← 文档中心", "← Documentation"),
                       "help.prev": ("上一篇", "Previous"),

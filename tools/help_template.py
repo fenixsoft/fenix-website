@@ -120,14 +120,15 @@ article .meta{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);
 /* ---------- 图片 figure（镜像 Dashboard 帮助中心：≤80% 内容宽 + 居中题注） ---------- */
 figure.help-figure{max-width:80%;margin:16px auto}
 figure.help-figure-png{width:fit-content}
-figure.help-figure-svg{max-width:none}
+figure.help-figure-svg{max-width:none;margin:16px 0}
+figure.help-figure-svg .fenix-diagram-wrap{cursor:zoom-in}
 figure.help-figure img{margin:0;border:1px solid var(--line);cursor:zoom-in}
 figure.help-figure figcaption{margin-top:8px;text-align:center;font-size:12px;line-height:1.6;color:var(--muted-2)}
 
 /* ---------- 语义 SVG 图：构建期内联，.fd-* 词表着色（颜色全走站点 CSS 变量） ---------- */
 /* 词表与 Dashboard 帮助中心同构：填充/描边/文字色映射到本站变量；强调色（主色）
    只出现在 .fd-node.hot 与 .fd-edge.entry；零 animation / transition（静态渲染红线）。 */
-.fenix-diagram-wrap{display:block;max-width:80%;margin:0 auto}
+.fenix-diagram-wrap{display:block;max-width:none;margin:0}
 .fenix-diagram{display:block;width:100%;height:auto;margin:16px auto;box-sizing:border-box;font-family:var(--font-sans)}
 .fenix-diagram text{font-family:inherit}
 .fd-band{fill:var(--paper-2);stroke:var(--line-2);stroke-width:1}
@@ -157,6 +158,9 @@ figure.help-figure figcaption{margin-top:8px;text-align:center;font-size:12px;li
 .lb{position:fixed;inset:0;z-index:300;background:rgba(17,20,24,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem;padding:clamp(1.2rem,5vw,4rem)}
 .lb.on{display:flex}
 .lb img{max-width:min(1240px,92vw);max-height:78vh;border:1px solid var(--dark-line);background:var(--dark)}
+.lb .lb-svg{width:min(1240px,92vw)}
+.lb .lb-svg svg{width:100%;height:auto;display:block}
+.lb .lb-svg{background:var(--paper);border:1px solid var(--dark-line);padding:16px;border-radius:6px}
 .lb .cap{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dark-muted);text-align:center}
 .lb .close{position:absolute;top:1.2rem;right:1.4rem;color:var(--dark-muted);border:1px solid var(--dark-line);border-radius:2px;padding:.45rem .7rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase}
 .lb .close:hover{color:#fff;border-color:var(--dark-muted)}
@@ -195,6 +199,7 @@ pre.mermaid.mm-err{background:var(--paper);border:1px solid var(--line);padding:
   article table{font-size:.82rem}
   figure.help-figure{max-width:100%}
   .fenix-diagram-wrap{max-width:100%}
+  figure.help-figure-svg{max-width:none}
 }
 """
 
@@ -241,14 +246,25 @@ JS = r"""
   var lb=document.getElementById('lb');
   if(lb){
     var limg=document.getElementById('lbImg'),lcap=document.getElementById('lbCap');
+    var figCap=function(fig,fallback){var fc=fig&&fig.querySelector('figcaption');return fc?fc.textContent:(fallback||'');};
     document.querySelectorAll('figure.help-figure img').forEach(function(im){
       im.addEventListener('click',function(){
         limg.src=im.currentSrc||im.src;limg.alt=im.alt;
-        var fig=im.closest('figure'),fc=fig&&fig.querySelector('figcaption');
-        lcap.textContent=fc?fc.textContent:(im.alt||'');
+        limg.style.display='';
+        lcap.textContent=figCap(im.closest('figure'),im.alt);
         lb.classList.add('on');
       });
     });
+    // 语义 SVG 门面图：点击把内联 <svg> 克隆进灯箱（SVG 本身无颜色，须连同页面 CSS 词表一起在内联形态展示）
+    var lbSvg=document.getElementById('lbSvg');
+    if(lbSvg){
+      document.querySelectorAll('figure.help-figure-svg .fenix-diagram-wrap').forEach(function(w){
+        w.setAttribute('tabindex','0');w.setAttribute('role','button');
+        var open=function(){var s=w.querySelector('svg');if(!s)return;lbSvg.innerHTML='';lbSvg.appendChild(s.cloneNode(true));limg.style.display='none';lcap.textContent=figCap(w.closest('figure'),'');lb.classList.add('on');};
+        w.addEventListener('click',open);
+        w.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open();}});
+      });
+    }
     var close=function(){lb.classList.remove('on')};
     document.getElementById('lbClose').addEventListener('click',close);
     lb.addEventListener('click',function(ev){if(ev.target===lb)close()});
@@ -305,7 +321,7 @@ MM_JS = r"""
 
 LB_HTML = ('<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="image viewer">'
            '<button class="close" type="button" id="lbClose" data-i18n="fig.close">关闭 ESC</button>'
-           '<img id="lbImg" src="" alt=""><div class="cap" id="lbCap"></div></div>')
+           '<img id="lbImg" src="" alt=""><div id="lbSvg" class="lb-svg"></div><div class="cap" id="lbCap"></div></div>')
 
 
 def _esc(s: str) -> str:
