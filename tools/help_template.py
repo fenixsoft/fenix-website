@@ -157,7 +157,14 @@ figure.help-figure figcaption{margin-top:8px;text-align:center;font-size:12px;li
 /* ---------- 灯箱（自一级页内嵌灯箱迁移：深色遮罩常量 + 站点暗色变量） ---------- */
 .lb{position:fixed;inset:0;z-index:300;background:rgba(17,20,24,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem;padding:clamp(1.2rem,5vw,4rem)}
 .lb.on{display:flex}
-.lb img{max-width:min(1240px,92vw);max-height:78vh;border:1px solid var(--dark-line);background:var(--dark)}
+.lb .frame{position:relative;display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;width:100%;overflow:hidden;cursor:grab}
+.lb .frame.dragging{cursor:grabbing}
+.lb img{max-width:none;max-height:none;width:auto;height:auto;display:block;transform-origin:0 0;user-select:none;-webkit-user-drag:none;border:1px solid var(--dark-line);background:var(--dark);transition:transform .12s ease}
+.lb .frame.dragging img{transition:none}
+.lb .bar{display:flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;color:var(--muted-2)}
+.lb .bar button{color:var(--muted-2);border:1px solid var(--dark-line);border-radius:4px;padding:.35rem .6rem;background:transparent;cursor:pointer;font:inherit;letter-spacing:inherit}
+.lb .bar button:hover{color:#fff;border-color:var(--muted-2)}
+.lb .bar .zoom{min-width:4.5em;text-align:center}
 .lb .lb-svg{width:min(1240px,92vw)}
 .lb .lb-svg svg{width:100%;height:auto;display:block}
 .lb .lb-svg{background:var(--paper);border:1px solid var(--dark-line);padding:16px;border-radius:6px}
@@ -242,33 +249,57 @@ JS = r"""
     if(bz) bz.addEventListener('click',function(){ try{localStorage.setItem('fenixd-proto-lang','zh')}catch(x){}; if(z&&z!==here) location.href=z; });
     if(be) be.addEventListener('click',function(){ try{localStorage.setItem('fenixd-proto-lang','en')}catch(x){}; if(e&&e!==here) location.href=e; });
   }
-  // 灯箱：figure 截图点击放大（ESC / 关闭按钮 / 点击遮罩关闭）
+  // 灯箱 = 原图查看器：始终加载原图；默认适配视口；滚轮缩放（以指针为中心）；双击 适配↔1:1；拖拽平移；按钮 +/−/适配；Esc 关闭
   var lb=document.getElementById('lb');
   if(lb){
-    var limg=document.getElementById('lbImg'),lcap=document.getElementById('lbCap');
-    var figCap=function(fig,fallback){var fc=fig&&fig.querySelector('figcaption');return fc?fc.textContent:(fallback||'');};
+    var limg=document.getElementById('lbImg'),lcap=document.getElementById('lbCap'),lbSvg=document.getElementById('lbSvg');
+    var frame=lb.querySelector('.frame'),zoomEl=document.getElementById('lbZoom'),hintEl=document.getElementById('lbHint');
+    var scale=1,minScale=.1,maxScale=8,tx=0,ty=0,fitScale=1,natural=[0,0],drag=null;
+    function vp(){return [frame.clientWidth-16,frame.clientHeight-16];}
+    function apply(){limg.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';if(zoomEl)zoomEl.textContent=Math.round(scale*100)+'%';}
+    function fit(){var w=natural[0],h=natural[1];if(!w||!h)return;var v=vp();fitScale=Math.min(v[0]/w,v[1]/h,1);scale=fitScale;tx=(v[0]-w*scale)/2+8;ty=(v[1]-h*scale)/2+8;apply();}
+    function zoomAt(cx,cy,f){var ns=Math.min(maxScale,Math.max(minScale,scale*f));f=ns/scale;tx=cx-(cx-tx)*f;ty=cy-(cy-ty)*f;scale=ns;apply();}
+    function figCap(fig,fallback){var fc=fig&&fig.querySelector('figcaption');return fc?fc.textContent:(fallback||'');}
     document.querySelectorAll('figure.help-figure img').forEach(function(im){
       im.addEventListener('click',function(){
+        if(lb.classList.contains('on'))return;
+        lb.classList.remove('svg');lbSvg.innerHTML='';limg.style.display='';
+        limg.onload=function(){natural=[limg.naturalWidth,limg.naturalHeight];fit();if(hintEl&&natural[0])hintEl.setAttribute('data-size',natural[0]+'×'+natural[1]);};
         limg.src=im.currentSrc||im.src;limg.alt=im.alt;
-        limg.style.display='';
         lcap.textContent=figCap(im.closest('figure'),im.alt);
-        lb.classList.add('on');
+        scale=1;tx=ty=0;apply();lb.classList.add('on');
       });
     });
-    // 语义 SVG 门面图：点击把内联 <svg> 克隆进灯箱（SVG 本身无颜色，须连同页面 CSS 词表一起在内联形态展示）
-    var lbSvg=document.getElementById('lbSvg');
+    // 语义 SVG 门面图：克隆内联 <svg> 到浅色面板（SVG 无颜色，须带页面 CSS 词表在内联形态展示）；按宽度适配
     if(lbSvg){
       document.querySelectorAll('figure.help-figure-svg .fenix-diagram-wrap').forEach(function(w){
         w.setAttribute('tabindex','0');w.setAttribute('role','button');
-        var open=function(){var s=w.querySelector('svg');if(!s)return;lbSvg.innerHTML='';lbSvg.appendChild(s.cloneNode(true));limg.style.display='none';lcap.textContent=figCap(w.closest('figure'),'');lb.classList.add('on');};
+        var open=function(){var s=w.querySelector('svg');if(!s)return;lbSvg.innerHTML='';lbSvg.appendChild(s.cloneNode(true));limg.style.display='none';lcap.textContent=figCap(w.closest('figure'),'');lb.classList.add('on');lb.classList.add('svg');};
         w.addEventListener('click',open);
         w.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();open();}});
       });
     }
-    var close=function(){lb.classList.remove('on')};
+    frame.addEventListener('wheel',function(e){if(lb.classList.contains('svg'))return;e.preventDefault();var r=frame.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1.15:1/1.15);},{passive:false});
+    frame.addEventListener('dblclick',function(e){if(lb.classList.contains('svg'))return;e.preventDefault();e.stopPropagation();var r=frame.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top;if(Math.abs(scale-1)<=.02){fit();}else{var f=1/scale;tx=cx-(cx-tx)*f;ty=cy-(cy-ty)*f;scale=1;apply();}});
+    frame.addEventListener('pointerdown',function(e){if(e.target!==limg||e.button!==0)return;drag={x:e.clientX,y:e.clientY,tx:tx,ty:ty,moved:false,onImg:true};});
+    frame.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<=3)return;if(!drag.moved){drag.moved=true;frame.classList.add('dragging');try{frame.setPointerCapture(e.pointerId)}catch(x){}}tx=drag.tx+dx;ty=drag.ty+dy;apply();});
+    var lastGesture=null;function endDrag(){lastGesture=drag;drag=null;frame.classList.remove('dragging');}
+    frame.addEventListener('pointerup',endDrag);frame.addEventListener('pointercancel',endDrag);
+    var zin=document.getElementById('lbZoomIn'),zout=document.getElementById('lbZoomOut'),zfit=document.getElementById('lbZoomFit');
+    if(zin)zin.addEventListener('click',function(){var v=vp();zoomAt(v[0]/2,v[1]/2,1.25);});
+    if(zout)zout.addEventListener('click',function(){var v=vp();zoomAt(v[0]/2,v[1]/2,1/1.25);});
+    if(zfit)zfit.addEventListener('click',fit);
+    var close=function(){lb.classList.remove('on');lb.classList.remove('svg');limg.removeAttribute('src');lbSvg.innerHTML='';};
     document.getElementById('lbClose').addEventListener('click',close);
-    lb.addEventListener('click',function(ev){if(ev.target===lb)close()});
-    document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close()});
+    frame.addEventListener('click',function(ev){var g=drag||lastGesture;lastGesture=null;if(ev.target===frame&&(!g||!g.moved)&&!(g&&g.onImg))close();});
+    document.addEventListener('keydown',function(ev){
+      if(!lb.classList.contains('on'))return;
+      if(ev.key==='Escape')close();
+      else if(ev.key==='+'||ev.key==='='){var v=vp();zoomAt(v[0]/2,v[1]/2,1.25);}
+      else if(ev.key==='-'){var v=vp();zoomAt(v[0]/2,v[1]/2,1/1.25);}
+      else if(ev.key==='0')fit();
+    });
+    window.addEventListener('resize',function(){if(lb.classList.contains('on'))fit();});
   }
 })();
 """
@@ -321,7 +352,14 @@ MM_JS = r"""
 
 LB_HTML = ('<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="image viewer">'
            '<button class="close" type="button" id="lbClose" data-i18n="fig.close">关闭 ESC</button>'
-           '<img id="lbImg" src="" alt=""><div id="lbSvg" class="lb-svg"></div><div class="cap" id="lbCap"></div></div>')
+           '<div class="frame"><img id="lbImg" src="" alt="" draggable="false"><div id="lbSvg" class="lb-svg"></div></div>'
+           '<div class="bar">'
+           '<button type="button" id="lbZoomOut" data-i18n="fig.zoomOut">缩小</button>'
+           '<span class="zoom" id="lbZoom">100%</span>'
+           '<button type="button" id="lbZoomIn" data-i18n="fig.zoomIn">放大</button>'
+           '<button type="button" id="lbZoomFit" data-i18n="fig.zoomFit">适配</button>'
+           '<span class="hint" id="lbHint" data-i18n="fig.hint">滚轮缩放 · 双击 1:1 · 拖拽平移</span>'
+           '</div><div class="cap" id="lbCap"></div></div>')
 
 
 def _esc(s: str) -> str:

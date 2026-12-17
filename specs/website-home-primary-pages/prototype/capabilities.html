@@ -255,7 +255,15 @@ footer .base{margin-top:clamp(2.5rem,5vw,3.5rem);padding-top:1.4rem;border-top:1
 /* ============ lightbox ============ */
 .lb{position:fixed;inset:0;z-index:300;background:rgba(17,20,24,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem;padding:clamp(1.2rem,5vw,4rem)}
 .lb.on{display:flex}
-.lb img{max-width:min(1240px,92vw);max-height:78vh;border:1px solid var(--color-dark-line-2);background:var(--color-dark)}
+.lb .frame{position:relative;display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:0;width:100%;overflow:hidden;cursor:grab}
+.lb .frame.dragging{cursor:grabbing}
+.lb img{max-width:none;max-height:none;width:auto;height:auto;display:block;transform-origin:0 0;user-select:none;-webkit-user-drag:none;border:1px solid var(--dark-line);background:var(--dark);transition:transform .12s ease}
+.lb .frame.dragging img,.lb .frame.wheeling img{transition:none}
+.lb .bar{display:flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;color:var(--muted-2)}
+.lb .bar button{color:var(--muted-2);border:1px solid var(--color-dark-line);border-radius:var(--radius);padding:.35rem .6rem;background:transparent;cursor:pointer;font:inherit;letter-spacing:inherit}
+.lb .bar button:hover{color:#fff;border-color:var(--muted-2)}
+.lb .bar .zoom{min-width:4.5em;text-align:center}
+.lb .hint{color:var(--muted-2);opacity:.75}
 .lb .cap{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-dark-muted)}
 .lb .close{position:absolute;top:1.2rem;right:1.4rem;color:var(--color-dark-muted);border:1px solid var(--color-dark-line);border-radius:var(--radius);padding:.45rem .7rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase}
 .lb .close:hover{color:#fff;border-color:var(--color-dark-muted)}
@@ -920,7 +928,14 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
 <!-- lightbox -->
 <div class="lb card-shot" id="lb" role="dialog" aria-modal="true" aria-label="image viewer">
   <button class="close" type="button" id="lbClose" data-i18n="fig.close">关闭 ESC</button>
-  <img id="lbImg" src="" alt="">
+  <div class="frame"><img id="lbImg" src="" alt="" draggable="false"></div>
+  <div class="bar">
+    <button type="button" id="lbZoomOut" aria-label="zoom out" data-i18n="fig.zoomOut">缩小</button>
+    <span class="zoom" id="lbZoom">100%</span>
+    <button type="button" id="lbZoomIn" aria-label="zoom in" data-i18n="fig.zoomIn">放大</button>
+    <button type="button" id="lbZoomFit" data-i18n="fig.zoomFit">适配</button>
+    <span class="hint" id="lbHint" data-i18n="fig.hint">滚轮缩放 · 双击 1:1 · 拖拽平移</span>
+  </div>
   <div class="cap" id="lbCap"></div>
 </div>
 
@@ -1089,6 +1104,10 @@ window.PROTO_I18N = {
     "cap.f3c": "FIG. 3 / 知识真相源 · 验收断言与能力规则回沉",
     "fig.zoom": "点击",
     "fig.close": "关闭 ESC",
+    "fig.zoomIn": "放大",
+    "fig.zoomOut": "缩小",
+    "fig.zoomFit": "适配",
+    "fig.hint": "滚轮缩放 · 双击 1:1 · 拖拽平移",
     "cap.w1c": "SPEC 生成器 · 任务逐条带验收口径，实现进度以任务完成度量化",
     "cap.w5c": "验证引擎 · 规划器生成场景，零 LLM 引擎逐条执行",
     "cap.w7c": "PM 引擎 · 14 类 Agent 实例、成功率与今日活动",
@@ -1270,6 +1289,10 @@ window.PROTO_I18N = {
     "cap.f3c": "FIG. 3 / KNOWLEDGE · ASSERTIONS AND RULES SETTLE BACK",
     "fig.zoom": "Click",
     "fig.close": "Close ESC",
+    "fig.zoomIn": "Zoom in",
+    "fig.zoomOut": "Zoom out",
+    "fig.zoomFit": "Fit",
+    "fig.hint": "Scroll to zoom · double-click for 1:1 · drag to pan",
     "cap.w1c": "SPEC GENERATOR · EVERY TASK CARRIES ITS ACCEPTANCE CRITERION",
     "cap.w5c": "VERIFY ENGINE · PLANNER GENERATES, ZERO-LLM ENGINE EXECUTES",
     "cap.w7c": "PM ENGINE · 14 AGENT ROLES, SUCCESS RATES, TODAY'S ACTIVITY",
@@ -1639,21 +1662,50 @@ window.PROTO_I18N = {
 
 /* ============ lightbox ============ */
 (function(){
+  // 灯箱 = 原图查看器：始终加载原图（无 srcset 缩放）；默认「适配视口」；滚轮缩放（0.1×–8×，以指针为中心）；
+  // 双击在 适配 / 1:1 原始像素 间切换；拖拽平移；按钮 + / − / 0（0 = 适配）；Esc 关闭。
   var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap');
-  document.querySelectorAll('img[data-lb]').forEach(function(im){
-    im.addEventListener('click',function(){
-      img.src=im.src;img.alt=im.alt;
-      var k=im.getAttribute('data-lb');
-      var lang=window.__lang||'zh';
-      var d=(window.PROTO_I18N||{})[lang]||{};
-      cap.textContent=d[k]||im.alt||'';
-      lb.classList.add('on');
-    });
-  });
-  function close(){lb.classList.remove('on')}
+  var frame=lb&&lb.querySelector('.frame'),zoomEl=document.getElementById('lbZoom'),hintEl=document.getElementById('lbHint');
+  var scale=1,minScale=.1,maxScale=8,tx=0,ty=0,fitScale=1,natural=[0,0];
+  function vp(){return [frame.clientWidth-16,frame.clientHeight-16];}
+  function apply(){img.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';if(zoomEl)zoomEl.textContent=(scale*100).toFixed(scale>=10?0:0)+'%';}
+  function fit(){var w=natural[0],h=natural[1];if(!w||!h)return;var v=vp();fitScale=Math.min(v[0]/w,v[1]/h,1);scale=fitScale;tx=(v[0]-w*scale)/2+8;ty=(v[1]-h*scale)/2+8;apply();}
+  function zoomAt(cx,cy,f){var ns=Math.min(maxScale,Math.max(minScale,scale*f));f=ns/scale;tx=cx-(cx-tx)*f;ty=cy-(cy-ty)*f;scale=ns;apply();}
+  function open(im){
+    img.onload=function(){natural=[img.naturalWidth,img.naturalHeight];fit();if(hintEl&&natural[0])hintEl.setAttribute('data-size',natural[0]+'×'+natural[1]);};
+    img.src=im.src;img.alt=im.alt;
+    var k=im.getAttribute('data-lb'),lang=window.__lang||'zh',d=(window.PROTO_I18N||{})[lang]||{};
+    cap.textContent=d[k]||im.alt||'';
+    scale=1;tx=ty=0;apply();lb.classList.add('on');
+  }
+  document.querySelectorAll('img[data-lb]').forEach(function(im){im.addEventListener('click',function(){if(lb.classList.contains('on'))return;open(im);});});
+  // 滚轮缩放（以指针为中心；无滚轮目标时以视图中心）
+  frame.addEventListener('wheel',function(e){e.preventDefault();var r=frame.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1.15:1/1.15);},{passive:false});
+  // 双击：适配 ↔ 1:1（以「当前是否已接近 1:1」判定；双击前会先触发两次 click→wheel 无关）
+  frame.addEventListener('dblclick',function(e){e.preventDefault();e.stopPropagation();var r=frame.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top;if(Math.abs(scale-1)<=.02){fit();}else{var f=1/scale;tx=cx-(cx-tx)*f;ty=cy-(cy-ty)*f;scale=1;apply();}});
+  // 拖拽平移
+  var drag=null;
+  frame.addEventListener('pointerdown',function(e){if((e.target!==img&&e.target!==frame)||e.button!==0||lb.classList.contains('svg'))return;drag={x:e.clientX,y:e.clientY,tx:tx,ty:ty,moved:false,onImg:e.target===img};});
+  frame.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<=3)return;if(!drag.moved){drag.moved=true;frame.classList.add('dragging');try{frame.setPointerCapture(e.pointerId)}catch(x){}}tx=drag.tx+dx;ty=drag.ty+dy;apply();});
+  var lastGesture=null;function endDrag(){lastGesture=drag;drag=null;frame.classList.remove('dragging');}
+  frame.addEventListener('pointerup',endDrag);frame.addEventListener('pointercancel',endDrag);
+  // 按钮
+  var zin=document.getElementById('lbZoomIn'),zout=document.getElementById('lbZoomOut'),zfit=document.getElementById('lbZoomFit');
+  if(zin)zin.addEventListener('click',function(){var v=vp();zoomAt(v[0]/2,v[1]/2,1.25);});
+  if(zout)zout.addEventListener('click',function(){var v=vp();zoomAt(v[0]/2,v[1]/2,1/1.25);});
+  if(zfit)zfit.addEventListener('click',fit);
+  function close(){lb.classList.remove('on');img.removeAttribute('src');}
   document.getElementById('lbClose').addEventListener('click',close);
-  lb.addEventListener('click',function(e){if(e.target===lb)close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  // 点击空白（frame 内但不在图上且未拖拽）关闭；图片上的点击不关闭
+  frame.addEventListener('click',function(e){var g=drag||lastGesture;lastGesture=null;if(e.target===frame&&(!g||!g.moved)&&!(g&&g.onImg))close();});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='+'||e.key==='='){var v=vp();zoomAt(v[0]/2,v[1]/2,1.25);}
+    else if(e.key==='-'){var v=vp();zoomAt(v[0]/2,v[1]/2,1/1.25);}
+    else if(e.key==='0')fit();
+  });
+  window.addEventListener('resize',function(){if(lb.classList.contains('on'))fit();});
 })();
 
   var PAL_DOCK = document.querySelector('.pal-dock');

@@ -857,7 +857,11 @@ def _chrome_i18n(group_labels: list[tuple[str, dict]]) -> dict:
                       "help.docs": ("← 文档中心", "← Documentation"),
                       "help.prev": ("上一篇", "Previous"),
                       "help.next": ("下一篇", "Next"),
-                      "fig.close": ("关闭 ESC", "Close ESC")}.items():
+                      "fig.close": ("关闭 ESC", "Close ESC"),
+                      "fig.zoomIn": ("放大", "Zoom in"),
+                      "fig.zoomOut": ("缩小", "Zoom out"),
+                      "fig.zoomFit": ("适配", "Fit"),
+                      "fig.hint": ("滚轮缩放 · 双击 1:1 · 拖拽平移", "Scroll to zoom · double-click for 1:1 · drag to pan")}.items():
         out["zh"][k] = z
         out["en"][k] = e
     return out
