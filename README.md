@@ -33,7 +33,7 @@ python3 -m http.server 8000 --directory site/dist     # 人工预览 http://loca
 
 产出布局：中文页 `help/<slug>.html`（扁平，lang=zh-CN），英文页 `help/en/<相对路径>.html`（与中文同相对路径，lang=en，无英文版的文档如 CHANGELOG 不出英文页）；docs.html 卡片分组、排序与中英标题由 `manifest.json` 驱动（fenixd 侧有 `--check` 测试守护清单与文件树一致）。
 
-`upstream/` 是**入库的副本**（约 5.7MB），含 `.source.json` 记录来源 commit 与同步时间：
+`upstream/` 是**入库的副本**（约 4.7MB），含 `.source.json` 记录来源 commit 与同步时间：
 
 ```bash
 python3 tools/sync_upstream.py            # 联网刷新副本（git 优先，失败降级 tarball）
@@ -54,7 +54,7 @@ push 到 main 自动触发 [`.github/workflows/deploy-pages.yml`](.github/workfl
 Pages 部署成功后，同一 workflow 的 `cdn-refresh` job 自动执行腾讯云 CDN 刷新与预热（迁移自 ~/ppt 工程）：
 
 - `scripts/cdn-refresh.js`：目录刷新（`PurgePathCache`，覆盖站点全部文件）+ 关键页预热（`PushUrlsCache`，境内节点）；凭据缺失时跳过、调用失败不阻断部署链（continue-on-error 双保险）。
-- 预热清单由 workflow 按真相源文件树生成（五页 + help 渲染页 22 条根路径 URL），清单写入 `warmup-urls.txt`（运行时产物，已 gitignore）。
+- 预热清单由 workflow 按真相源/副本文件树生成（五页 + help 中文渲染页 + `help/en/` 英文渲染页），清单写入 `warmup-urls.txt`（运行时产物，已 gitignore）。
 - 域名形态：`dev.icyfenix.cn` 已绑定为 Pages 自定义域（仓库根 [CNAME](CNAME)，Pages API cname=dev.icyfenix.cn，https_enforced=False），CDN 回源 Host=加速域名即可，域名根即站点根；站点经腾讯云边缘加速，Pages 与 CDN 两入口并存。若未来 CDN 配置路径前缀/重写，经 workflow env `SITE_BASE` 单点调整。
 - 本地手动刷新：`npm ci && CDN_DOMAIN=<域名> TENCENT_SECRET_ID=<id> TENCENT_SECRET_KEY=<key> npm run cdn:refresh`（需 Node 18+）。
 
