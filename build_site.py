@@ -291,7 +291,23 @@ def _md_inline(t: str, ctx: dict) -> str:
     - 非 md 相对资源（llms.txt 等）按输出树 relpath；
     - 外链 / 锚点 / 站点绝对路径原样保留。
     """
-    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    # 行内代码内容必须 HTML 转义：`## <number>. <title>` 这类占位符若原样输出会被浏览器
+    # 当成未知元素并吞掉后续 <script>（2026-12-17 线上 07 篇页头中文根因），也是注入面。
+    # 用占位符保护 code 片段，使其不参与后续 strong/img/link 的正则。
+    codes: list[str] = []
+
+    def _code(m):
+        codes.append("<code>" + _esc(m.group(1)) + "</code>")
+        return "\x00%d\x00" % (len(codes) - 1)
+
+    t = re.sub(r"`([^`]+)`", _code, t)
+    # 裸露的尖括号占位符（正文/标题里未加反引号的 <model>、<run_id>、<spec> 等）同样转义：
+    # 不是 HTML 标签，浏览器却会解析成未知元素（2026-12-17 线上 07 篇页头中文事故的第二来源）
+    # 下一个字符是字母时才像标签：但占位符 <model>/<run_id>/<spec> 也以字母开头——判据改为
+    # 「不在本渲染器会产出的标签白名单内」（a/strong/code/img 及其闭合），其余一律转义
+    t = re.sub(r"<(/?)([a-zA-Z][a-zA-Z0-9_-]*)(?=[\s>/])",
+               lambda m: m.group(0) if m.group(2).lower() in ("a", "strong", "code", "img") else "&lt;" + m.group(1) + m.group(2), t)
+    t = t.replace("<", "&lt;") if False else t
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)",
                lambda m: f'<img src="{_esc(_img_href(m.group(2), ctx))}" alt="{_esc(m.group(1))}">', t)
@@ -307,6 +323,8 @@ def _md_inline(t: str, ctx: dict) -> str:
         return f'<a href="{_esc(href)}">{m.group(1)}</a>'
 
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link, t)
+    # 回填行内代码（链接文字里的 code 同样受保护）
+    t = re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], t)
     return t
 
 
@@ -1066,6 +1084,17 @@ def verify(dist: Path, counts: dict) -> None:
             problems.append(f"{rel} 存在 mermaid 块但缺 vendor 脚本引用")
     if (dist / "annotator.js").exists():
         problems.append("annotator.js 不应出现在产物中")
+    # 帮助页不得含行内代码泄漏的伪标签（如 <number>、<title> 占位符）：未知元素会吞掉后续 <script>，
+    # 使 i18n/灯箱失效（2026-12-17 线上 07 篇页头中文事故）；也防止 code 内容被当作 HTML 注入
+    pseudo = re.compile(r"<(?!/?(?:a|abbr|b|blockquote|br|code|div|em|figcaption|figure|h[1-6]|hr|i|img|li|nav|ol|p|pre|span|strong|table|tbody|td|th|thead|tr|ul|svg|g|path|rect|line|circle|polyline|polygon|marker|defs|text|tspan|title|desc|use|button|article|aside|header|main|section|html|head|body|meta|link|script|style)\b)[a-zA-Z][a-zA-Z0-9_-]*[\s>]")
+    for page in helps + en_pages:
+        html = page.read_text(encoding="utf-8")
+        body = html[html.find("<body"):] if "<body" in html else html
+        body = re.sub(r"<script\b.*?</script>", "", body, flags=re.S)
+        body = re.sub(r"<style\b.*?</style>", "", body, flags=re.S)
+        m = pseudo.search(body)
+        if m:
+            problems.append(f"{page.relative_to(dist)} 行内代码泄漏伪标签 {m.group(0).strip()!r}（应经 HTML 转义）")
     # 按需加载的提示词 JSON：页面 JS 会 fetch 它，缺失即点击卡片报错
     prompts_json = dist / "assets" / "agent-prompts.json"
     if index_has_agents and not prompts_json.is_file():
