@@ -16,7 +16,7 @@
 
 ### Requirement: Docs catalog follows the manifest
 
-`build_site.py` SHALL build the docs.html cards, their grouping, tags and the help-page left navigation from `upstream/docs/help/manifest.json`: card order equals the manifest order, groups are the manifest groups in manifest order with their `label_zh` / `label_en`, card titles are `title` (zh pack) and `title_en` (en pack). No document number or group may be hard-coded in `build_site.py`. When the manifest is missing the build falls back to inference and prints a WARN.
+`build_site.py` SHALL build the docs.html cards, their grouping, tags and the help-page left navigation from `upstream/docs/help/manifest.json`: card order equals the manifest order, groups follow the manifest groups with their `label_zh` / `label_en` (order convention: the manifest `groups` array lists the appendix group `""` first, but it always renders last — getting-started / scenarios / guides / reference / runbooks / appendix), card titles are `title` (zh pack) and `title_en` (en pack). No document number or group may be hard-coded in `build_site.py`. When the manifest is missing the build falls back to inference and prints a WARN.
 
 #### Scenario: Cards mirror the manifest
 - **WHEN** `docs.html` is inspected after a build against the current upstream
