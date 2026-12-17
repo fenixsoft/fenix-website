@@ -70,6 +70,7 @@ nav.side ul{list-style:none;margin-top:.35rem;border-left:1px solid var(--line)}
 nav.side li a{display:block;padding:.38rem .75rem;color:var(--muted);border-left:2px solid transparent;margin-left:-1px;line-height:1.4}
 nav.side li a:hover{color:var(--ink)}
 nav.side li a[aria-current]{color:var(--ink);font-weight:600;border-left-color:var(--blue);background:var(--paper)}
+nav.side li a .zh-only{margin-left:.4rem;padding:0 .35rem;border:1px solid var(--line);border-radius:999px;font-size:.68rem;color:var(--muted);vertical-align:1px}
 nav.side .cnt{color:var(--muted-2);letter-spacing:.04em}
 nav.side .top{display:block;font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:.4rem 0 .8rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
 nav.side .top:hover{color:var(--blue)}
@@ -334,7 +335,10 @@ def build_nav(docs: list[dict], current: str, lang: str,
         for d in items:
             cur = ' aria-current="page"' if d["href"] == current else ""
             href = posixpath.relpath(d["href"], page_dir or ".")
-            out.append('<li><a href="%s"%s>%s</a></li>' % (_esc(href), cur, _esc(d["title"])))
+            # 无英文版的文档（zh_only）：英文导航里以英文标题链到中文页，并标 lang 提示
+            note = ' <span class="zh-only" title="Chinese only">中文</span>' if d.get("zh_only") and lang == "en" else ""
+            out.append('<li><a href="%s"%s hreflang="%s">%s%s</a></li>'
+                       % (_esc(href), cur, "zh" if d.get("zh_only") else lang, _esc(d["title"]), note))
         out.append("</ul></div>")
     out.append("</nav>")
     return "".join(out)

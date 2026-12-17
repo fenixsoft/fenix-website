@@ -76,6 +76,15 @@ EXPECTED_ASSETS = [
 
 # i18n 字典中文档卡键形如 d01-quick-start.t / d15.d / dreadme.t；分组标签键 grp.<key>.t
 DOC_KEY_RE = re.compile(r"^d(?:\d+|[a-z0-9-]+)\.(?:t|d)$")
+
+# 无英文版文档在英文包里的标题/摘要（manifest title_en 为 null 时使用；2026-12-17 用户指令
+# 「最后的帮助文档变更记录在英文语言下显示的是中文」）
+UNTRANSLATED_EN = {
+    "CHANGELOG.md": {
+        "title": "Help docs changelog",
+        "digest": "Dated log of the help-document changes that affect reader behaviour or terminology: pages added or retired, navigation and catalog changes, substantive revisions (Chinese only).",
+    },
+}
 GRP_KEY_RE = re.compile(r"^grp\.[a-z0-9-]+\.t$")
 
 
@@ -663,13 +672,21 @@ def build_catalog(help_src: Path, mds: list[Path], en_map: dict[str, Path],
         title, digest = help_meta(zh_by_rel[rel])
         en_path = en_map.get(rel)
         no = stem.split("-", 1)[0] if stem.split("-", 1)[0].isdigit() else stem
+        # 无英文版的文档（如 CHANGELOG）：英文包不能回退中文标题/摘要（英文界面会露出中文）。
+        # 标题取 manifest title_en，缺失时用内置英文标题；摘要统一为"仅中文"说明
+        en_only = UNTRANSLATED_EN.get(rel)
+        if en_path:
+            title_en, digest_en = e.get("title_en") or title, help_meta(en_path)[1]
+        else:
+            title_en = e.get("title_en") or (en_only or {}).get("title") or title
+            digest_en = (en_only or {}).get("digest") or f"{title_en} (Chinese only; no English translation yet)"
         metas.append({
             "key": _doc_key(rel), "no": no,
             "label": f"{no} · HELP" if no != stem else stem,
             "group": e.get("group", ""), "href": f"{stem}.html",
             "en_href": f"en/{rel[:-3]}.html" if en_path else None,
-            "title": title, "title_en": e.get("title_en") or title,
-            "digest": digest, "digest_en": help_meta(en_path)[1] if en_path else digest,
+            "title": title, "title_en": title_en,
+            "digest": digest, "digest_en": digest_en,
             "tag": _tag_for(e.get("group", ""), rel),
         })
     return metas, group_order, group_labels
@@ -772,6 +789,10 @@ def _nav_docs(metas: list[dict], group_order: list[str], lang: str) -> list[dict
                 continue
             href = m["href"] if lang == "zh" else m["en_href"]
             if not href:
+                # 无英文版的文档在英文导航里链到中文页，标题用英文（标明 Chinese only），
+                # 不在英文界面露出中文（2026-12-17 用户指令）
+                out.append({"href": m["href"], "title": m["title_en"],
+                            "group": g, "zh_only": True})
                 continue
             out.append({"href": href, "title": m["title"] if lang == "zh" else (m["title_en"] or m["title"]),
                         "group": g})
@@ -947,7 +968,8 @@ def inject_gh_data(html: str) -> str:
 
 
 # ============================================================ 6. verify + smoke
-REF_RE = re.compile(r'(?:src|href)="([^"]+)"')
+# 资源引用：src/href；data-i18n-href（语言跟随链接，"zh目标|en目标"）两段都校验存在
+REF_RE = re.compile(r'(?:src|href)="([^"]+)"|data-i18n-href="([^"|]+)\|([^"]+)"')
 _RAW_MD_IMG_RE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 _ID_RE = re.compile(r'id="([^"]+)"')
 
@@ -978,7 +1000,10 @@ def verify(dist: Path, counts: dict) -> None:
     for page in pages + helps + en_pages:
         rel = page.relative_to(dist).as_posix()
         text = page.read_text(encoding="utf-8")
-        for ref in REF_RE.findall(text):
+        refs = []
+        for m in REF_RE.finditer(text):
+            refs.extend([g for g in m.groups() if g])
+        for ref in refs:
             if ref.startswith("#"):
                 # 同页锚点也要存在（如 TOC / 交叉引用 #…）
                 frag = ref[1:]

@@ -704,9 +704,9 @@ figure.fig .figcap{align-items:flex-end}
         <h4 data-i18n="footer.docs">文档</h4>
         <ul>
           <li><a href="index.html#quickstart" data-i18n="footer.d1">快速上手</a></li>
-          <li><a href="https://dev.icyfenix.cn/help/02-concepts.html" target="_blank" rel="noopener" data-i18n="footer.d2">核心概念与架构</a></li>
-          <li><a href="https://dev.icyfenix.cn/help/04-cli.html" target="_blank" rel="noopener" data-i18n="footer.d3">CLI 操作手册</a></li>
-          <li><a href="https://dev.icyfenix.cn/help/12-faq.html" target="_blank" rel="noopener" data-i18n="footer.d4">FAQ 与故障排查</a></li>
+          <li><a href="help/02-concepts.html" data-i18n-href="help/02-concepts.html|help/en/getting-started/02-concepts.html" target="_blank" rel="noopener" data-i18n="footer.d2">核心概念与架构</a></li>
+          <li><a href="help/04-cli.html" data-i18n-href="help/04-cli.html|help/en/reference/04-cli.html" target="_blank" rel="noopener" data-i18n="footer.d3">CLI 操作手册</a></li>
+          <li><a href="help/12-faq.html" data-i18n-href="help/12-faq.html|help/en/runbooks/12-faq.html" target="_blank" rel="noopener" data-i18n="footer.d4">FAQ 与故障排查</a></li>
         </ul>
       </div>
       <div>
@@ -761,9 +761,9 @@ window.PROTO_I18N = {
     "footer.p4": "路线图",
     "footer.docs": "文档",
     "footer.d1": "快速上手",
-    "footer.d2": "核心概念与架构",
+    "footer.d2": "工作原理",
     "footer.d3": "CLI 操作手册",
-    "footer.d4": "FAQ 与故障排查",
+    "footer.d4": "故障排查",
     "footer.community": "社区",
     "footer.c1": "GitHub",
     "footer.c2": "Discussions",
@@ -855,9 +855,9 @@ window.PROTO_I18N = {
     "footer.p4": "Roadmap",
     "footer.docs": "Docs",
     "footer.d1": "Quick Start",
-    "footer.d2": "Concepts &amp; Architecture",
-    "footer.d3": "CLI Handbook",
-    "footer.d4": "FAQ &amp; Troubleshooting",
+    "footer.d2": "How it works",
+    "footer.d3": "CLI guide",
+    "footer.d4": "Troubleshooting",
     "footer.community": "Community",
     "footer.c1": "GitHub",
     "footer.c2": "Discussions",
@@ -953,6 +953,7 @@ window.PROTO_I18N = {
       var k=el.getAttribute('data-i18n-html');
       if(k in d) el.innerHTML=d[k];
     });
+    document.querySelectorAll('[data-i18n-href]').forEach(function(el){var parts=(el.getAttribute('data-i18n-href')||'').split('|');el.setAttribute('href',lang==='en'?(parts[1]||parts[0]):parts[0]);});
     var titleKey=document.documentElement.getAttribute('data-title-key')||'title';
     var tv=pickText(lang,titleKey);
     if(tv!==null) document.title=tv;
