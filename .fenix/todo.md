@@ -360,3 +360,7 @@
   - 证据：告警 11c910e1b6fc（maintree_untracked_stray_first_sight，主树未跟踪散件首现提示，16:09，「目录型产物集合 .history 首次出现 9 个 untracked entry」）与 72c80be70672（maintree_untracked_stray_stale，超 30 分钟宽限滞留，16:39）；当前 git status 仍显示未跟踪的 .history/ 目录。
   - 调查评估：核实：两条告警回源自 admin_alerts.json，目录至今仍在（本会话起始 git status 同样显示）。评估：info 级只提示不处置是设计内降噪，但该目录是编辑器插件副产物，与 site/.tmp-build 同类——后者已于 2026-12-12 预防性 ignore（administrator 处置记录 daa55066907f 提及），.history/ 属同一治理模式的漏网项。与存量关系：无 SPEC 涉及，属仓库卫生小改。结论：一行 gitignore 可消掉的重复噪声，不值得独立立项，可随手处理或并入其他仓库卫生改动。
   - 建议：.gitignore 增加 .history/（编辑器 Local History 目录），与既有 site/.tmp-build 的预防性 ignore 同模式。
+
+## 2026-12-19
+
+- 自上次自省以来无 SPEC 活动，跳过自省。
