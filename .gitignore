@@ -43,3 +43,8 @@ node_modules/
 .local/
 # Fenix 框架状态/任务文件的 flock 编辑锁残留（.STATE.md.lock、.tasks.md.lock，瞬态运行时产物）
 *.md.lock
+
+# 编辑器本地历史目录（VSCode Local History 扩展约定路径，本地探索备份不入库；
+# 内含 hero 候选图与生成器，未被站点采用。admin 处置 maintree_untracked_stray_escalated
+# 2026-12-19 预防性 ignore，文件保留本地不删）
+.history/
