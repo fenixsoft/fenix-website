@@ -29,6 +29,7 @@ build_site.py · fenixd-website 站点构建管线
 from __future__ import annotations
 
 import json
+import math
 import os
 import posixpath
 import re
@@ -461,6 +462,63 @@ def _figure_html(alt: str, src: str, ctx: dict) -> str:
             f'loading="lazy"><figcaption>{_esc((prefix + " " + alt).strip())}</figcaption></figure>')
 
 
+# ---- 连续截图图库（2026-12-19 用户指令，参照 dev.icyfenix.cn 首页 FIG. 7/8/9 缩略卡控件）----
+# 文档内两张及以上独立成行的截图（相邻图片行之间只隔空行）并排为一行 2–4 张缩略卡，
+# 替代连续垂直平铺。归并口径与 fenixd 帮助页 helpGallery.ts 同构（两端必须一致）：
+#   - 独立成行 = 整行恰为一张图片，且下一行为空行 / 文件尾 / 另一独立图片行；
+#   - 图片行之间任意多个空行不打断，遇到其它内容即截断；
+#   - 语义 SVG 门面图（diagrams/*.svg）不参与归并并截断归并段（缩略化会使图内文字不可读）。
+# 围栏代码块内的图片行在主循环里已被 ``` 分支整段消费，不会走到图片分支，故此处不另判围栏。
+
+
+def _is_diagram(src: str, ctx: dict) -> bool:
+    """语义 SVG 门面图判定：与 fenixd 帮助页 resolveDiagramSrc 同口径（diagrams/ 下 .svg）。"""
+    norm = _resolve_rel(src, ctx)
+    return norm is not None and norm.startswith("diagrams/") and norm.endswith(".svg")
+
+
+def _standalone_image_lines(lines: list[str]) -> set[int]:
+    """独立成行的图片行号集合（0 基）：自底向上递推「本行是图片行，且下一行为空行 /
+    文件尾 / 另一独立图片行」。"""
+    n = len(lines)
+    is_img = [bool(_IMG_LINE_RE.match(ln.rstrip())) for ln in lines]
+    out: set[int] = set()
+    for i in range(n - 1, -1, -1):
+        if not is_img[i]:
+            continue
+        nxt = i + 1
+        if nxt >= n or not lines[nxt].strip() or nxt in out:
+            out.add(i)
+    return out
+
+
+def _gallery_columns(count: int) -> tuple[int, int]:
+    """图库列数（一行 2–4 张）：≤4 张每张一列，>4 张按每行 ≤4 均衡分行（5 张 3+2、
+    7 张 4+3）；窄屏列数收为 2。与 fenixd 帮助页 galleryColumns 同算法。"""
+    c = max(1, int(count))
+    cols = c if c <= 4 else math.ceil(c / math.ceil(c / 4))
+    return cols, min(cols, 2)
+
+
+def _gallery_html(items: list[tuple[str, str]], ctx: dict) -> str:
+    """连续截图图库 → <div class="help-gallery">（列数经 CSS 变量 --cols / --cols-narrow 注入，
+    样式在 help_template.py）。每卡沿用 <figure class="help-figure"> 与 <figcaption>，
+    既有灯箱绑定（figure.help-figure img 点击、题注取 figcaption）零改动复用；
+    图号仍按文档内出现序递增，与 Dashboard 帮助中心编号一致。"""
+    cols, cols_narrow = _gallery_columns(len(items))
+    prefix = "图-" if ctx["lang"] == "zh" else "Figure "
+    cards = []
+    for alt, src in items:
+        ctx["fig_no"] += 1
+        cap = (prefix + str(ctx["fig_no"]) + " " + alt).strip()
+        cards.append(
+            f'<figure class="help-figure help-gallery-item"><div class="help-gallery-thumb">'
+            f'<img src="{_esc(_img_href(src, ctx))}" alt="{_esc(alt)}" loading="lazy"></div>'
+            f'<figcaption title="{_esc(cap)}">{_esc(cap)}</figcaption></figure>')
+    return (f'<div class="help-gallery" style="--cols:{cols};--cols-narrow:{cols_narrow}">'
+            + "".join(cards) + "</div>")
+
+
 def md_to_html(src: Path, fname: str, ctx: dict, *, docs: list[dict],
                current_href: str, chrome: dict) -> str:
     """markdown → 自包含帮助页（页头 + 左侧分组导航 + 页内目录 + mermaid）。
@@ -471,6 +529,7 @@ def md_to_html(src: Path, fname: str, ctx: dict, *, docs: list[dict],
     （chrome i18n 字典、中英对应页、mermaid 兜底路径前缀、站点根前缀、分组标签）。
     """
     out, i, lines = [], 0, src.read_text(encoding="utf-8").splitlines()
+    standalone = _standalone_image_lines(lines)
     while i < len(lines):
         t = lines[i].rstrip()
         if not t.strip():
@@ -492,6 +551,24 @@ def md_to_html(src: Path, fname: str, ctx: dict, *, docs: list[dict],
             continue
         m = _IMG_LINE_RE.match(t)
         if m:
+            # 连续截图图库：起点须为独立图片行且非门面图；向后收集只隔空行的独立截图行，
+            # 遇门面图 / 其它内容截断；≥2 张成库，否则按单图 figure 渲染
+            if i in standalone and not _is_diagram(m.group(2), ctx):
+                items = [(m.group(1), m.group(2))]
+                j = i + 1
+                while j < len(lines):
+                    if not lines[j].strip():
+                        j += 1
+                        continue
+                    mj = _IMG_LINE_RE.match(lines[j].rstrip())
+                    if j not in standalone or not mj or _is_diagram(mj.group(2), ctx):
+                        break
+                    items.append((mj.group(1), mj.group(2)))
+                    j += 1
+                if len(items) >= 2:
+                    out.append(_gallery_html(items, ctx))
+                    i = j
+                    continue
             out.append(_figure_html(m.group(1), m.group(2), ctx))
             i += 1
             continue
@@ -1023,6 +1100,10 @@ def inject_gh_data(html: str) -> str:
 # 资源引用：src/href；data-i18n-href（语言跟随链接，"zh目标|en目标"）两段都校验存在
 REF_RE = re.compile(r'(?:src|href)="([^"]+)"|data-i18n-href="([^"|]+)\|([^"]+)"')
 _RAW_MD_IMG_RE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+# 连续截图图库产物：列数变量 + 卡身序列（卡内不嵌套 figure，非贪婪到首个 </figure> 即一卡）
+_GALLERY_RE = re.compile(
+    r'<div class="help-gallery" style="--cols:(\d+);--cols-narrow:(\d+)">((?:<figure\b.*?</figure>)*)</div>',
+    re.S)
 _ID_RE = re.compile(r'id="([^"]+)"')
 
 
@@ -1087,6 +1168,12 @@ def verify(dist: Path, counts: dict) -> None:
             problems.append(f"{rel} 残留未转换的 markdown 图片 ![…](…)")
         if '<pre class="mermaid">' in text and "mermaid.min.js" not in text:
             problems.append(f"{rel} 存在 mermaid 块但缺 vendor 脚本引用")
+        # 连续截图图库结构：列数 2–4、窄屏列数 = min(列数, 2)、每库 ≥2 卡（build 期口径）
+        if rel.startswith("help/"):
+            for gcols, gnarrow, gbody in _GALLERY_RE.findall(text):
+                cards = gbody.count("<figure")
+                if not 2 <= int(gcols) <= 4 or int(gnarrow) != min(int(gcols), 2) or cards < 2:
+                    problems.append(f"{rel} 图库结构异常（cols={gcols}, narrow={gnarrow}, cards={cards}）")
     if (dist / "annotator.js").exists():
         problems.append("annotator.js 不应出现在产物中")
     # 帮助页不得含行内代码泄漏的伪标签（如 <number>、<title> 占位符）：未知元素会吞掉后续 <script>，
@@ -1163,8 +1250,24 @@ def smoke(dist: Path) -> None:
                 raise BuildError("smoke", f"/{pick} 标题异常（{tm.group(1) if tm else '缺失'}）")
             if not re.search(r"<figcaption>(图-\d|Figure \d)", body):
                 raise BuildError("smoke", f"/{pick} 缺 figure 题注（图-N / Figure N）")
+            # 连续截图图库：有则校验结构（列数 2–4、≥2 卡、题注前缀随页）；当前文档集没有
+            # 图库只 WARN 不拦——上游文档是否成库由 fenixd 侧集成测试守，构建期只验渲染产物
+            gal = None
+            for p in sorted((dist / tree).rglob("*.html")):
+                txt = p.read_text(encoding="utf-8")
+                if 'class="help-gallery"' in txt:
+                    gal = (p.relative_to(dist).as_posix(), txt)
+                    break
+            if gal is None:
+                print(f"[WARN] {tree}/ 下没有含连续截图图库的帮助页，跳过图库结构断言")
+            else:
+                gm = _GALLERY_RE.search(gal[1])
+                if not gm or not 2 <= int(gm.group(1)) <= 4 or gm.group(3).count("<figure") < 2:
+                    raise BuildError("smoke", f"/{gal[0]} 图库结构异常（cols={gm.group(1) if gm else '缺失'}）")
+                if not re.search(r"<figcaption title=\"(图-\d|Figure \d)", gm.group(3)):
+                    raise BuildError("smoke", f"/{gal[0]} 图库卡缺题注（图-N / Figure N）")
         print(f"[build_site] 冒烟通过：五页 + {len(help_pages)} 篇 zh help 页 + "
-              f"{len(en_help_pages)} 篇 en help 页 200，annotator.js 404，zh/en 图文页题注断言通过")
+              f"{len(en_help_pages)} 篇 en help 页 200，annotator.js 404，zh/en 图文页题注与连续截图图库断言通过")
     finally:
         proc.terminate()
         try:

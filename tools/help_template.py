@@ -11,6 +11,8 @@
   - 语言切换为跨页导航：跳转对应语言页，无对应版本时整组隐藏；
   - 标题行右侧弱化 aside 承载「最后更新 / 适用版本」（不再渲染引用块）；
   - 图片 → <figure> + 居中题注（图-N / Figure N），点击开灯箱（模板内嵌灯箱）；
+  - 连续截图图库：两张及以上相邻独立截图并排为一行 2–4 张缩略卡（.help-gallery，镜像
+    Dashboard 帮助中心），门面图不进图库；
   - 语义 SVG 图（diagrams/*.svg）构建期内联，着色走 .fd-* 词表 → 站点 CSS 变量；
   - mermaid 渲染对齐 fenixd dashboard：startOnLoad:false + strict + 字号/字体双层配置，
     图加最大宽度约束不撑破版心，失败回退显示源码（不白屏）。
@@ -124,6 +126,23 @@ figure.help-figure-svg{max-width:none;margin:16px 0}
 figure.help-figure-svg .fenix-diagram-wrap{cursor:zoom-in}
 figure.help-figure img{margin:0;border:1px solid var(--line);cursor:zoom-in}
 figure.help-figure figcaption{margin-top:8px;text-align:center;font-size:12px;line-height:1.6;color:var(--muted-2)}
+
+/* ---------- 连续截图图库（镜像 Dashboard 帮助中心 .help-gallery，2026-12-19 用户指令）：
+   文档内两张及以上相邻独立截图并排为缩略卡，一行 2–4 张，列数经 CSS 变量注入（build_site.py
+   _gallery_columns：--cols / --cols-narrow）。缩略框 16:9 定比 + contain 完整呈现（帮助截图长宽比
+   0.58–4.8 不等，裁切会丢内容）；卡身沿用 figure.help-figure 使既有灯箱零改动复用；
+   图注左对齐 3 行截断（全文在 title 与灯箱题注）；零动画。 ---------- */
+.help-gallery{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:16px;max-width:min(100%,calc(var(--cols,2) * 360px));margin:16px auto}
+figure.help-figure.help-gallery-item{max-width:none;width:auto;margin:0;padding-bottom:8px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+/* 底部留白归卡身：line-clamp 的溢出行会画进自身 padding 区（overflow 按 padding 边裁切），
+   图注不留底 padding 才不会露出半行 */
+figure.help-gallery-item .help-gallery-thumb{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;overflow:hidden;background:var(--paper)}
+figure.help-gallery-item .help-gallery-thumb img{margin:0;border:0;max-width:100%;max-height:100%;width:auto;height:auto;cursor:zoom-in}
+figure.help-figure.help-gallery-item figcaption{margin-top:0;padding:8px 10px 0;border-top:1px solid var(--line);text-align:start;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media (max-width:768px){
+  .help-gallery{grid-template-columns:repeat(var(--cols-narrow,2),minmax(0,1fr));max-width:100%}
+  figure.help-figure.help-gallery-item figcaption{-webkit-line-clamp:2}
+}
 
 /* ---------- 语义 SVG 图：构建期内联，.fd-* 词表着色（颜色全走站点 CSS 变量） ---------- */
 /* 词表与 Dashboard 帮助中心同构：填充/描边/文字色映射到本站变量；强调色（主色）
