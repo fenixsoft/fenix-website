@@ -18,9 +18,9 @@ PAGES = ["index", "why", "capabilities", "docs", "community"]
 
 head_new = open(os.path.join(HERE, "lockup-header.svg"), encoding="utf-8").read()
 foot_new = open(os.path.join(HERE, "lockup-footer.svg"), encoding="utf-8").read()
-assert 'width="190" height="48"' in head_new and 'width="159" height="40"' in foot_new
+assert 'width="180" height="45"' in head_new and 'width="159" height="40"' in foot_new
 
-HEAD_RE = re.compile(r'<svg class="logo-lockup" width="(?:174|223|212|200|190)" height="(?:59|56|53|50|48)" viewBox="0 0 (?:124|159.0) 40"[^>]*>.*?</svg>', re.S)
+HEAD_RE = re.compile(r'<svg class="logo-lockup" width="(?:174|223|212|200|190|180)" height="(?:59|56|53|50|48|45)" viewBox="0 0 (?:124|159.0) 40"[^>]*>.*?</svg>', re.S)
 FOOT_RE = re.compile(r'<svg class="logo-lockup" width="124" height="38" viewBox="0 0 124 38"[^>]*>.*?</svg>', re.S)
 CSS_DESK_OLD = ".brand .logo-mark{width:32.5px;height:32.5px;flex:none}"
 CSS_DESK_NEW = ".brand .logo-mark{width:34px;height:34px;flex:none}"
