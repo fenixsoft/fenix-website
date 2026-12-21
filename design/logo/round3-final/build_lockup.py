@@ -93,7 +93,7 @@ def lockup(variant="header", stacked=False, pill=True):
         tag_base = top + cap + 3.4 + tag_cap
     parts.append(f'<g id="tagline" transform="translate({col_x:.2f},{tag_base:.2f}) scale({s_t:.5f})" fill="{c_tag}">{tagline}</g>')
     W = col_x + h_w + 1.0
-    scale = 1.0 if variant == "footer" else 190 / 159   # header displays the 159-unit lockup as 190x48; footer at 1x (40px)
+    scale = 1.0 if variant == "footer" else 180 / 159   # header displays the 159-unit lockup as 180x45; footer at 1x (40px)
     return (f'<svg class="logo-lockup" width="{W * scale:.0f}" height="{40 * scale:.0f}" viewBox="0 0 {W:.1f} 40" role="img" '
             f'aria-label="Fenix Harness, AI-Native SDLC">' + "".join(parts) + "</svg>")
 
