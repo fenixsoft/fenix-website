@@ -14,8 +14,8 @@
 
 prepare:
   # build_site.py 为本 SPEC 实现交付物（tasks 2.x）；构建失败＝验证环境错误，
-  # 走 infra-retry 廉价重试车道，不判产品缺陷。设计 D3：fenixd 浅克隆失败显式
-  # 非零退出（构建依赖外网为已知风险，缓存 .site-cache/fenixd 复用缓解）。
+  # 走 infra-retry 廉价重试车道，不判产品缺陷。设计 D3：Fenix Harness 浅克隆失败显式
+  # 非零退出（构建依赖外网为已知风险，缓存 .site-cache/fenix-harness 复用缓解）。
   - run: python3 build_site.py
 
 serve:

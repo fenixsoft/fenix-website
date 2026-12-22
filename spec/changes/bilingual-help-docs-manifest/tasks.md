@@ -18,7 +18,7 @@
 ## 1. Upstream copy
 
 - [x] 1.1 `tools/sync_upstream.py`: copy the whole `docs/help` subtree (all `.md` including `en/`, `diagrams/**/*.svg`, `images/*`, `manifest.json`, `*.txt`); `--check` requires `manifest.json` and counts zh docs; update the docstring layout section.
-- [x] 1.2 Refresh the in-repo copy from the local fenixd checkout: `FENIXD_SRC_URL=/mnt/docker-nvme/root/fenixd python3 tools/sync_upstream.py` (network fallback to GitHub is allowed to fail; the local path is the source of truth for this SPEC), then `python3 tools/sync_upstream.py --check`.
+- [x] 1.2 Refresh the in-repo copy from the local Fenix Harness checkout: `FENIX_HARNESS_SRC_URL=/mnt/docker-nvme/root/fenix-harness python3 tools/sync_upstream.py` (network fallback to GitHub is allowed to fail; the local path is the source of truth for this SPEC), then `python3 tools/sync_upstream.py --check`.
 
 ## 2. Catalog from the manifest
 
@@ -40,7 +40,7 @@
 
 - [x] 4.1 `verify()`: expect zh + en page counts from the manifest/en map; check every `src`/`href` under `help/` resolves (images, diagrams inlined so no file refs); check `lang` attributes; fail if any raw `![` or `<pre class="mermaid">` without the vendor script remains.
 - [x] 4.2 `smoke()`: open one zh and one en help page over the local HTTP server and assert the title and a figure caption are present.
-- [x] 4.3 Build end to end: `FENIXD_SRC_URL=/mnt/docker-nvme/root/fenixd python3 build_site.py` succeeds (verify + smoke green); then `FENIXD_UPSTREAM_OFFLINE=1 python3 build_site.py` also succeeds from the refreshed copy.
+- [x] 4.3 Build end to end: `FENIX_HARNESS_SRC_URL=/mnt/docker-nvme/root/fenix-harness python3 build_site.py` succeeds (verify + smoke green); then `FENIX_HARNESS_UPSTREAM_OFFLINE=1 python3 build_site.py` also succeeds from the refreshed copy.
 - [x] 4.4 `README.md`: update the "上游内容" section (whole `docs/help` subtree incl. `en/`, `diagrams/`, `manifest.json`; output layout `help/<slug>.html` + `help/en/<slug>.html`; catalog driven by the manifest) and the help page count statement.
 - [x] 4.5 `.github/workflows/deploy-pages.yml`: extend the warm-up URL list with a `help/en/*.html` glob (the current list globs `specs/.../prototype/help/*.html` only, which excludes the new en pages).
 

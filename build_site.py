@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-build_site.py · fenixd-website 站点构建管线
+build_site.py · fenix-website 站点构建管线
 
 以 specs/website-home-primary-pages/prototype/（UI 真相源）为唯一界面来源，构建
 零外部依赖的纯静态站点到 site/dist/：
@@ -16,10 +16,10 @@ build_site.py · fenixd-website 站点构建管线
                 渲染 help/<stem>.html（lang=zh-CN），有英文覆写层的再渲染
                 help/en/<相对路径>.html（lang=en）；图片 → figure 题注、语义 SVG 图
                 构建期内联，docs.html 卡片与帮助页左导航随 manifest
-    inject_gh_data  经 GitHub 公共 API 取 fenixsoft/fenixd 真实 stars/forks/open_issues，
+    inject_gh_data  经 GitHub 公共 API 取 fenixsoft/fenix-harness 真实 stars/forks/open_issues，
                 注入 community.html 数据卡前三格（第四格语言为静态值，不动）；
                 API 失败降级注入 "--" 并打印 WARN，构建继续
-    inject_releases  经 GitHub Releases API 取 fenixd 与 dsh-plugins 两仓库最近 3 个 Release，
+    inject_releases  经 GitHub Releases API 取 Fenix Harness 与 dsh-plugins 两仓库最近 3 个 Release，
                 整体替换 community.html「近期动态」容器（版本链到 release 页 · 发布日期 ·
                 上一版→本版对比链接）；API 失败降级为直链 Releases 页的兜底行并打印 WARN
     verify      产物完整性（zh+en 页数 / 资源引用 / 页内与跨页锚点 / lang 属性 / 渲染残留）
@@ -50,24 +50,24 @@ PROTO = ROOT / "specs" / "website-home-primary-pages" / "prototype"
 SITE = ROOT / "site"
 DIST = SITE / "dist"
 TMP = SITE / ".tmp-build"
-CACHE = ROOT / ".site-cache" / "fenixd"
+CACHE = ROOT / ".site-cache" / "fenix-harness"
 # 上游内容副本（入 git）：docs/help + agents。构建期先尝试联网刷新，失败则回退副本。
 UPSTREAM = ROOT / "upstream"
 SYNC_TOOL = ROOT / "tools" / "sync_upstream.py"
 HELP_TEMPLATE_TOOL = ROOT / "tools" / "help_template.py"
-SRC_REPO_URL = os.environ.get("FENIXD_SRC_URL", "https://github.com/fenixsoft/fenixd")
-GH_API_URL = "https://api.github.com/repos/fenixsoft/fenixd"
-# Agent 系统提示词来源：上游 fenixd 仓库 agents/*.md（首页 03 段卡片 + 点击弹窗）。
+SRC_REPO_URL = os.environ.get("FENIX_HARNESS_SRC_URL", "https://github.com/fenixsoft/fenix-harness")
+GH_API_URL = "https://api.github.com/repos/fenixsoft/fenix-harness"
+# Agent 系统提示词来源：上游 Fenix Harness 仓库 agents/*.md（首页 03 段卡片 + 点击弹窗）。
 # 渲染逻辑单源在 website 仓库的 agents_data / inject_agents 模块（见 AGENT_TOOLS_DIR）。
 AGENT_TOOLS_DIR = ROOT / "tools" / "agents"
-GITHUB_AGENT_BASE = "https://github.com/fenixsoft/fenixd/blob/"
-GITHUB_BLOB_BASE = "https://github.com/fenixsoft/fenixd/blob/main"
+GITHUB_AGENT_BASE = "https://github.com/fenixsoft/fenix-harness/blob/"
+GITHUB_BLOB_BASE = "https://github.com/fenixsoft/fenix-harness/blob/main"
 
 PAGES = ["index.html", "why.html", "capabilities.html", "docs.html", "community.html"]
 STATIC_FILES = ["logo-64.png", "mermaid.min.js"]
-# help 文档集随上游 fenixd 仓库演进，不再硬编码清单：preflight 只校验真相源侧的净化标记，
+# help 文档集随上游 Fenix Harness 仓库演进，不再硬编码清单：preflight 只校验真相源侧的净化标记，
 # 实际文档集与卡片分组/顺序/双语标题全部由上游 docs/help/manifest.json 驱动（目录清单
-# 真相源，fenixd 侧有 --check 守护）。manifest 缺失时 WARN 并回退到文件树推断。
+# 真相源，Fenix Harness 侧有 --check 守护）。manifest 缺失时 WARN 并回退到文件树推断。
 # 保留一份最低基线用于发现异常（上游仓库文档被清空时构建应失败而非静默发布空文档中心）。
 EXPECTED_HELP_MIN = 30
 EXPECTED_ASSETS = [
@@ -145,7 +145,7 @@ def stage(tmp: Path) -> None:
     cname = Path(__file__).resolve().parent / "CNAME"
     if cname.exists():
         shutil.copyfile(cname, tmp / "CNAME")
-    # 机器可读安装入口（harness 按 it 指引安装 fenixd）
+    # 机器可读安装入口（harness 按 it 指引安装 Fenix Harness）
     inst = Path(__file__).resolve().parent / "install.md"
     if inst.exists():
         shutil.copyfile(inst, tmp / "install.md")
@@ -208,9 +208,9 @@ def set_default_lang(html: str, page: str) -> str:
         ('<html lang="zh-CN"', '<html lang="en"', 1),
         ("var saved = 'zh';", "var saved = 'en';", html.count(legacy)),
         ("var cur='zh';", "var cur='en';", html.count(modern)),
-        ("localStorage.getItem('fenixd-proto-lang') || 'zh'",
-         "localStorage.getItem('fenixd-proto-lang') || 'en'",
-         html.count("localStorage.getItem('fenixd-proto-lang') || 'zh'")),
+        ("localStorage.getItem('fenix-harness-proto-lang') || 'zh'",
+         "localStorage.getItem('fenix-harness-proto-lang') || 'en'",
+         html.count("localStorage.getItem('fenix-harness-proto-lang') || 'zh'")),
         ("localStorage.getItem(KEY)||'zh'", "localStorage.getItem(KEY)||'en'",
          html.count("localStorage.getItem(KEY)||'zh'")),
     ]
@@ -218,7 +218,7 @@ def set_default_lang(html: str, page: str) -> str:
         raise BuildError("sanitize", f"{page}: localStorage 语言回退锚缺失（两代形态皆未命中）")
     # 运行时缺省回退（首帧防闪烁脚本 / Copy 反馈 / 灯箱题注）：与首屏默认同向改写为 en，
     # 避免存储缺失时局部组件回落中文与首屏英文不一致。
-    html = html.replace("localStorage.getItem('fenixd-proto-lang')||'zh'", "localStorage.getItem('fenixd-proto-lang')||'en'")
+    html = html.replace("localStorage.getItem('fenix-harness-proto-lang')||'zh'", "localStorage.getItem('fenix-harness-proto-lang')||'en'")
     html = html.replace("window.__lang||'zh'", "window.__lang||'en'")
     for old, new, expect in subs:
         n = html.count(old)
@@ -251,7 +251,7 @@ def resolve_upstream() -> dict:
     import importlib
     mod = importlib.import_module("sync_upstream")
     importlib.reload(mod)
-    force_offline = os.environ.get("FENIXD_UPSTREAM_OFFLINE") == "1"
+    force_offline = os.environ.get("FENIX_HARNESS_UPSTREAM_OFFLINE") == "1"
     try:
         root, meta, refreshed = mod.ensure(force_offline=force_offline)
     except Exception as exc:
@@ -467,7 +467,7 @@ def _figure_html(alt: str, src: str, ctx: dict) -> str:
 
 # ---- 连续截图图库（2026-12-19 用户指令，参照 dev.icyfenix.cn 首页 FIG. 7/8/9 缩略卡控件）----
 # 文档内两张及以上独立成行的截图（相邻图片行之间只隔空行）并排为一行 2–4 张缩略卡，
-# 替代连续垂直平铺。归并口径与 fenixd 帮助页 helpGallery.ts 同构（两端必须一致）：
+# 替代连续垂直平铺。归并口径与 Fenix Harness 帮助页 helpGallery.ts 同构（两端必须一致）：
 #   - 独立成行 = 整行恰为一张图片，且下一行为空行 / 文件尾 / 另一独立图片行；
 #   - 图片行之间任意多个空行不打断，遇到其它内容即截断；
 #   - 语义 SVG 门面图（diagrams/*.svg）不参与归并并截断归并段（缩略化会使图内文字不可读）。
@@ -475,7 +475,7 @@ def _figure_html(alt: str, src: str, ctx: dict) -> str:
 
 
 def _is_diagram(src: str, ctx: dict) -> bool:
-    """语义 SVG 门面图判定：与 fenixd 帮助页 resolveDiagramSrc 同口径（diagrams/ 下 .svg）。"""
+    """语义 SVG 门面图判定：与 Fenix Harness 帮助页 resolveDiagramSrc 同口径（diagrams/ 下 .svg）。"""
     norm = _resolve_rel(src, ctx)
     return norm is not None and norm.startswith("diagrams/") and norm.endswith(".svg")
 
@@ -497,7 +497,7 @@ def _standalone_image_lines(lines: list[str]) -> set[int]:
 
 def _gallery_columns(count: int) -> tuple[int, int]:
     """图库列数（一行 2–4 张）：≤4 张每张一列，>4 张按每行 ≤4 均衡分行（5 张 3+2、
-    7 张 4+3）；窄屏列数收为 2。与 fenixd 帮助页 galleryColumns 同算法。"""
+    7 张 4+3）；窄屏列数收为 2。与 Fenix Harness 帮助页 galleryColumns 同算法。"""
     c = max(1, int(count))
     cols = c if c <= 4 else math.ceil(c / math.ceil(c / 4))
     return cols, min(cols, 2)
@@ -1061,7 +1061,7 @@ def fetch_gh_counts() -> tuple[list[str], str | None]:
     req = urllib.request.Request(GH_API_URL, headers={
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "fenixd-website-build",
+        "User-Agent": "fenix-website-build",
     })
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
@@ -1102,7 +1102,7 @@ def inject_gh_data(html: str) -> str:
 # 近期动态：两仓库最近 N 个 GitHub Release（构建时注入；API 不可达时兜底行，构建不失败）。
 # (i18n 键段 road.<key>.label, 仓库 slug, 分组标题 zh 兜底文案)
 GH_RELEASE_REPOS: tuple[tuple[str, str, str], ...] = (
-    ("fenixd", "fenixsoft/fenixd", "fenixd · 框架本体"),
+    ("fenix-harness", "fenixsoft/fenix-harness", "Fenix Harness · 框架本体"),
     ("plugins", "fenixsoft/dsh-plugins", "dsh-plugins · DeepSeek Harness 插件"),
 )
 GH_RELEASES_PER_REPO = 3
@@ -1183,7 +1183,7 @@ def fetch_gh_releases() -> tuple[list[dict] | None, str | None]:
             f"https://api.github.com/repos/{slug}/releases?per_page={GH_RELEASES_PER_REPO}",
             headers={"Accept": "application/vnd.github+json",
                      "X-GitHub-Api-Version": "2022-11-28",
-                     "User-Agent": "fenixd-website-build"})
+                     "User-Agent": "fenix-website-build"})
         try:
             with urllib.request.urlopen(req, timeout=20) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
@@ -1437,12 +1437,12 @@ def smoke(dist: Path) -> None:
                 raise BuildError("smoke", f"{tree}/ 下找不到含图（figure）的帮助页")
             body = urllib.request.urlopen(base + "/" + pick, timeout=5).read().decode("utf-8")
             tm = re.search(r"<title>([^<]*)</title>", body)
-            if not tm or "Fenixd" not in tm.group(1):
+            if not tm or "Fenix Harness" not in tm.group(1):
                 raise BuildError("smoke", f"/{pick} 标题异常（{tm.group(1) if tm else '缺失'}）")
             if not re.search(r"<figcaption>(图-\d|Figure \d)", body):
                 raise BuildError("smoke", f"/{pick} 缺 figure 题注（图-N / Figure N）")
             # 连续截图图库：有则校验结构（列数 2–4、≥2 卡、题注前缀随页）；当前文档集没有
-            # 图库只 WARN 不拦——上游文档是否成库由 fenixd 侧集成测试守，构建期只验渲染产物
+            # 图库只 WARN 不拦——上游文档是否成库由 Fenix Harness 侧集成测试守，构建期只验渲染产物
             gal = None
             for p in sorted((dist / tree).rglob("*.html")):
                 txt = p.read_text(encoding="utf-8")
@@ -1488,7 +1488,7 @@ def main() -> int:
         path = TMP / name
         path.write_text(sanitize(path.read_text(encoding="utf-8"), name), encoding="utf-8")
 
-    print("[build_site] 4/6 render_docs：同步 fenixd 源仓库并渲染帮助文档（中英双语）")
+    print("[build_site] 4/6 render_docs：同步 Fenix Harness 源仓库并渲染帮助文档（中英双语）")
     rendered = render_docs(TMP)
     print(f"[build_site]   渲染 help/{rendered['n_zh']} 篇 + help/en/{rendered['n_en']} 篇，"
           f"docs.html 卡片同步 {rendered['n_zh']} 篇真实文档")

@@ -72,7 +72,7 @@ async function refreshCDN() {
 
     // ========== 第一步：刷新缓存 ==========
     // 目录刷新会递归覆盖站点目录下所有文件
-    console.log(`🚀 正在刷新 CDN: https://${cdnDomain}${process.env.SITE_BASE || '/fenixd-website'}/`)
+    console.log(`🚀 正在刷新 CDN: https://${cdnDomain}${process.env.SITE_BASE || '/fenix-website'}/`)
 
     const flushResult = await client.PurgePathCache({
       Paths: [`https://${cdnDomain}${SITE_BASE}/`],
@@ -81,7 +81,7 @@ async function refreshCDN() {
 
     console.log('✅ CDN 刷新任务已提交:')
     console.log(`   任务 ID: ${flushResult.TaskId}`)
-    console.log(`   刷新路径: https://${cdnDomain}${process.env.SITE_BASE || '/fenixd-website'}/（站点目录刷新）`)
+    console.log(`   刷新路径: https://${cdnDomain}${process.env.SITE_BASE || '/fenix-website'}/（站点目录刷新）`)
 
     // ========== 第二步：预热关键页面 ==========
     console.log(`\n🔥 正在预热关键页面（共 ${pathsToPush.length} 条）...`)

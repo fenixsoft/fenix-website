@@ -1717,7 +1717,7 @@
   </div>
   <div class="doc-chrome-rule"></div>
   <div class="doc-chrome-meta">
-    <div class="cm-item"><span class="cm-key">author</span> <span class="cm-val">fenixd</span></div><div class="cm-dot"></div><div class="cm-item"><span class="cm-key">date</span> <span class="cm-val">2026.11.28</span></div><div class="cm-dot"></div><div class="cm-item"><span class="cm-key">reading</span> <span class="cm-val">约 12 分钟</span></div>
+    <div class="cm-item"><span class="cm-key">author</span> <span class="cm-val">Fenix Harness</span></div><div class="cm-dot"></div><div class="cm-item"><span class="cm-key">date</span> <span class="cm-val">2026.11.28</span></div><div class="cm-dot"></div><div class="cm-item"><span class="cm-key">reading</span> <span class="cm-val">约 12 分钟</span></div>
   </div>
   <div class="doc-chrome-tags"><span class="chrome-tag">AI 编程</span><span class="chrome-tag">软件工程</span><span class="chrome-tag">研发效能</span><span class="chrome-tag">fenix</span><span class="chrome-tag">软件质量</span></div>
 </div>
@@ -1760,7 +1760,7 @@
 <div class="pullquote pullquote-swiss"><div class="pq-bar"></div><div class="pq-content"><p>没有事实源,所以慢;没有闸门,所以崩。</p></div></div>
 <p>反过来说,解法也只有一个,分两面:</p>
 <ul><li>用一份<strong>结构化的问题定义</strong>替代所有口头与文档翻译,这是效率的答案;</li><li>用一组<strong>确定性的机器闸门</strong>替代所有概率性的自觉,这是质量的答案。</li></ul>
-<p>fenix 框架(Fenix Loop Engineering Framework,核心实现为 fenixd)正是把这两面做成了一个完整的工程闭环。它建立在两个核心理念之上:<strong>SDD(Spec-Driven Development,规格驱动开发)</strong>与<strong>循环工程(Loop Engineering)</strong>,前者给事实源,后者给闸门。</p></section><section class="section" id="s-05"><div class="section-header"><div class="section-number">05</div><h2>04 fenix 解法一:SPEC 让"问题定义"成为唯一事实源</h2></div><p>在让 AI 动手写代码之前,fenix 先把一句模糊的自然语言需求,沉淀为一份结构化的 <strong>SPEC</strong>:</p>
+<p>fenix 框架(Fenix Loop Engineering Framework,核心实现为 Fenix Harness)正是把这两面做成了一个完整的工程闭环。它建立在两个核心理念之上:<strong>SDD(Spec-Driven Development,规格驱动开发)</strong>与<strong>循环工程(Loop Engineering)</strong>,前者给事实源,后者给闸门。</p></section><section class="section" id="s-05"><div class="section-header"><div class="section-number">05</div><h2>04 fenix 解法一:SPEC 让"问题定义"成为唯一事实源</h2></div><p>在让 AI 动手写代码之前,fenix 先把一句模糊的自然语言需求,沉淀为一份结构化的 <strong>SPEC</strong>:</p>
 <pre><code class="language-text">spec/changes/&lt;需求名&gt;/
 ├── request.md    # 立项原话:用户需求的历史快照,永不改写
 ├── proposal.md   # 为什么做:问题、价值、影响面
@@ -1778,7 +1778,7 @@
 <p>逐帧看这条流水线:</p>
 <p><strong>需求 Agent</strong> 把一句话澄清成完整 SPEC;<strong>方案评审门</strong>上,评审 Agent 从目的适配性、漏洞、回归风险三个维度做只读评审:可行放行,方向性风险转人工;<strong>实现 Agent</strong> 在隔离的 git worktree 里按 tasks.md 逐条实现并自测,收工受交付物守卫机械对账;验证不通过就打回重做,直到收敛或触发预算熔断;最后由人工审批推送,这是全流程<strong>唯一</strong>的必经人工门禁。</p>
 <p>第一篇文章里那个"一个下午都在等待"的场景,在这里被结构性消除了:不是人等 AI,而是<strong>一队 Agent 在流水线上接力,人只在两个 gate 上出现</strong>。没有排期会议,没有文档往返,没有"测试同学今天没空"。</p>
-<p>这不是愿景。fenix 框架自身的演进就是由 fenixd 驱动的:主仓库已经全自动推进了 <strong>600+ 个 SPEC</strong>(实现 → 验证 → 打回修复 → 推送),fast-track 模式下单个需求从立项到推送的耗时常见在 <strong>6 分钟到 46 分钟</strong>之间。这套框架最直接的实战验证,就是它自己。</p></section><section class="section" id="s-07"><div class="section-header"><div class="section-number">07</div><h2>06 fenix 解法三:确定性闸门,不信任任何一次"看起来对"</h2></div><p>现在回答第二个场景的问题:熵增怎么拦?</p>
+<p>这不是愿景。fenix 框架自身的演进就是由 Fenix Harness 驱动的:主仓库已经全自动推进了 <strong>600+ 个 SPEC</strong>(实现 → 验证 → 打回修复 → 推送),fast-track 模式下单个需求从立项到推送的耗时常见在 <strong>6 分钟到 46 分钟</strong>之间。这套框架最直接的实战验证,就是它自己。</p></section><section class="section" id="s-07"><div class="section-header"><div class="section-number">07</div><h2>06 fenix 解法三:确定性闸门,不信任任何一次"看起来对"</h2></div><p>现在回答第二个场景的问题:熵增怎么拦?</p>
 <p>那位巴西工程师在崩塌后总结出的四层修复, fenix 恰好逐层给出了工程化实现:</p>
 <figure class="table-wrap"><table><thead><tr><th>四层约束(实验复盘)</th><th>fenix 的对应机制</th></tr></thead><tbody><tr><td>① AI 代理约束:指令、技能、上下文文件(<strong>概率性</strong>)</td><td>角色契约 <code>agents/*.md</code>、<code>DESIGN.md</code> 设计宪法、<code>spec/knowledge/</code> 知识真相源</td></tr><tr><td>② 确定性工具:lint、流水线验证、合并前架构检查(<strong>二元</strong>)</td><td>声明 lint、晋升门禁、产物硬门、收工守卫、<code>verify.yaml</code> 契约、零 LLM 验证引擎</td></tr><tr><td>③ 严格定期重构周期:主动削减债务本金</td><td>常驻<strong>代码审查车道</strong>(全仓问题沉淀为台账)+ <strong>缺陷修复车道</strong>(按批修复、全量回归通过才合回)</td></tr><tr><td>④ 专家监督:持续判断什么该做、纠正偏离</td><td>人守 gate(方案评审 / 推送审批)+ 评审 Agent 三维评审,把监督从"逐行看 diff"升级为"审 SPEC、看证据"</td></tr></tbody></table></figure>
 <p>核心区别在②。概率性约束(写进上下文的架构指南、角色 Prompt)<strong>影响倾向但不保证结果</strong>,模型换个上下文就可能漂移。确定性约束(lint 规则、守卫对账、验证断言)则<strong>以二元方式判定:通过,或不通过</strong>,不依赖模型的"理解"与"配合"。</p>
@@ -1796,7 +1796,7 @@
 <p>进入单个项目,每个需求都是一条 SPEC,状态、模式、验证通过数、耗时一列排开:哪个需求 6 分钟推送、哪个卡在验证、哪个被熔断,一眼可见:</p>
 <figure class="figure-card"><img src="images/dashboard-project.png" alt="fenix Dashboard 项目页:49 个未归档 SPEC,每条带验证通过与耗时" loading="lazy" style="border-radius:0" /><figcaption>fenix Dashboard 项目页:49 个未归档 SPEC,每条带验证通过与耗时</figcaption></figure>
 <p><em>图 6|SPEC 列表:每条需求的验证证据与耗时全程可追溯</em></p>
-<p>质量侧更有说服力。这是 fenixd 主仓库的回归页:<strong>11402 个测试用例,11392 通过,2 个失败</strong>。失败用例带着文件与行号列在最上方,旁边就是「Auto-fix regressions」按钮。注意这套机制的语义:回归不是"上线前的人肉关卡",而是<strong>常驻的质量车道</strong>,失败自动进入修复循环,全量回归通过才允许合回主干:</p>
+<p>质量侧更有说服力。这是 Fenix Harness 主仓库的回归页:<strong>11402 个测试用例,11392 通过,2 个失败</strong>。失败用例带着文件与行号列在最上方,旁边就是「Auto-fix regressions」按钮。注意这套机制的语义:回归不是"上线前的人肉关卡",而是<strong>常驻的质量车道</strong>,失败自动进入修复循环,全量回归通过才允许合回主干:</p>
 <figure class="figure-card"><img src="images/dashboard-verify.png" alt="fenix Dashboard 回归页:11402 用例、11392 通过、2 个失败可一键自动修复" loading="lazy" style="border-radius:0" /><figcaption>fenix Dashboard 回归页:11402 用例、11392 通过、2 个失败可一键自动修复</figcaption></figure>
 <p><em>图 7|回归车道:熵增不靠事后复盘发现,靠 11402 个断言实时暴露</em></p>
 <p>而代码审查车道把全仓质量问题沉淀为台账,按严重度分级,支持全仓审查与批量自动修复。那位巴西工程师"必须有一名专业开发者持续增强约束"的诉求,在这里变成了一个<strong>常驻车道</strong>:审查 Agent 周期性扫描,修复 Agent 按批偿还债务本金,人工只在台账上做最终裁决:</p>
@@ -1813,7 +1813,7 @@
 <p>你的团队现在卡在哪一层?</p>
 <p>是缺事实源(需求靠口头与文档翻译),还是缺闸门(约束全靠 Prompt 自觉),还是缺车道(债务只在事故后复盘)?欢迎对号入座。</p>
 <hr class="divider">
-<p><em>参考与延伸:本文的问题叙事参考了陈斌《AI 写掉了 95% 的代码,为什么研发团队依然很慢?》与《AI 时代的软件熵增:一个月 40 万行代码后的崩塌》(原始实验来自 dev.to/luistak,DORA 2025、New Relic 2026、arXiv《Beyond the "Diff"》为文中引用的数据来源);fenix 框架的机制描述来自 fenixd 官方文档与 Dashboard 实时数据(截图摄于 2026-11-28)。</em></p></section>
+<p><em>参考与延伸:本文的问题叙事参考了陈斌《AI 写掉了 95% 的代码,为什么研发团队依然很慢?》与《AI 时代的软件熵增:一个月 40 万行代码后的崩塌》(原始实验来自 dev.to/luistak,DORA 2025、New Relic 2026、arXiv《Beyond the "Diff"》为文中引用的数据来源);fenix 框架的机制描述来自 Fenix Harness 官方文档与 Dashboard 实时数据(截图摄于 2026-11-28)。</em></p></section>
 <div class="divider-dot">· · ·</div>
 <footer><p>归藏 Page · Built with constrained HTML</p></footer>
 

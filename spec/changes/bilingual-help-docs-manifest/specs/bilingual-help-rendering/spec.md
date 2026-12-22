@@ -48,7 +48,7 @@ References to `diagrams/*.svg` (zh) and `diagrams/en/*.svg` (en) SHALL be inline
 
 #### Scenario: Links on an English page
 - **WHEN** `help/en/getting-started/23-first-spec-tutorial.html` is inspected
-- **THEN** its links to other documents point into `help/en/` and its `spec/knowledge/…` links point to `https://github.com/fenixsoft/fenixd/blob/main/spec/knowledge/…`
+- **THEN** its links to other documents point into `help/en/` and its `spec/knowledge/…` links point to `https://github.com/fenixsoft/fenix-harness/blob/main/spec/knowledge/…`
 
 #### Scenario: Integrity
 - **WHEN** `verify()` runs after the build

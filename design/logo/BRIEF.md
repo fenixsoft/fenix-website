@@ -49,7 +49,7 @@
 
 | 项 | 内容 |
 |---|---|
-| **Summary** | Fenixd（Fenix Loop Engineering Framework）：Harness 中立、AI 原生的软件开发闭环框架，SPEC 驱动、循环验证、质量门禁、知识蒸馏，对抗 AI 时代的软件熵增。 |
+| **Summary** | Fenix Harness（Fenix Loop Engineering Framework）：Harness 中立、AI 原生的软件开发闭环框架，SPEC 驱动、循环验证、质量门禁、知识蒸馏，对抗 AI 时代的软件熵增。 |
 | **Audience** | 开发者 / 技术负责人 / 用 AI Agent 写代码的工程团队；开源社区。接触点：官网页头（标志约 32–42 px + 字标）、favicon（16 px）、GitHub 头像/社交卡、文档、终端/CLI、dashboard。 |
 | **品牌形容词** | 克制（disciplined）、清晰（lucid）、持续运转（continuous）、可验证（trustworthy）、现代。**避免**：火气/激进、可爱、通用 AI 味（✦ 星芒）、企业蓝。 |
 | **Promise / 大创意** | 每一轮循环都回到门口受检：质量由收敛保证（"质量由循环收敛保证"，摘自站点 footer 文案）。 |
@@ -62,14 +62,14 @@
 
 ### 我做的假设（欢迎纠正）
 
-1. 字标用产品本名 **`fenixd`**（小写，与 CLI 命令一致），替换现有 "FENIX HARNESS · THE AI-NATIVE SDLC" 锁定标；若要 Title case（`Fenixd`）可一键切换。
+1. 字标用产品本名 **`fenixd`**（小写，与 CLI 命令一致），替换现有 "FENIX HARNESS · THE AI-NATIVE SDLC" 锁定标；若要 Title case（`Fenix Harness`）可一键切换。
 2. 字标沿用站点已内嵌的 **Archivo** 可变字体（OFL 许可，允许 logo 使用），取字重 650 并收紧字距，已转为轮廓路径（无 `<text>`）。
 3. 品红 `#B8409A` 作为 symbol 品牌色，字标用墨色 `#111827`；渐变暂不进入标志（套件阶段可做"极光渐变"的次级版本）。
 4. 保留旧标志的"循环"理念与色相，不保留其 3D 缎带形体（见下）。
 
 ## 2. 现有标志诊断与资产审计
 
-- **现状**：`logo-64.png` 是一张 64 px 的 **AI 生成 3D 渲染位图**（粉→紫渐变扭带，512 版为放大糊图），非矢量；16 px 糊成一团，无法单色/反白，属于"渐变与光影救形体"的典型；锁定标文字 "FENIX HARNESS" 与产品名 fenixd 不一致，且"Harness"与 Harness 中立口径相悖。
+- **现状**：`logo-64.png` 是一张 64 px 的 **AI 生成 3D 渲染位图**（粉→紫渐变扭带，512 版为放大糊图），非矢量；16 px 糊成一团，无法单色/反白，属于"渐变与光影救形体"的典型；锁定标文字 "FENIX HARNESS" 与产品名 Fenix Harness 不一致，且"Harness"与 Harness 中立口径相悖。
 - **资产排序**：① 品红/紫色调（全站品红极光配色）→ **保留**；② "循环/扭带"意念 → **保留意念、换形体**；③ 3D 光影缎带形体 → **放弃**；④ 字标 → **重做**。
 - **策略**：色相与意念走"演进"，形体与字体走"革新"。
 
@@ -118,7 +118,7 @@
 
 ## 7. 文件
 
-- `fenixd-logo-concepts.png/.svg`：概念总览（灰度，真实 64/32/16 px）。
+- `fenix-harness-logo-concepts.png/.svg`：概念总览（灰度，真实 64/32/16 px）。
 - `header-mockup.png`：真实原型页头/页脚实景对照（现状 vs A/B/C）。
 - `colour-hint-a.png`：推荐方案的色彩提示（品红 symbol + 墨色字标；品红底反白；深底反白）。
 - `concepts/`：`a-spec-loop-v1.svg`、`b-ember-loop-v1.svg`、`c-daemon-loop-v1.svg`（symbol 母版，黑）；`*-lockup-v1.svg`（墨）、`*-lockup-white-v1.svg`（反白）、`*-lockup-tight.svg`（紧裁切，页头用）、`wordmark-fenixd.svg`（字标轮廓）、`a-lockup-color.svg`、`a-tile-orchid.svg`、`a-colour-hint.svg`。

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""agents_data.py — 从上游 fenixd 仓库的 agents/*.md 生成网站用的 Agent 清单。
+"""agents_data.py — 从上游 Fenix Harness 仓库的 agents/*.md 生成网站用的 Agent 清单。
 
-单一数据源：.site-cache/fenixd/agents/*.md（build_site.py 的 sync_clone 已拉取）。
+单一数据源：.site-cache/fenix-harness/agents/*.md（build_site.py 的 sync_clone 已拉取）。
 输出：每个 agent 的 slug / 阶段 / 角色键 / 提示词全文。中英名称由内置映射表提供，
 未登记的新 agent 自动归入 "ops" 阶段并使用 slug 作为名称（不会因为上游新增而漏掉）。
 """
@@ -135,7 +135,7 @@ def render_cards(agents: list[dict], prefix: str = "home") -> str:
 
 if __name__ == "__main__":
     import json, sys
-    d = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/mnt/docker-nvme/root/fenixd-website/.site-cache/fenixd/agents")
+    d = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/mnt/docker-nvme/root/fenix-website/.site-cache/fenix-harness/agents")
     ags = load_agents(d)
     print("agents:", len(ags))
     for a in ags:

@@ -6,8 +6,8 @@
 # 认证（gh auth login）是一次性人工步骤，交互式，脚本不代做：未认证时输出明确指引并退出 1。
 set -euo pipefail
 
-REPO="fenixsoft/fenixd-website"
-PAGES_URL="https://fenixsoft.github.io/fenixd-website/"
+REPO="fenixsoft/fenix-website"
+PAGES_URL="https://fenixsoft.github.io/fenix-website/"
 
 echo "[setup] 1/4 校验 gh 认证状态"
 if ! gh auth status >/dev/null 2>&1; then

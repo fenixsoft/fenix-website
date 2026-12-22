@@ -14,7 +14,7 @@
   - 连续截图图库：两张及以上相邻独立截图并排为一行 2–4 张缩略卡（.help-gallery，镜像
     Dashboard 帮助中心），门面图不进图库；
   - 语义 SVG 图（diagrams/*.svg）构建期内联，着色走 .fd-* 词表 → 站点 CSS 变量；
-  - mermaid 渲染对齐 fenixd dashboard：startOnLoad:false + strict + 字号/字体双层配置，
+  - mermaid 渲染对齐 Fenix Harness dashboard：startOnLoad:false + strict + 字号/字体双层配置，
     图加最大宽度约束不撑破版心，失败回退显示源码（不白屏）。
 设计 token 与一级页共用（BMAD 纸墨蓝：Archivo / IBM Plex Mono / #0F35E0 / 2px 锐角）。
 """
@@ -28,7 +28,7 @@ import posixpath
 # 立即 location.replace 到对应语言页——不会先闪中文再刷新（2026-12-17 用户指令：默认英文，按用户设置切换）
 LANG_GUARD_HEAD = r"""<script>(function(){
   var pageLang='__PAGE_LANG__', zhHref='__ZH_HREF__', enHref='__EN_HREF__';
-  var pref='en'; try{ var s=localStorage.getItem('fenixd-proto-lang'); if(s==='zh'||s==='en') pref=s; }catch(e){}
+  var pref='en'; try{ var s=localStorage.getItem('fenix-harness-proto-lang'); if(s==='zh'||s==='en') pref=s; }catch(e){}
   window.__lang=pref;
   var langAttr=document.documentElement;
   if(pref==='en') langAttr.lang='en'; else langAttr.lang=pref==='zh'?'zh-CN':langAttr.lang;
@@ -255,7 +255,7 @@ JS = r"""
 (function(){
   // 帮助页 chrome i18n：按站点语言偏好应用（首帧守卫脚本已保证偏好与页面语言一致，此处为幂等复核）
   var DICT=__CHROME_I18N__;
-  var lang=(function(){try{return localStorage.getItem('fenixd-proto-lang')||'en'}catch(e){return 'en'}})();
+  var lang=(function(){try{return localStorage.getItem('fenix-harness-proto-lang')||'en'}catch(e){return 'en'}})();
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     var v=(DICT[lang]||{})[el.getAttribute('data-i18n')];
     if(v!=null) el.textContent=v;
@@ -266,8 +266,8 @@ JS = r"""
     var z=box.getAttribute('data-href-zh')||'',e=box.getAttribute('data-href-en')||'';
     var here=location.pathname.split('/').pop();
     var bz=document.getElementById('lang-zh'),be=document.getElementById('lang-en');
-    if(bz) bz.addEventListener('click',function(){ try{localStorage.setItem('fenixd-proto-lang','zh')}catch(x){}; if(z&&z!==here) location.href=z; });
-    if(be) be.addEventListener('click',function(){ try{localStorage.setItem('fenixd-proto-lang','en')}catch(x){}; if(e&&e!==here) location.href=e; });
+    if(bz) bz.addEventListener('click',function(){ try{localStorage.setItem('fenix-harness-proto-lang','zh')}catch(x){}; if(z&&z!==here) location.href=z; });
+    if(be) be.addEventListener('click',function(){ try{localStorage.setItem('fenix-harness-proto-lang','en')}catch(x){}; if(e&&e!==here) location.href=e; });
   }
   // 灯箱 = 原图查看器：始终加载原图；默认适配视口；滚轮缩放（以指针为中心）；双击 适配↔1:1；拖拽平移；按钮 +/−/适配；Esc 关闭
   var lb=document.getElementById('lb');
@@ -326,7 +326,7 @@ JS = r"""
 
 MM_JS = r"""
 (function(){
-  // mermaid：配置与 fenixd dashboard 帮助页同构（字号/字体双层设置，规避 sequence 级联覆写）
+  // mermaid：配置与 Fenix Harness dashboard 帮助页同构（字号/字体双层设置，规避 sequence 级联覆写）
   var blocks=document.querySelectorAll('pre.mermaid');
   if(!blocks.length) return;
   // 渲染前锁定源码：mermaid 11 会把 <style> 注入 pre，事后再读 textContent 得到的是 CSS
@@ -489,7 +489,7 @@ def render_page(*, body_html: str, title: str, fname: str, lang: str,
     if version:
         meta_bits.append(("适用版本：" if lang == "zh" else "Applies to: ") + _esc(version))
     updated_html = '<aside class="updated">%s</aside>' % "".join("<span>%s</span>" % b for b in meta_bits) if meta_bits else ""
-    foot = ("本页由 Fenixd 仓库 docs/help/%s 渲染生成。" if lang == "zh" else "Rendered from docs/help/%s in the Fenixd repository.") % _esc(fname)
+    foot = ("本页由 Fenix Harness 仓库 docs/help/%s 渲染生成。" if lang == "zh" else "Rendered from docs/help/%s in the Fenix Harness repository.") % _esc(fname)
     has_mm = 'class="mermaid"' in body_html
     lang_attr = "zh-CN" if lang == "zh" else "en"
     help_word = "帮助" if lang == "zh" else "Help"
@@ -504,7 +504,7 @@ def render_page(*, body_html: str, title: str, fname: str, lang: str,
     return (
         '<!DOCTYPE html><html lang="' + lang_attr + '"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>' + _esc(title) + ' · Fenixd ' + help_word + '</title><style>' + CSS + '</style>'
+        '<title>' + _esc(title) + ' · Fenix Harness ' + help_word + '</title><style>' + CSS + '</style>'
         + LANG_GUARD_HEAD.replace('__PAGE_LANG__', lang).replace('__ZH_HREF__', _esc(chrome.get("zh_href") or ""))
                              .replace('__EN_HREF__', _esc(chrome.get("en_href") or ""))
         + '</head><body>'

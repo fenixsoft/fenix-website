@@ -5,7 +5,7 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Worktrees (managed by fenixd)
+# Worktrees (managed by Fenix Harness)
 .claude/worktrees/
 
 # 框架播种的运行时产物（.claude/agents/ 下的 agent 定义软链），预防性 ignore
@@ -27,7 +27,7 @@ __pycache__/
 site/dist/
 .site-cache/
 # 上游同步的暂存目录（upstream/ 本身入 git，是离线兜底副本）
-.site-cache/fenixd-stage/
+.site-cache/fenix-harness-stage/
 # Fenix 实现轮结果文件（run 收工产物，框架按 worktree 路径读取，不入库）
 .fenix-run-result.json
 site/.tmp-build/

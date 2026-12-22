@@ -1,6 +1,6 @@
-# DESIGN.md · fenixd-website 界面宪法
+# DESIGN.md · fenix-website 界面宪法
 
-本文件沉淀 fenixd 官网（`specs/website-home-primary-pages/prototype/` 为 UI 真相源）20 轮浏览器批注迭代定稿的设计约束。后续任何页面扩展 MUST 遵守本宪法；与原型冲突时以原型为准（冲突升级用户裁决）。取材自原型生成器 `specs/website-home-primary-pages/prototype/generator/build_proto.py` 的头部注释、CSS token 单源与页面实现。
+本文件沉淀 Fenix Harness 官网（`specs/website-home-primary-pages/prototype/` 为 UI 真相源）20 轮浏览器批注迭代定稿的设计约束。后续任何页面扩展 MUST 遵守本宪法；与原型冲突时以原型为准（冲突升级用户裁决）。取材自原型生成器 `specs/website-home-primary-pages/prototype/generator/build_proto.py` 的头部注释、CSS token 单源与页面实现。
 
 ## 1. 配色宪法（品红极光 token）
 
@@ -50,10 +50,10 @@
 
 ## 3. 叙事宪法（熵增叙事）
 
-- **熵增叙事主线**：AI 让写代码快十倍，也让软件熵增快十倍；Fenixd 用四类机制对抗熵增（SPEC 驱动、循环验证、质量门禁、知识蒸馏），把约束从口头指南升级为机器执行的硬闸门。why 页承载六失控点 + 机制映射表 + story 叙事区。
+- **熵增叙事主线**：AI 让写代码快十倍，也让软件熵增快十倍；Fenix Harness 用四类机制对抗熵增（SPEC 驱动、循环验证、质量门禁、知识蒸馏），把约束从口头指南升级为机器执行的硬闸门。why 页承载六失控点 + 机制映射表 + story 叙事区。
 - **无出处数字禁令**：页面出现的每一个数字 MUST 有出处（真实仓库 API、真实文档、仓库运转口径），无出处的示例数字在正式站中 MUST 被动态注入替换（如社区页 stars/forks/issues）或明确标注「示例」。
-- **Harness 中立品牌口径**：Fenixd 是 Harness 中立的自动化软件开发循环框架，表述为「支持 Claude Code、DSH 等」，不得绑定单一 Harness 品牌。
-- 数据出处口径：仓库运转数字来自 fenixd 自身仓库（dogfooding），文档数字来自 `docs/help/` 真实篇数，社区数据来自 GitHub API 构建时注入。
+- **Harness 中立品牌口径**：Fenix Harness 是 Harness 中立的自动化软件开发循环框架，表述为「支持 Claude Code、DSH 等」，不得绑定单一 Harness 品牌。
+- 数据出处口径：仓库运转数字来自 Fenix Harness 自身仓库（dogfooding），文档数字来自 `docs/help/` 真实篇数，社区数据来自 GitHub API 构建时注入。
 
 ## 4. 图标宪法（lucide 内联 SVG）
 
@@ -64,7 +64,7 @@
 
 - 中英双语：页面内嵌 `window.PROTO_I18N = {"zh": {...}, "en": {...}}` 单字典，元素经 `data-i18n`（innerHTML）/ `data-i18n-ph`（placeholder）/ `data-i18n-title` / `data-i18n-label` 挂钩。
 - **zh/en 字典成对全覆盖**：每个键 zh/en 必须成对出现，缺失即键漂移；含终端/代码文案（term 行）在内的全部用户可见文案都纳入字典。
-- 语言状态记忆于 `localStorage('fenixd-proto-lang')`，默认 zh；语言切换按钮（`#lang-zh` / `#lang-en`）为站点交互，构建净化时 MUST 保留。
+- 语言状态记忆于 `localStorage('fenix-harness-proto-lang')`，默认 zh；语言切换按钮（`#lang-zh` / `#lang-en`）为站点交互，构建净化时 MUST 保留。
 
 ## 6. 图表宪法（mermaid 本地 vendor 渲染）
 

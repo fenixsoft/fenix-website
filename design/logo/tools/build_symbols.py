@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the three Fenixd symbol candidates (black, viewBox 256).
+"""Build the three Fenix Harness symbol candidates (black, viewBox 256).
 
 Construction (before the canvas shift): stroke = 40 everywhere.
   stem  : x 140..180, y 36..240 (ascender 204 = 1.275 × bowl 160)
@@ -81,8 +81,8 @@ def write(name, body, label):
 
 
 write("a-spec-loop-v1.svg", f'<path id="symbol" fill="{INK}" d="{outer()} {counter_spec()}"/>',
-      "Fenixd symbol: the loop around the spec")
+      "Fenix Harness symbol: the loop around the spec")
 write("b-ember-loop-v1.svg", f'<path id="symbol" fill="{INK}" d="{outer()} {ember_path()}"/>',
-      "Fenixd symbol: the loop with an ember")
+      "Fenix Harness symbol: the loop with an ember")
 write("c-daemon-loop-v1.svg", f'<path id="symbol" fill="{INK}" d="{outer()} {counter_round()}"/>',
-      "Fenixd symbol: the daemon's loop")
+      "Fenix Harness symbol: the daemon's loop")

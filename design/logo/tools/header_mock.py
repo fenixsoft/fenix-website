@@ -26,12 +26,12 @@ with tempfile.TemporaryDirectory() as tmp:
         if key:
             ink = os.path.abspath(os.path.join(C, f"{key}-lockup-tight-r2.svg"))
             white = os.path.abspath(os.path.join(C, f"{key}-lockup-white-tight-r2.svg"))
-            head_brand = (f'<a class="brand" href="#" aria-label="Fenixd">'
-                          f'<img class="lk-new" src="file://{ink}" alt="Fenixd" style="height:{hh}px;width:auto;display:block"></a>')
+            head_brand = (f'<a class="brand" href="#" aria-label="Fenix Harness">'
+                          f'<img class="lk-new" src="file://{ink}" alt="Fenix Harness" style="height:{hh}px;width:auto;display:block"></a>')
             foot_brand = (f'<a class="brand" href="#">'
-                          f'<img class="lk-new" src="file://{white}" alt="Fenixd" style="height:{max(34, hh - 8)}px;width:auto;display:block"></a>')
+                          f'<img class="lk-new" src="file://{white}" alt="Fenix Harness" style="height:{max(34, hh - 8)}px;width:auto;display:block"></a>')
             # header brand (with aria-label) and footer brand (without)
-            html, n1 = re.subn(r'<a class="brand" href="#" aria-label="Fenixd">.*?</a>', head_brand, html, count=1, flags=re.S)
+            html, n1 = re.subn(r'<a class="brand" href="#" aria-label="Fenix Harness">.*?</a>', head_brand, html, count=1, flags=re.S)
             html, n2 = re.subn(r'<a class="brand" href="#">.*?</a>', foot_brand, html, count=1, flags=re.S)
             assert n1 == 1 and n2 == 1, (n1, n2)
         # keep only header + footer visible, stack them at the top

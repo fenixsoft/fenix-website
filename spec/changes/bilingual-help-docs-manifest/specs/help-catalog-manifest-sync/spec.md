@@ -4,7 +4,7 @@
 
 ### Requirement: Upstream copy carries the manifest and overlays
 
-`tools/sync_upstream.py` SHALL copy the whole `docs/help` subtree of the fenixd repository — all Markdown including `en/`, `diagrams/` (zh and en), `images/` and `manifest.json` — into `upstream/docs/help/`. `--check` SHALL fail when `manifest.json` is missing.
+`tools/sync_upstream.py` SHALL copy the whole `docs/help` subtree of the Fenix Harness repository — all Markdown including `en/`, `diagrams/` (zh and en), `images/` and `manifest.json` — into `upstream/docs/help/`. `--check` SHALL fail when `manifest.json` is missing.
 
 #### Scenario: Manifest and overlays present after sync
 - **WHEN** `python3 tools/sync_upstream.py` completes successfully

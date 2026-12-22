@@ -252,7 +252,7 @@ MODAL_HTML = '''<!-- agent prompt modal -->
       <span class="apm-acts"><a class="apm-src" href="#" target="_blank" rel="noopener">GitHub</a><button class="apm-close" type="button"><span data-i18n="agents.close">关闭</span><span class="apm-esc"> ESC</span></button></span>
     </div>
     <div class="apm-body"></div>
-    <div class="apm-foot"><span data-i18n="agents.source">来自 fenixd 仓库 agents/ 目录</span><span class="apm-lines"></span></div>
+    <div class="apm-foot"><span data-i18n="agents.source">来自 Fenix Harness 仓库 agents/ 目录</span><span class="apm-lines"></span></div>
   </div>
 </div>
 '''
@@ -357,11 +357,11 @@ def inject_i18n(html: str, n_agents: int | None = None) -> str:
     zh_num = _NUM_ZH.get(n_agents, str(n_agents))
     en_num = {16: "Sixteen", 17: "Seventeen"}.get(n_agents, str(n_agents))
     d["zh"].update({"agents.view": "查看提示词 →", "agents.close": "关闭",
-                    "agents.source": "来自 fenixd 仓库 agents/ 目录",
+                    "agents.source": "来自 Fenix Harness 仓库 agents/ 目录",
                     "p3.stmt": zh_num + "类命名角色，各自锚定一个 SDLC 阶段。",
                     "p3.lede": "从方案评审到知识蒸馏，各就其位。Agent 之间通过文件交接工作，而不是聊天记录；角色清单随仓库演进持续扩展。点击卡片查看该角色的系统提示词。"})
     d["en"].update({"agents.view": "View prompt →", "agents.close": "Close",
-                    "agents.source": "From the fenixd repository agents/ directory",
+                    "agents.source": "From the Fenix Harness repository agents/ directory",
                     "p3.stmt": en_num + " named roles, each anchored to an SDLC phase.",
                     "p3.lede": "From spec review to knowledge distillation, each in place. Agents hand work off through files, not chat history; the roster keeps growing with the repository. Click a card to read that role's system prompt."})
     # 每张卡片的 name / phase / desc 键（值来自注入到页面的 payload，保持单一数据源）

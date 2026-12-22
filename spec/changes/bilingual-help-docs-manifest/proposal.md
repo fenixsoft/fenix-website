@@ -1,11 +1,11 @@
 ## Why
 
-The website already refreshes `upstream/docs/help` from the fenixd repository at build time and discovers the document list from the file tree, but two gaps make the docs area stale and Chinese-only:
+The website already refreshes `upstream/docs/help` from the Fenix Harness repository at build time and discovers the document list from the file tree, but two gaps make the docs area stale and Chinese-only:
 
-1. The fenixd help docs now ship an English overlay (`docs/help/en/<same path>`), five semantic SVG diagrams (`docs/help/diagrams/`, plus `diagrams/en/`), 26 screenshots under `images/`, and a machine-readable catalog `docs/help/manifest.json` (HELP_DOC_ORDER order, groups with zh/en labels, zh/en titles). The website ignores all of it: `discover_help_mds` would even abort on the `en/` mirror ("跨目录重名"), `md_to_html` renders no images at all, and the English UI shows Chinese card titles because `update_i18n_docs` writes the zh title into both language packs.
+1. The Fenix Harness help docs now ship an English overlay (`docs/help/en/<same path>`), five semantic SVG diagrams (`docs/help/diagrams/`, plus `diagrams/en/`), 26 screenshots under `images/`, and a machine-readable catalog `docs/help/manifest.json` (HELP_DOC_ORDER order, groups with zh/en labels, zh/en titles). The website ignores all of it: `discover_help_mds` would even abort on the `en/` mirror ("跨目录重名"), `md_to_html` renders no images at all, and the English UI shows Chinese card titles because `update_i18n_docs` writes the zh title into both language packs.
 2. The docs catalog is only half-derived: the file tree is discovered, but the card groups are hard-coded by legacy numbers (`DOC_GROUPS` → `start/operate/deep/ops`, `DOC_TAGS`), so a restructure (five groups, docs 22–35, a new `scenarios/` group) can never be reflected, and the left nav group order (`HELP_GROUP_ORDER`) misses `scenarios`.
 
-fenixd now exports `docs/help/manifest.json` as the single source of truth for order, groups and bilingual titles (guarded by a `--check` test in fenixd). The website should consume that manifest instead of inferring, and render every document twice.
+Fenix Harness now exports `docs/help/manifest.json` as the single source of truth for order, groups and bilingual titles (guarded by a `--check` test in Fenix Harness). The website should consume that manifest instead of inferring, and render every document twice.
 
 ## What Changes
 
@@ -33,7 +33,7 @@ fenixd now exports `docs/help/manifest.json` as the single source of truth for o
 
 ## Impact
 
-`build_site.py`, `tools/sync_upstream.py`, `tools/help_template.py`, the help-page CSS in the prototype output, `upstream/` (refreshed copy), `README.md`. No runtime dependency is added (Python standard library only, as today). Production builds keep pulling fenixd from GitHub; the new structure becomes visible there once fenixd `main` is pushed (local verification uses `FENIXD_SRC_URL=<local fenixd path>`).
+`build_site.py`, `tools/sync_upstream.py`, `tools/help_template.py`, the help-page CSS in the prototype output, `upstream/` (refreshed copy), `README.md`. No runtime dependency is added (Python standard library only, as today). Production builds keep pulling Fenix Harness from GitHub; the new structure becomes visible there once Fenix Harness `main` is pushed (local verification uses `FENIX_HARNESS_SRC_URL=<local Fenix Harness path>`).
 
 ## Docs Impact
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""sync_upstream.py — 把 fenixd 上游内容（docs/help + agents）同步进 website 仓库副本。
+"""sync_upstream.py — 把 Fenix Harness 上游内容（docs/help + agents）同步进 website 仓库副本。
 
 设计目标（与 inject_agents 同构的「构建期单一数据源」）：
   - 仓库内保留一份副本（upstream/），离线/上游不可达时构建仍可进行；
@@ -14,7 +14,7 @@
     docs/help/en/**/*.md       英文覆写层（与中文同相对路径）
     docs/help/diagrams/**/*.svg  语义 SVG 图（diagrams/ 中文、diagrams/en/ 英文）
     docs/help/images/*         随文截图
-    docs/help/manifest.json    目录清单真相源（顺序/分组/双语标题，fenixd --check 守护）
+    docs/help/manifest.json    目录清单真相源（顺序/分组/双语标题，Fenix Harness --check 守护）
     docs/help/*.txt            随文索引（llms.txt 等）
     agents/*.md
     .source.json    {"repo","commit","synced_at","help_pages","help_pages_en","agents"}
@@ -31,12 +31,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM = ROOT / "upstream"
-SRC_REPO_URL = os.environ.get("FENIXD_SRC_URL", "https://github.com/fenixsoft/fenixd")
+SRC_REPO_URL = os.environ.get("FENIX_HARNESS_SRC_URL", "https://github.com/fenixsoft/fenix-harness")
 SRC_ARCHIVE_URL = os.environ.get(
-    "FENIXD_SRC_ARCHIVE", "https://codeload.github.com/fenixsoft/fenixd/tar.gz/refs/heads/main")
-GIT_ATTEMPTS = int(os.environ.get("FENIXD_GIT_ATTEMPTS", "3"))
-ARCHIVE_ATTEMPTS = int(os.environ.get("FENIXD_ARCHIVE_ATTEMPTS", "2"))
-STAGE = ROOT / ".site-cache" / "fenixd-stage"
+    "FENIX_HARNESS_SRC_ARCHIVE", "https://codeload.github.com/fenixsoft/fenix-harness/tar.gz/refs/heads/main")
+GIT_ATTEMPTS = int(os.environ.get("FENIX_HARNESS_GIT_ATTEMPTS", "3"))
+ARCHIVE_ATTEMPTS = int(os.environ.get("FENIX_HARNESS_ARCHIVE_ATTEMPTS", "2"))
+STAGE = ROOT / ".site-cache" / "fenix-harness-stage"
 
 # 网站真正消费的上游子树（相对上游仓库根）
 SUBTREES = {
@@ -107,7 +107,7 @@ def _fetch_archive() -> tuple[Path, str]:
         shutil.rmtree(STAGE)
     STAGE.parent.mkdir(parents=True, exist_ok=True)
     req = urllib.request.Request(SRC_ARCHIVE_URL, headers={
-        "User-Agent": "fenixd-website-sync", "Accept": "application/gzip"})
+        "User-Agent": "fenix-website-sync", "Accept": "application/gzip"})
     with urllib.request.urlopen(req, timeout=120) as resp:
         blob = resp.read()
     if len(blob) < 1024:

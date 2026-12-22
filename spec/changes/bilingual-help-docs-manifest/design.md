@@ -21,7 +21,7 @@ Constraints: keep the site static and dependency-free; the prototype under `spec
 
 ## Risks / Trade-offs
 
-- [Upstream not yet pushed] → local builds set `FENIXD_SRC_URL` to the local fenixd checkout; the `upstream/` copy refreshed in this SPEC makes offline builds correct immediately.
+- [Upstream not yet pushed] → local builds set `FENIX_HARNESS_SRC_URL` to the local Fenix Harness checkout; the `upstream/` copy refreshed in this SPEC makes offline builds correct immediately.
 - [Heading slug mismatch between site and GitHub anchors] → only same-page and same-language links matter; `verify()` fails on any unresolved in-tree anchor.
 - [More pages in CDN warm-up] → the workflow warm-up list currently globs only the prototype's single-language `prototype/help/*.html`, so en pages are NOT included automatically; this SPEC extends that glob with `help/en/*.html` (task 4.5).
 - [Larger `upstream/` copy] → +~4 MB (screenshots); acceptable, reviewed in git diff like today.

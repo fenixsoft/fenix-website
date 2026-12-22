@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Fenixd 官网原型生成器（仿样级 plain-html · 视觉参照、无约束力）
+Fenix Harness 官网原型生成器（仿样级 plain-html · 视觉参照、无约束力）
 产出 5 张自包含单文件 HTML：index / why / capabilities / docs / community
 - 设计候选来源：ui-ux-pro-max --design-system（Dark OLED slate + 开发者 mono 排版 +
   FAQ/Documentation Landing 版式），经两遍式流程修订（去 glow / 去紫渐变 / SVG 图标 /
@@ -11,8 +11,8 @@ Fenixd 官网原型生成器（仿样级 plain-html · 视觉参照、无约束�
 """
 import json, os, re, shutil
 
-# ---- Round-13: docs 页引用真实 help 文档（/root/fenixd/docs/help/*.md） ----
-HELP_SRC = "/root/fenixd/docs/help"
+# ---- Round-13: docs 页引用真实 help 文档（/root/fenix-harness/docs/help/*.md） ----
+HELP_SRC = "/root/fenix-harness/docs/help"
 FMAP = {
     "01": "01-quick-start.md", "02": "02-concepts.md", "03": "03-lifecycle.md",
     "04": "04-cli.md", "05": "05-verification.md", "06": "06-governance.md",
@@ -144,11 +144,11 @@ def md_to_html(src, fname):
     title = re.search(r"<h1>(.*?)</h1>", "".join(out))
     t = title.group(1) if title else fname
     return (f'<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} · Fenixd 帮助</title>'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} · Fenix Harness 帮助</title>'
             f"<style>{_MD_CSS}</style></head><body>"
             f'<a class="back" href="../docs.html">← 返回文档中心</a>'
             + "".join(out) +
-            f'<p class="meta">本页由 Fenixd 仓库 docs/help/{fname} 渲染生成。</p>'
+            f'<p class="meta">本页由 Fenix Harness 仓库 docs/help/{fname} 渲染生成。</p>'
             + ('<script src="../mermaid.min.js"></script><script>'
                'mermaid.initialize({startOnLoad:false,theme:"neutral",securityLevel:"strict",'
                'fontFamily:"system-ui,-apple-system,sans-serif",' 
@@ -691,7 +691,7 @@ def shell(page_id, title_zh, active, content_html, i18n, nav_extra=""):
         <button type="button" id="lang-zh" class="on">中文</button>
         <button type="button" id="lang-en">EN</button>
       </div>
-      <a class="gh-btn" href="https://github.com/fenixsoft/fenixd" aria-label="GitHub" data-proto-id="{page_id}-github-btn">{icon("github")}</a>
+      <a class="gh-btn" href="https://github.com/fenixsoft/fenix-harness" aria-label="GitHub" data-proto-id="{page_id}-github-btn">{icon("github")}</a>
 
       <button type="button" class="icon-btn nav-burger" id="nav-burger" aria-label="打开菜单" aria-expanded="false">{icon("grid")}</button>
     </div>
@@ -712,14 +712,14 @@ def shell(page_id, title_zh, active, content_html, i18n, nav_extra=""):
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="logo" href="index.html"><span class="logo-mark"><img src="logo-64.png" alt=""></span><span>Fenixd</span></a>
+        <a class="logo" href="index.html"><span class="logo-mark"><img src="logo-64.png" alt=""></span><span>Fenix Harness</span></a>
         <p data-i18n="footer.brand">Fenix Loop Engineering Framework，把「写软件」编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。</p>
       </div>
       <div class="foot-col" data-proto-id="{page_id}-footer-product">
         <h4 data-i18n="footer.product">产品</h4>
-        <a href="why.html" data-i18n="footer.p1">为什么是 Fenixd</a>
+        <a href="why.html" data-i18n="footer.p1">为什么是 Fenix Harness</a>
         <a href="capabilities.html" data-i18n="footer.p2">能力全景</a>
-        <a href="https://github.com/fenixsoft/fenixd/releases" data-i18n="footer.p3">更新日志</a>
+        <a href="https://github.com/fenixsoft/fenix-harness/releases" data-i18n="footer.p3">更新日志</a>
         <span class="ft-disabled" data-i18n="footer.p4">路线图</span>
       </div>
       <div class="foot-col" data-proto-id="{page_id}-footer-docs">
@@ -731,10 +731,10 @@ def shell(page_id, title_zh, active, content_html, i18n, nav_extra=""):
       </div>
       <div class="foot-col" data-proto-id="{page_id}-footer-community">
         <h4 data-i18n="footer.community">社区</h4>
-        <a href="https://github.com/fenixsoft/fenixd" data-i18n="footer.c1">GitHub</a>
-        <a href="https://github.com/fenixsoft/fenixd/discussions" data-i18n="footer.c2">Discussions</a>
-        <a href="https://github.com/fenixsoft/fenixd/issues" data-i18n="footer.c3">问题反馈</a>
-        <a href="https://github.com/fenixsoft/fenixd/blob/main/docs/help/14-contributing.md" data-i18n="footer.c4">贡献指南</a>
+        <a href="https://github.com/fenixsoft/fenix-harness" data-i18n="footer.c1">GitHub</a>
+        <a href="https://github.com/fenixsoft/fenix-harness/discussions" data-i18n="footer.c2">Discussions</a>
+        <a href="https://github.com/fenixsoft/fenix-harness/issues" data-i18n="footer.c3">问题反馈</a>
+        <a href="https://github.com/fenixsoft/fenix-harness/blob/main/docs/help/14-contributing.md" data-i18n="footer.c4">贡献指南</a>
       </div>
       <div class="foot-col" data-proto-id="{page_id}-footer-about">
         <h4 data-i18n="footer.about">关于</h4>
@@ -743,8 +743,8 @@ def shell(page_id, title_zh, active, content_html, i18n, nav_extra=""):
       </div>
     </div>
     <div class="foot-bottom">
-      <span data-i18n="footer.legal">© 2026 Fenixd · Fenix Loop Engineering Framework</span>
-      <span class="mono" data-i18n="footer.dogfood">Fenixd 由 Fenixd 自动开发，本站亦然</span>
+      <span data-i18n="footer.legal">© 2026 Fenix Harness · Fenix Loop Engineering Framework</span>
+      <span class="mono" data-i18n="footer.dogfood">Fenix Harness 由 Fenix Harness 自动开发，本站亦然</span>
     </div>
   </div>
 </footer>
@@ -784,12 +784,12 @@ window.PROTO_I18N = {i18n_json};
     }});
     document.getElementById('lang-zh').classList.toggle('on', lang === 'zh');
     document.getElementById('lang-en').classList.toggle('on', lang === 'en');
-    try {{ localStorage.setItem('fenixd-proto-lang', lang); }} catch (e) {{}}
+    try {{ localStorage.setItem('fenix-harness-proto-lang', lang); }} catch (e) {{}}
   }}
   document.getElementById('lang-zh').addEventListener('click', function () {{ apply('zh'); }});
   document.getElementById('lang-en').addEventListener('click', function () {{ apply('en'); }});
   var saved = 'zh';
-  try {{ saved = localStorage.getItem('fenixd-proto-lang') || 'zh'; }} catch (e) {{}}
+  try {{ saved = localStorage.getItem('fenix-harness-proto-lang') || 'zh'; }} catch (e) {{}}
   apply(saved);
   var burger = document.getElementById('nav-burger');
   if (burger) burger.addEventListener('click', function () {{
@@ -803,10 +803,10 @@ window.PROTO_I18N = {i18n_json};
     var setPal = function (v, save) {{
       document.body.setAttribute('data-palette', v);
       dots.forEach(function (d) {{ d.classList.toggle('on', d.getAttribute('data-pal') === v); }});
-      if (save) {{ try {{ localStorage.setItem('fenixd-proto-palette', v); }} catch (e) {{}} }}
+      if (save) {{ try {{ localStorage.setItem('fenix-harness-proto-palette', v); }} catch (e) {{}} }}
     }};
     var sp = 'orchid-aurora';
-    try {{ sp = localStorage.getItem('fenixd-proto-palette') || 'orchid-aurora'; }} catch (e) {{}}
+    try {{ sp = localStorage.getItem('fenix-harness-proto-palette') || 'orchid-aurora'; }} catch (e) {{}}
     if (sp !== 'orchid-aurora') setPal(sp, false);
     dots.forEach(function (d) {{ d.addEventListener('click', function () {{ setPal(d.getAttribute('data-pal'), true); }}); }});
   }}
@@ -843,32 +843,32 @@ COMMON_ZH = {
     "nav.home": "首页", "nav.quick": "快速开始", "nav.why": "使用场景", "nav.capabilities": "能力全景",
     "nav.docs": "文档", "nav.community": "社区", "nav.cta": "快速开始",
     "footer.brand": "Fenix Loop Engineering Framework，把「写软件」编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。",
-    "footer.product": "产品", "footer.p1": "为什么是 Fenixd", "footer.p2": "能力全景",
+    "footer.product": "产品", "footer.p1": "为什么是 Fenix Harness", "footer.p2": "能力全景",
     "footer.p3": "更新日志", "footer.p4": "路线图",
     "footer.docs": "文档", "footer.d1": "快速上手", "footer.d2": "核心概念与架构",
     "footer.d3": "CLI 操作手册", "footer.d4": "FAQ 与故障排查",
     "footer.community": "社区", "footer.c1": "GitHub", "footer.c2": "Discussions",
     "footer.c3": "问题反馈", "footer.c4": "贡献指南",
     "footer.about": "关于", "footer.a1": "博客", "footer.a2": "联系",
-    "footer.legal": "© 2026 Fenixd · Fenix Loop Engineering Framework",
-    "footer.dogfood": "Fenixd 由 Fenixd 自动开发，本站亦然",
+    "footer.legal": "© 2026 Fenix Harness · Fenix Loop Engineering Framework",
+    "footer.dogfood": "Fenix Harness 由 Fenix Harness 自动开发，本站亦然",
     "pal.ember": "余烬橙", "pal.violet": "紫罗兰", "pal.orchid": "品红梅", "pal.royal": "深靛紫", "pal.aurora": "极光紫青",
     "pal.orchid-aurora": "品红极光（当前默认 · 品红梅 × 极光紫青）",
 }
 COMMON_EN = {
     "a11y.skip": "Skip to content",
-    "nav.home": "Home", "nav.quick": "Quick Start", "nav.why": "Why Fenixd", "nav.capabilities": "Capabilities",
+    "nav.home": "Home", "nav.quick": "Quick Start", "nav.why": "Why Fenix Harness", "nav.capabilities": "Capabilities",
     "nav.docs": "Docs", "nav.community": "Community", "nav.cta": "Get Started",
     "footer.brand": "Fenix Loop Engineering Framework, software development as a controlled loop: implement, verify independently, bounce back and fix. Quality converges through the loop.",
-    "footer.product": "Product", "footer.p1": "Why Fenixd", "footer.p2": "Capabilities",
+    "footer.product": "Product", "footer.p1": "Why Fenix Harness", "footer.p2": "Capabilities",
     "footer.p3": "Changelog", "footer.p4": "Roadmap",
     "footer.docs": "Docs", "footer.d1": "Quick Start", "footer.d2": "Concepts &amp; Architecture",
     "footer.d3": "CLI Handbook", "footer.d4": "FAQ &amp; Troubleshooting",
     "footer.community": "Community", "footer.c1": "GitHub", "footer.c2": "Discussions",
     "footer.c3": "Report an Issue", "footer.c4": "Contributing",
     "footer.about": "About", "footer.a1": "Blog", "footer.a2": "Contact",
-    "footer.legal": "© 2026 Fenixd · Fenix Loop Engineering Framework",
-    "footer.dogfood": "Fenixd is developed by Fenixd itself, so is this site",
+    "footer.legal": "© 2026 Fenix Harness · Fenix Loop Engineering Framework",
+    "footer.dogfood": "Fenix Harness is developed by Fenix Harness itself, so is this site",
     "pal.ember": "Ember", "pal.violet": "Violet", "pal.orchid": "Orchid", "pal.royal": "Royal Purple", "pal.aurora": "Aurora Duo",
     "pal.orchid-aurora": "Orchid Aurora (current default · orchid × aurora)",
 }
@@ -881,20 +881,20 @@ def merge_common_en(d):
 # ============================================================ 页面 1：index.html
 def page_index():
     zh = merge_common({
-        "title": "Fenixd · 让软件开发规格驱动、循环验证、自动交付",
+        "title": "Fenix Harness · 让软件开发规格驱动、循环验证、自动交付",
         "hero.eyebrow": "FENIX AI-NATIVE SDLC DEVELOPMENT",
         "hero.h1": 'AI Native 的软件开发<br><span class="grad-text">规格驱动。循环验证。自动交付。</span>',
-        "hero.lede": "Fenixd 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DSH 等多种 Harness。它把自然语言需求沉淀为 SPEC，经「实现 → 独立验证 → 打回修复」的受控闭环，交付<strong>已实现、已验证、可上线</strong>的代码，全程无需人工介入，唯一的人工门禁是最终审批推送。",
-        "hero.cta1": "什么是 Fenixd", "hero.cta2": "快速开始",
-        "chat.title": "Fenixd, 一句话需求，对话式交付",
+        "hero.lede": "Fenix Harness 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DSH 等多种 Harness。它把自然语言需求沉淀为 SPEC，经「实现 → 独立验证 → 打回修复」的受控闭环，交付<strong>已实现、已验证、可上线</strong>的代码，全程无需人工介入，唯一的人工门禁是最终审批推送。",
+        "hero.cta1": "什么是 Fenix Harness", "hero.cta2": "快速开始",
+        "chat.title": "Fenix Harness, 一句话需求，对话式交付",
         "chat.u1": "给用户中心加邮箱登录，要能禁用密码登录",
         "chat.a1": "已澄清意图，完整 SPEC 已经生成：proposal、design、specs、tasks 四份俱全，建议执行模式 full。",
         "chat.a2": "评审通过后 daemon 自动拾取，在独立 worktree 里实现全部 14 个任务，循环验证跑完 6 个场景零 LLM 全部通过。",
         "chat.a3": "状态已到 done，自动交付只差最后一步：等你审批推送，这是全流程唯一的人工门禁。",
         "chat.k1": "/fenix-new", "chat.k2": "说出你的下一个需求…", "chat.send": "发送",
-        "stats.title": "数字里的 Fenixd", "stats.lede": "Fenixd 自身的演进由 Fenixd 驱动，这些是本仓库的真实运转口径（原型页均为示例数据）。",
-        "cap.eyebrow": "WHAT PROBLEM FENIXD SOLVES", "cap.title": "Fenixd 的设计意图",
-        "cap.lede": "AI 让写代码快了十倍，也让软件熵增快了十倍。当生成速度超过理解与验证的速度，混乱开始加速累积：新功能不断上线，旧功能却在悄悄损坏。Fenixd 用四类机制对抗熵增，SPEC 驱动、循环验证、质量门禁、知识蒸馏，把约束从「口头指南」升级为机器执行的「硬闸门」。",
+        "stats.title": "数字里的 Fenix Harness", "stats.lede": "Fenix Harness 自身的演进由 Fenix Harness 驱动，这些是本仓库的真实运转口径（原型页均为示例数据）。",
+        "cap.eyebrow": "WHAT PROBLEM FENIX_HARNESS SOLVES", "cap.title": "Fenix Harness 的设计意图",
+        "cap.lede": "AI 让写代码快了十倍，也让软件熵增快了十倍。当生成速度超过理解与验证的速度，混乱开始加速累积：新功能不断上线，旧功能却在悄悄损坏。Fenix Harness 用四类机制对抗熵增，SPEC 驱动、循环验证、质量门禁、知识蒸馏，把约束从「口头指南」升级为机器执行的「硬闸门」。",
         "q.eyebrow": "QUICKSTART", "q.title": "三步接入，把循环跑起来",
         "q.lede": "无需数据库、无需常驻服务集群，全部状态落在仓库的普通文件上。",
         "ev.lede": "代码由 daemon 自动交付、循环验证；每一个 SPEC 的流转、每一次 Agent 的动作都在 Dashboard 上实时可见。",
@@ -903,25 +903,25 @@ def page_index():
         "ev.c3": "活动流：谁在何时读了什么、改了什么、为什么决策",
         "g.eyebrow": "DOCS PREVIEW", "g.title": "从快速上手到深度治理",
         "g.lede": "12 篇专题 + 3 篇手册构成的帮助文档体系，与 Dashboard「帮助」菜单同源。",
-        "dog.title": "Fenixd 由 Fenixd 开发",
+        "dog.title": "Fenix Harness 由 Fenix Harness 开发",
         "dog.lede": "本仓库已全自动推进 500+ 个 SPEC（实现 → 验证 → 打回修复 → 推送），是这套框架最直接的实战验证，包括你正在看的这个官网。",
         "dog.cta1": "看看它是怎么运转的", "dog.cta2": "访问 GitHub",
     })
     en = merge_common_en({
-        "title": "Fenixd · Spec-driven. Loop-verified. Automated.",
+        "title": "Fenix Harness · Spec-driven. Loop-verified. Automated.",
         "hero.eyebrow": "FENIX AI-NATIVE SDLC DEVELOPMENT",
         "hero.h1": 'AI-native software development,<br><span class="grad-text">spec-driven. loop-verified. automated.</span>',
-        "hero.lede": "Fenixd is a harness-neutral automated software development loop framework, supporting Claude Code, DSH and other harnesses. It distills natural-language requirements into SPECs and runs a controlled loop, <strong>implement → verify independently → bounce back and fix</strong>, delivering code that is implemented, verified and shippable. The only human gate is the final approval to push.",
-        "hero.cta1": "What is Fenixd", "hero.cta2": "Get Started",
-        "chat.title": "Fenixd, conversational delivery",
+        "hero.lede": "Fenix Harness is a harness-neutral automated software development loop framework, supporting Claude Code, DSH and other harnesses. It distills natural-language requirements into SPECs and runs a controlled loop, <strong>implement → verify independently → bounce back and fix</strong>, delivering code that is implemented, verified and shippable. The only human gate is the final approval to push.",
+        "hero.cta1": "What is Fenix Harness", "hero.cta2": "Get Started",
+        "chat.title": "Fenix Harness, conversational delivery",
         "chat.u1": "Add email login to the user center, with password login disableable",
         "chat.a1": "Intent clarified, full SPEC generated: proposal · design · specs · tasks. Recommended mode: full.",
         "chat.a2": "After review, the daemon picks it up automatically and implements all 14 tasks in an isolated worktree; the loop-verified suite then passes all 6 scenarios with zero LLM calls.",
         "chat.a3": "The state is done; automated delivery needs one last step, your approval to push, the single human gate in the whole loop.",
         "chat.k1": "/fenix-new", "chat.k2": "Type your next requirement…", "chat.send": "Send",
-        "stats.title": "Fenixd in numbers", "stats.lede": "Fenixd drives its own evolution, these numbers come from its own repository (all figures on this prototype page are sample data).",
-        "cap.eyebrow": "WHAT PROBLEM FENIXD SOLVES", "cap.title": "The problem Fenixd solves",
-        "cap.lede": "AI made code ten times faster to write, and software entropy ten times faster to accumulate. When generation outpaces comprehension and verification, chaos compounds: new features ship relentlessly while old ones quietly break. Fenixd fights back with four classes of mechanisms, SPEC-driven specs, verification loops, quality gates and knowledge distillation, upgrading constraints from spoken guidelines to machine-enforced hard gates.",
+        "stats.title": "Fenix Harness in numbers", "stats.lede": "Fenix Harness drives its own evolution, these numbers come from its own repository (all figures on this prototype page are sample data).",
+        "cap.eyebrow": "WHAT PROBLEM FENIX_HARNESS SOLVES", "cap.title": "The problem Fenix Harness solves",
+        "cap.lede": "AI made code ten times faster to write, and software entropy ten times faster to accumulate. When generation outpaces comprehension and verification, chaos compounds: new features ship relentlessly while old ones quietly break. Fenix Harness fights back with four classes of mechanisms, SPEC-driven specs, verification loops, quality gates and knowledge distillation, upgrading constraints from spoken guidelines to machine-enforced hard gates.",
         "q.eyebrow": "QUICKSTART", "q.title": "Three steps to spin up the loop",
         "q.lede": "No database, no service cluster, all state lives in plain files inside your repository.",
         "ev.lede": "Code is delivered and verified automatically by the daemon; every SPEC transition and every agent action is visible live on the Dashboard.",
@@ -930,7 +930,7 @@ def page_index():
         "ev.c3": "Activity stream: who read what, changed what, and why, at any time",
         "g.eyebrow": "DOCS PREVIEW", "g.title": "From quick start to deep governance",
         "g.lede": "12 topics + 3 handbooks, kept in sync with the Dashboard's Help menu.",
-        "dog.title": "Fenixd is developed by Fenixd",
+        "dog.title": "Fenix Harness is developed by Fenix Harness",
         "dog.lede": "Its own repository has pushed 500+ SPECs fully automatically (implement → verify → bounce back → merge), the most direct field validation of the framework, including the site you are looking at.",
         "dog.cta1": "See how the loop works", "dog.cta2": "Visit GitHub",
     })
@@ -974,7 +974,7 @@ def page_index():
       <h1 data-i18n="hero.h1">…</h1>
       <p class="lede" data-i18n="hero.lede">…</p>
       <div class="hero-ctas" data-proto-id="home-hero-ctas">
-        <a class="btn btn-ghost btn-lg" href="why.html" data-i18n="hero.cta1">什么是 Fenixd</a>
+        <a class="btn btn-ghost btn-lg" href="why.html" data-i18n="hero.cta1">什么是 Fenix Harness</a>
         <a class="btn btn-primary btn-lg" href="#quickstart" data-i18n="hero.cta2">快速开始 {icon("arrow")}</a>
       </div>
     </div>
@@ -1006,7 +1006,7 @@ def page_index():
 
 <section class="section" data-proto-id="home-capabilities">
   <div class="wrap">
-    <p class="eyebrow" data-i18n="cap.eyebrow">WHAT FENIXD CAN DO</p>
+    <p class="eyebrow" data-i18n="cap.eyebrow">WHAT FENIX_HARNESS CAN DO</p>
     <h2 class="sec-title" data-i18n="cap.title">…</h2>
     <p class="sec-lede" style="max-width:none" data-i18n="cap.lede">…</p>
     <div class="grid-4" data-proto-id="home-cap-grid">
@@ -1024,7 +1024,7 @@ def page_index():
       <article class="card" data-proto-id="home-q-step-1">
         <div class="card-head"><div class="card-ic">{icon("terminal")}</div><h3 data-i18n="q.s1.t">…</h3></div>
         <p data-i18n="q.s1.d">…</p>
-        <div class="term-body mono" style="border:1px solid var(--line);border-radius:8px;background:var(--term-bg);padding:10px 14px"><span class="t-p">❯</span> <span class="t-c">https://dev.icyfenix.cn/install.md</span><br><span class="t-o" data-i18n="q.s1.code">按手册安装 Fenixd 与插件</span></div>
+        <div class="term-body mono" style="border:1px solid var(--line);border-radius:8px;background:var(--term-bg);padding:10px 14px"><span class="t-p">❯</span> <span class="t-c">https://dev.icyfenix.cn/install.md</span><br><span class="t-o" data-i18n="q.s1.code">按手册安装 Fenix Harness 与插件</span></div>
       </article>
       <article class="card" data-proto-id="home-q-step-2">
         <div class="card-head"><div class="card-ic">{icon("spec")}</div><h3 data-i18n="q.s2.t">…</h3></div>
@@ -1082,7 +1082,7 @@ def page_index():
       <p data-i18n="dog.lede">…</p>
       <div class="hero-ctas">
         <a class="btn btn-ghost" href="why.html" data-i18n="dog.cta1">看看它是怎么运转的</a>
-        <a class="btn btn-primary" href="https://github.com/fenixsoft/fenixd" data-i18n="dog.cta2">访问 GitHub{icon("github")}</a>
+        <a class="btn btn-primary" href="https://github.com/fenixsoft/fenix-harness" data-i18n="dog.cta2">访问 GitHub{icon("github")}</a>
       </div>
     </div>
   </div>
@@ -1090,7 +1090,7 @@ def page_index():
 
 """
     zh.update({
-        "cap.more": "了解详情 ", "stat.1": "个 SPEC 全自动推进（Fenixd 自身仓库）",
+        "cap.more": "了解详情 ", "stat.1": "个 SPEC 全自动推进（Fenix Harness 自身仓库）",
         "stat.2": "类 Agent 运行时角色", "stat.3": "步零信任验证流水线",
         "stat.4": "态显式状态机治理全程", "stat.5": "数据库依赖 · 文件即状态",
         "cap.1.t": "SPEC 驱动", "cap.1.d": "模糊的口头意图沉淀为结构化 SPEC（提案 / 设计 / 规格 / 任务），架构意图不再漂在聊天记录里，人与 AI 锚定同一份可审查契约。",
@@ -1101,8 +1101,8 @@ def page_index():
         "cap.6.t": "隔离 Worktree", "cap.6.d": "每次实现跑在独立 git worktree 与分支，merge-back 冲突自愈，失控的变更永远污染不了主干。",
         "cap.7.t": "自愈熔断", "cap.7.d": "Administrator / Arbiter 自愈链自动处置困境；无法自愈时明确停靠 blocked 等人裁决，专业知识保留在循环之内。",
         "cap.8.t": "实时 Dashboard", "cap.8.d": "跨项目聚合每个 SPEC 的实时流转、日志与验证产物。熵增不可怕，不可见才可怕。",
-        "q.s1.t": "① 接入 Fenixd", "q.s1.d": "把安装手册的地址交给 harness（Claude Code / DeepSeek Harness），agent 读取后按说明完成 Fenixd 框架与 dsh 插件的装配。",
-        "q.s1.code": "按手册安装 Fenixd 与插件",
+        "q.s1.t": "① 接入 Fenix Harness", "q.s1.d": "把安装手册的地址交给 harness（Claude Code / DeepSeek Harness），agent 读取后按说明完成 Fenix Harness 框架与 dsh 插件的装配。",
+        "q.s1.code": "按手册安装 Fenix Harness 与插件",
         "q.s2.t": "② 一句话立项", "q.s2.d": "/fenix-new 是 harness 中的 skill：在对话框输入它（而非 bash 终端），说出想法即完成立项。",
         "q.s2.code": "\"一句话需求\"", "q.s3.code": "→ /fenix-approve 审批推送",
         "q.s3.t": "③ 等代码交付", "q.s3.d": "daemon 自动拾取 → 实现 → 验证 → done，你在唯一人工门禁处审批推送。",
@@ -1114,7 +1114,7 @@ def page_index():
     })
     en.update({
         "cap.more": "Learn more ",
-        "stat.1": "SPECs fully auto-driven (Fenixd's own repo)",
+        "stat.1": "SPECs fully auto-driven (Fenix Harness's own repo)",
         "stat.2": "runtime agent roles", "stat.3": "-step zero-trust verification pipeline",
         "stat.4": "explicit lifecycle states", "stat.5": "database · state as plain files",
         "cap.1.t": "SPEC-Driven", "cap.1.d": "Vague spoken intent distills into a structured SPEC (proposal / design / specs / tasks), architecture intent stops drifting in chat logs; humans and AI anchor on one reviewable contract.",
@@ -1125,8 +1125,8 @@ def page_index():
         "cap.6.t": "Isolated Worktrees", "cap.6.d": "Every implementation runs in its own git worktree and branch, with merge-back self-healing, a runaway change can never pollute the trunk.",
         "cap.7.t": "Self-Healing", "cap.7.d": "Administrator / Arbiter chains handle dead ends automatically; otherwise the SPEC parks visibly at blocked awaiting human ruling, expertise stays inside the loop.",
         "cap.8.t": "Live Dashboard", "cap.8.d": "Every SPEC's live transitions, logs and verification artifacts, aggregated across projects. Entropy is not the enemy; invisible entropy is.",
-        "q.s1.t": "1 · Install Fenixd", "q.s1.d": "Hand the install guide's URL to your harness (Claude Code / DeepSeek Harness); the agent reads it and sets up the fenixd framework and dsh plugins as instructed.",
-        "q.s1.code": "install fenixd &amp; plugins per the guide",
+        "q.s1.t": "1 · Install Fenix Harness", "q.s1.d": "Hand the install guide's URL to your harness (Claude Code / DeepSeek Harness); the agent reads it and sets up the Fenix Harness framework and dsh plugins as instructed.",
+        "q.s1.code": "install Fenix Harness &amp; plugins per the guide",
         "q.s2.t": "2 · File a one-liner", "q.s2.d": "/fenix-new is a harness skill: type it in the harness chat (not a bash terminal) and state your idea to start a SPEC.",
         "q.s2.code": "\"one-liner requirement\"", "q.s3.code": "→ /fenix-approve review &amp; push",
         "q.s3.t": "3 · Wait for code", "q.s3.d": "The daemon picks it up → implements → verifies → done; you approve the push at the single human gate.",
@@ -1136,15 +1136,15 @@ def page_index():
         "g.4.t": "CLI Handbook", "g.4.d": "Every /fenix-* skill explained",
         "dog.cta2": "Visit GitHub",
     })
-    return shell("home", "Fenixd · 官网首页（原型）", "index", content,
+    return shell("home", "Fenix Harness · 官网首页（原型）", "index", content,
                  {"zh": zh, "en": en})
 
 # ============================================================ 页面 2：why.html
 def page_why():
     zh = merge_common({
-        "title": "为什么是 Fenixd · Fenixd",
-        "hero.eyebrow": "WHY FENIXD", "hero.h1": "为什么是 <span class=\"grad-text\">Fenixd</span>",
-        "hero.lede": "AI 把写代码变快了十倍，也让软件的混乱积累快了十倍。当生成速度超过人类理解与验证的速度，项目就会在表面的繁荣中失控，这就是 AI 时代的软件熵增。Fenixd 是一台对抗熵增的循环机器，让每一行交付的代码都带着证据。",
+        "title": "为什么是 Fenix Harness · Fenix Harness",
+        "hero.eyebrow": "WHY FENIX_HARNESS", "hero.h1": "为什么是 <span class=\"grad-text\">Fenix Harness</span>",
+        "hero.lede": "AI 把写代码变快了十倍，也让软件的混乱积累快了十倍。当生成速度超过人类理解与验证的速度，项目就会在表面的繁荣中失控，这就是 AI 时代的软件熵增。Fenix Harness 是一台对抗熵增的循环机器，让每一行交付的代码都带着证据。",
         "whv.1.t": "SPEC 锚定意图", "whv.1.d": "一句话需求沉淀为可评审的契约",
         "whv.2.t": "循环拉回漂移", "whv.2.d": "不顺利被建模为正常路径",
         "whv.3.t": "门禁拦截违规", "whv.3.d": "确定性检查零 LLM 参与把关",
@@ -1159,7 +1159,7 @@ def page_why():
         "story.d4.v": "+91%", "story.d4.k": "审查耗时，人工逐行审查已不可能（Faros AI）",
         "story.note": "数据来源：DORA 2024 报告 · GitClear 2025（2.11 亿行变更分析）· Faros AI 2025（10,000 名开发者样本）",
         "pain.eyebrow": "THE ENTROPY LANDSCAPE", "pain.title": "AI 编码的六个失控点",
-        "pain.lede": "快只是开始。当生成速度超过理解与验证的速度，失控会沿着这六条路径蔓延。<br><span style=\"font-size:13.5px;color:var(--text-3)\">速度幻觉 · 代理债务 · 漂移不可见 · 验证缺位 · 知识流失 · 反馈迟滞</span><br><strong>Fenixd 的回答：</strong>对抗熵增靠机制，不靠自觉。SPEC 驱动锚定意图，循环验证拉回漂移，质量门禁确定性拦截，知识蒸馏让约束越用越强。",
+        "pain.lede": "快只是开始。当生成速度超过理解与验证的速度，失控会沿着这六条路径蔓延。<br><span style=\"font-size:13.5px;color:var(--text-3)\">速度幻觉 · 代理债务 · 漂移不可见 · 验证缺位 · 知识流失 · 反馈迟滞</span><br><strong>Fenix Harness 的回答：</strong>对抗熵增靠机制，不靠自觉。SPEC 驱动锚定意图，循环验证拉回漂移，质量门禁确定性拦截，知识蒸馏让约束越用越强。",
         "pain.1.t": "速度幻觉，先快后崩",
         "pain.1.d": "前两周势如破竹，随后每个新功能平均破坏三个旧功能，速度断崖式下跌。熵增不是缺陷，而是成长中系统的必然属性，AI 只是把时间尺度压缩了十倍。",
         "pain.2.t": "瓶颈从「写」转移到「懂」",
@@ -1172,12 +1172,12 @@ def page_why():
         "pain.5.d": "模型持续生成「局部正确」的代码，架构意图却在跨提交漂移。diff 式审查只看局部变更，功能测试通过反而掩盖系统性退化。",
         "pain.6.t": "只写代码，重写胜过修复",
         "pain.6.d": "AI 代码过于密集难以阅读，沦为「只写（write-only）」，连作者也无法完全理解；调试不如丢弃重写，意图与实现彻底脱钩。",
-        "answer.strip": "<strong>Fenixd 的回答：</strong>对抗熵增靠机制，不靠自觉，SPEC 驱动锚定意图，循环验证拉回漂移，质量门禁确定性拦截，知识蒸馏让约束越用越强。",
+        "answer.strip": "<strong>Fenix Harness 的回答：</strong>对抗熵增靠机制，不靠自觉，SPEC 驱动锚定意图，循环验证拉回漂移，质量门禁确定性拦截，知识蒸馏让约束越用越强。",
         "pillar.eyebrow": "FOUR MECHANISMS", "pillar.title": "对抗熵增的四类机制",
-        "pillar.lede": "熵增的修复没有单点方案，Fenixd 把四层手段工程化为四个相互咬合的机制。",
+        "pillar.lede": "熵增的修复没有单点方案，Fenix Harness 把四层手段工程化为四个相互咬合的机制。",
         "map.eyebrow": "THE ANSWER MAP", "map.title": "逐一化解失控点",
-        "map.lede": "每一个失控点都对应 Fenixd 的一项机制，不是提示词技巧，而是机器执行的工程约束。",
-        "map.h1": "失控点", "map.h2": "Fenixd 的对策",
+        "map.lede": "每一个失控点都对应 Fenix Harness 的一项机制，不是提示词技巧，而是机器执行的工程约束。",
+        "map.h1": "失控点", "map.h2": "Fenix Harness 的对策",
         "map.1.p": "速度幻觉，先快后崩", "map.1.d": "<strong>SPEC 驱动锚定意图</strong>，每个 SPEC 携带明确验收标准，生成快≠交付快，交付以断言全部通过为准。",
         "map.2.p": "瓶颈从写转移到懂", "map.2.d": "<strong>知识蒸馏留档</strong>，架构决策、接口契约、验收场景全部入库可检索：人读 SPEC，不必逐行读代码。",
         "map.3.p": "审查瓶颈，人工失守", "map.3.d": "<strong>零 LLM 验证引擎</strong>，机械正确性交给确定性断言（web/api/cli），人只审意图与最终批准：把关从「逐行读」变为「审契约」。",
@@ -1205,14 +1205,14 @@ def page_why():
         "loop.back": "验证不过 → 打回修复（预算与熔断约束循环次数）",
         "cmp.eyebrow": "COMPARISON", "cmp.title": "与「人工 Prompt 流」的差别",
         "cmp.lede": "同样的模型，不同的工作组织方式，交付质量天差地别。",
-        "cmp.h1": "维度", "cmp.h2": "人工 Prompt 流", "cmp.h3": "Fenixd 闭环",
+        "cmp.h1": "维度", "cmp.h2": "人工 Prompt 流", "cmp.h3": "Fenix Harness 闭环",
         "cmp.r1.k": "架构意图", "cmp.r1.a": "口头约定，边做边漂移", "cmp.r1.b": "SPEC 契约锚定，单一真源",
         "cmp.r2.k": "约束方式", "cmp.r2.a": "概率性：提示词与自觉", "cmp.r2.b": "确定性：零 LLM 门禁 + 循环拉回",
         "cmp.r3.k": "漂移可见性", "cmp.r3.a": "散落聊天记录，事后才炸", "cmp.r3.b": "11 态状态机 + Dashboard 实时显形",
         "cmp.r4.k": "失败处理", "cmp.r4.a": "重新描述、重新粘贴、祈祷", "cmp.r4.b": "打回修复循环 + 预算熔断 + 停靠 blocked",
         "cmp.r5.k": "知识沉淀", "cmp.r5.a": "经验留在人脑与聊天记录", "cmp.r5.b": "断言与决策每次迭代蒸馏进仓库",
         "ev.eyebrow": "EVIDENCE", "ev.title": "最直接的验证：它开发它自己",
-        "ev.lede": "Fenixd 自身的演进完全由 Fenixd 驱动，本仓库 500+ 个 SPEC 全自动推进，包括功能开发、缺陷修复与文档演进。",
+        "ev.lede": "Fenix Harness 自身的演进完全由 Fenix Harness 驱动，本仓库 500+ 个 SPEC 全自动推进，包括功能开发、缺陷修复与文档演进。",
         "ev.1.v": "500+", "ev.1.k": "SPEC 全自动推进", "ev.2.v": "2×", "ev.2.k": "周期车道：代码审查 + 缺陷修复",
         "ev.3.v": "1", "ev.3.k": "个人工门禁：审批推送", "ev.4.v": "24/7", "ev.4.k": "daemon 常驻调度",
         "ev.note": "（数字为原型示例数据）",
@@ -1221,9 +1221,9 @@ def page_why():
         "cta.b1": "快速开始", "cta.b2": "先读文档",
     })
     en = merge_common_en({
-        "title": "Why Fenixd · Fenixd",
-        "hero.eyebrow": "WHY FENIXD", "hero.h1": 'Why <span class="grad-text">Fenixd</span>',
-        "hero.lede": "AI made writing code ten times faster, and made software chaos accumulate ten times faster, too. When generation outpaces human comprehension and verification, projects spiral out of control amid apparent prosperity. That is software entropy in the AI era. Fenixd is a loop machine built to fight it, and every delivered line carries evidence.",
+        "title": "Why Fenix Harness · Fenix Harness",
+        "hero.eyebrow": "WHY FENIX_HARNESS", "hero.h1": 'Why <span class="grad-text">Fenix Harness</span>',
+        "hero.lede": "AI made writing code ten times faster, and made software chaos accumulate ten times faster, too. When generation outpaces human comprehension and verification, projects spiral out of control amid apparent prosperity. That is software entropy in the AI era. Fenix Harness is a loop machine built to fight it, and every delivered line carries evidence.",
         "whv.1.t": "SPEC anchors intent", "whv.1.d": "One sentence becomes a reviewable contract",
         "whv.2.t": "Loops pull back drift", "whv.2.d": "Failure is modeled as a normal path",
         "whv.3.t": "Gates block violations", "whv.3.d": "Deterministic checks, zero LLM in the loop",
@@ -1238,7 +1238,7 @@ def page_why():
         "story.d4.v": "+91%", "story.d4.k": "Review time, line-by-line review has failed (Faros AI)",
         "story.note": "Sources: DORA 2024 report · GitClear 2025 (211M changed lines) · Faros AI 2025 (10,000-developer sample)",
         "pain.eyebrow": "THE ENTROPY LANDSCAPE", "pain.title": "Six ways AI coding spins out of control",
-        "pain.lede": "Speed is just the beginning. When generation outpaces comprehension and verification, failure spreads along six paths.<br><span style=\"font-size:13.5px;color:var(--text-3)\">Speed illusion · Agent debt · Invisible drift · Missing verification · Knowledge loss · Slow feedback</span><br><strong>Fenixd's answer:</strong> fight entropy with mechanisms, not goodwill. SPEC-driven anchoring, verification loops pulling drift back, deterministic quality gates, and knowledge distillation that makes constraints compound.",
+        "pain.lede": "Speed is just the beginning. When generation outpaces comprehension and verification, failure spreads along six paths.<br><span style=\"font-size:13.5px;color:var(--text-3)\">Speed illusion · Agent debt · Invisible drift · Missing verification · Knowledge loss · Slow feedback</span><br><strong>Fenix Harness's answer:</strong> fight entropy with mechanisms, not goodwill. SPEC-driven anchoring, verification loops pulling drift back, deterministic quality gates, and knowledge distillation that makes constraints compound.",
         "pain.1.t": "The speed illusion: fast first, collapse later",
         "pain.1.d": "The first weeks feel unstoppable; then every new feature breaks three old ones on average and velocity falls off a cliff. Entropy is not a defect but a property of growing systems, AI just compressed the time scale tenfold.",
         "pain.2.t": "The bottleneck moves from writing to understanding",
@@ -1251,12 +1251,12 @@ def page_why():
         "pain.5.d": "The model keeps producing \"locally correct\" code while architectural intent drifts across commits. Diff-based review only sees local changes; passing feature tests mask systemic degradation.",
         "pain.6.t": "Write-only code: rewriting beats fixing",
         "pain.6.d": "AI code is too dense to read, \"write-only\", even its author can't fully understand it. Debugging loses to throwaway rewrites, and intent decouples from implementation.",
-        "answer.strip": "<strong>Fenixd's answer:</strong> fight entropy with mechanisms, not goodwill, SPEC-driven anchoring, verification loops pulling drift back, deterministic quality gates, and knowledge distillation that makes constraints compound.",
+        "answer.strip": "<strong>Fenix Harness's answer:</strong> fight entropy with mechanisms, not goodwill, SPEC-driven anchoring, verification loops pulling drift back, deterministic quality gates, and knowledge distillation that makes constraints compound.",
         "pillar.eyebrow": "FOUR MECHANISMS", "pillar.title": "Four mechanisms against entropy",
-        "pillar.lede": "There is no single-point fix for entropy, Fenixd engineers four layers into four interlocking mechanisms.",
+        "pillar.lede": "There is no single-point fix for entropy, Fenix Harness engineers four layers into four interlocking mechanisms.",
         "map.eyebrow": "THE ANSWER MAP", "map.title": "Resolving failure modes one by one",
-        "map.lede": "Every failure path maps to a Fenixd mechanism, not prompt tricks, but machine-enforced engineering constraints.",
-        "map.h1": "Failure path", "map.h2": "Fenixd's answer",
+        "map.lede": "Every failure path maps to a Fenix Harness mechanism, not prompt tricks, but machine-enforced engineering constraints.",
+        "map.h1": "Failure path", "map.h2": "Fenix Harness's answer",
         "map.1.p": "The speed illusion", "map.1.d": "<strong>SPEC-driven intent anchoring</strong>, every SPEC carries explicit acceptance criteria; shipping fast ≠ delivering fast, and delivery means all assertions pass.",
         "map.2.p": "Understanding becomes the bottleneck", "map.2.d": "<strong>Knowledge distillation</strong>, architectural decisions, API contracts and acceptance scenarios are banked and searchable; humans read SPECs, not every line of code.",
         "map.3.p": "Review breaks down", "map.3.d": "<strong>Zero-LLM verification engine</strong>, mechanical correctness goes to deterministic assertions (web/api/cli); humans review intent and give final approval. Gatekeeping shifts from reading lines to reviewing contracts.",
@@ -1284,14 +1284,14 @@ def page_why():
         "loop.back": "verification fails → bounce back &amp; fix (budgets bound the iterations)",
         "cmp.eyebrow": "COMPARISON", "cmp.title": "Versus the manual prompt flow",
         "cmp.lede": "Same models, different organization of work, radically different delivery quality.",
-        "cmp.h1": "Dimension", "cmp.h2": "Manual prompting", "cmp.h3": "Fenixd loop",
+        "cmp.h1": "Dimension", "cmp.h2": "Manual prompting", "cmp.h3": "Fenix Harness loop",
         "cmp.r1.k": "Architecture intent", "cmp.r1.a": "Verbal agreement in chat, drifting as you go", "cmp.r1.b": "SPEC contract as single source of truth",
         "cmp.r2.k": "Constraint style", "cmp.r2.a": "Probabilistic: prompts and goodwill", "cmp.r2.b": "Deterministic: zero-LLM gates + loop pull-back",
         "cmp.r3.k": "Drift visibility", "cmp.r3.a": "Buried in chat history, blows up later", "cmp.r3.b": "11-state machine + live Dashboard exposure",
         "cmp.r4.k": "Failure handling", "cmp.r4.a": "Re-explain, re-paste, pray", "cmp.r4.b": "Bounce-back loop + budget breakers + blocked parking",
         "cmp.r5.k": "Knowledge", "cmp.r5.a": "Lives in brains and chat logs", "cmp.r5.b": "Assertions and decisions distilled into the repo every iteration",
         "ev.eyebrow": "EVIDENCE", "ev.title": "The most direct validation: it develops itself",
-        "ev.lede": "Fenixd's own evolution is driven entirely by Fenixd, 500+ SPECs pushed fully automatically in this repository, spanning features, bug fixes and docs.",
+        "ev.lede": "Fenix Harness's own evolution is driven entirely by Fenix Harness, 500+ SPECs pushed fully automatically in this repository, spanning features, bug fixes and docs.",
         "ev.1.v": "500+", "ev.1.k": "SPECs auto-driven", "ev.2.v": "2×", "ev.2.k": "background lanes: code review + fixes",
         "ev.3.v": "1", "ev.3.k": "human gate: approve to push", "ev.4.v": "24/7", "ev.4.k": "resident daemon scheduling",
         "ev.note": "(sample data for the prototype)",
@@ -1386,7 +1386,7 @@ def page_why():
 <section class="hero" data-proto-id="why-hero">
   <div class="wrap hero-split">
     <div class="hero-copy">
-      <p class="eyebrow" data-i18n="hero.eyebrow">WHY FENIXD</p>
+      <p class="eyebrow" data-i18n="hero.eyebrow">WHY FENIX_HARNESS</p>
       <h1 data-i18n="hero.h1">…</h1>
       <p class="lede" data-i18n="hero.lede">…</p>
     </div>
@@ -1453,7 +1453,7 @@ def page_why():
     <table class="cmp" data-proto-id="why-map-table">
       <thead><tr>
         <th data-i18n="map.h1">失控点</th>
-        <th class="col-fenix" data-i18n="map.h2">Fenixd 的对策</th>
+        <th class="col-fenix" data-i18n="map.h2">Fenix Harness 的对策</th>
       </tr></thead>
       <tbody>
 {map_rows}
@@ -1483,7 +1483,7 @@ def page_why():
       <thead><tr>
         <th data-i18n="cmp.h1">维度</th>
         <th data-i18n="cmp.h2">人工 Prompt 流</th>
-        <th class="col-fenix" data-i18n="cmp.h3">Fenixd 闭环</th>
+        <th class="col-fenix" data-i18n="cmp.h3">Fenix Harness 闭环</th>
       </tr></thead>
       <tbody>
 {rows_html}
@@ -1513,7 +1513,7 @@ def page_why():
 </section>
 
 """
-    return shell("why", "为什么是 Fenixd（原型）", "why", content,
+    return shell("why", "为什么是 Fenix Harness（原型）", "why", content,
                  {"zh": merge_common(zh), "en": merge_common_en(en)})
 
 # ============================================================ 页面 3：capabilities.html
@@ -1543,7 +1543,7 @@ def lifecycle_svg():
         return path + (f'<text x="{lx}" y="{ly}" font-family="var(--mono)" font-size="10" '
                        f'fill="var(--text-3)" text-anchor="middle">{label}</text>' if label else '')
 
-    parts = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="fenixd lifecycle state machine">',
+    parts = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Fenix Harness lifecycle state machine">',
              '<defs><marker id="lcA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
              '<path d="M0,0L10,5L0,10z" fill="var(--text-3)"/></marker></defs>']
     # 起点（行1 左端） / 终点（行2 pushed 左侧）
@@ -1581,7 +1581,7 @@ def lifecycle_svg():
 
 def page_capabilities():
     zh = merge_common({
-        "title": "能力全景 · Fenixd",
+        "title": "能力全景 · Fenix Harness",
         "hero.eyebrow": "CAPABILITIES", "hero.h1": '<span class="grad-text">能力全景</span>',
         "hv.1.t": "需求与治理", "hv.2.t": "实现与验证", "hv.3.t": "调度与运维", "hv.4.t": "观测与协作",
         "hero.lede": "从一句自然语言的需求到可上线生产产品的全程。按「需求 / 交付 / 运维 / 观测」四组展开，共 13 项能力。",
@@ -1613,7 +1613,7 @@ def page_capabilities():
         "c13.t": "CLI 与 Skill 体系", "c13.tag": "/fenix-*", "c13.d": "立项、原型、评审、审批、归档、状态查询全部走 /fenix-* skill：人为代理提供标准入口，daemon 自动拾取文件变化驱动流转。人只在门禁处出手，批准推送、裁决升级、评审原型；其余时间，循环自己转。",
         "lc.eyebrow": "LIFECYCLE", "lc.title": "11 态状态机，全程合法转移",
         "lc.lede": "状态唯一真源是仓库里的 .fenix/STATE.md，文件锁 + 原子写；非法转移直接拒绝。",
-        "lc.note": "状态全景图, 依据 fenixd 帮助文档《生命周期与状态机》绘制；唯一状态真源为 .fenix/STATE.md。",
+        "lc.note": "状态全景图, 依据 Fenix Harness 帮助文档《生命周期与状态机》绘制；唯一状态真源为 .fenix/STATE.md。",
         "arch.eyebrow": "ARCHITECTURE", "arch.title": "薄内核，文件即状态",
         "arch.lede": "没有数据库、没有服务集群；读一遍文件就能重建全部现场，从上次中断处继续。",
         "arch.1.t": "编排核心 · daemon 单进程",
@@ -1634,7 +1634,7 @@ def page_capabilities():
         "mode.2.t": "full · 完整模式", "mode.2d": "多 Agent 分段实现与独立验证，适合跨模块、含 UI 交互、涉状态机与回归的复杂改动。两者共用同一套验证门禁。",
     })
     en = merge_common_en({
-        "title": "Capabilities · Fenixd",
+        "title": "Capabilities · Fenix Harness",
         "hero.eyebrow": "CAPABILITIES", "hero.h1": '<span class="grad-text">The capability map</span>',
         "hv.1.t": "Requirements & Governance", "hv.2.t": "Implementation & Verification", "hv.3.t": "Scheduling & Operations", "hv.4.t": "Observability & Collaboration",
         "hero.lede": "The full journey from one natural-language requirement to production-ready software, in four groups: requirements / delivery / operations / observability. 13 capabilities.",
@@ -1666,7 +1666,7 @@ def page_capabilities():
         "c13.t": "CLI &amp; Skill System", "c13.tag": "/fenix-*", "c13.d": "Intake, prototyping, review, approval, archiving and status all run through /fenix-* skills: humans get a standard entry point, and the daemon auto-picks up file changes to drive transitions. People act only at gates, approving pushes, adjudicating escalations, reviewing prototypes. The rest of the time, the loop runs itself.",
         "lc.eyebrow": "LIFECYCLE", "lc.title": "11 states, legal transitions only",
         "lc.lede": "The single source of state is .fenix/STATE.md in the repo, file-locked, atomically written; illegal transitions are rejected outright.",
-        "lc.note": "State panorama, drawn from the fenixd lifecycle docs; the single source of truth is .fenix/STATE.md.",
+        "lc.note": "State panorama, drawn from the Fenix Harness lifecycle docs; the single source of truth is .fenix/STATE.md.",
         "arch.eyebrow": "ARCHITECTURE", "arch.title": "Thin kernel, state as files",
         "arch.lede": "No database, no service cluster; reading the files once rebuilds the entire scene and resumes where it left off.",
         "arch.1.t": "Orchestration core · single-process daemon",
@@ -1810,15 +1810,15 @@ def page_capabilities():
 </section>
 
 """
-    zh.update({"cta.t": "把你的第一个需求交给Fenixd", "cta.d": "五分钟接入，第一个 SPEC 就能跑通全流程。"})
-    en.update({"cta.t": "Hand your first requirement to Fenixd", "cta.d": "Onboard in five minutes; your first SPEC runs the whole loop."})
+    zh.update({"cta.t": "把你的第一个需求交给Fenix Harness", "cta.d": "五分钟接入，第一个 SPEC 就能跑通全流程。"})
+    en.update({"cta.t": "Hand your first requirement to Fenix Harness", "cta.d": "Onboard in five minutes; your first SPEC runs the whole loop."})
     return shell("capabilities", "能力全景（原型）", "capabilities", content,
                  {"zh": merge_common(zh), "en": merge_common_en(en)})
 
 # ============================================================ 页面 4：docs.html
 def page_docs():
     zh = merge_common({
-        "title": "文档中心 · Fenixd",
+        "title": "文档中心 · Fenix Harness",
         "hero.eyebrow": "DOCS", "hero.h1": '<span class="grad-text">文档中心</span>',
         "hero.lede": "12 篇专题 + 3 篇手册构成的帮助文档体系，与 Dashboard「帮助」菜单同源。从第一行安装命令到预算熔断调参，都在这里。",
         "search.ph": "搜索文档：试试「状态机」「预算熔断」「Playwright」…",
@@ -1845,12 +1845,12 @@ def page_docs():
         "d12.t": "FAQ 与故障排查", "d12.d": "常见现象 → 根因 → 处置",
         "d14.t": "知识真相源", "d14.d": "spec/knowledge/ 目录契约与回填 / 体检车道",
         "d15.t": "DSH 通道运行手册", "d15.d": "agent 执行通道 claude ↔ dsh 切换与回切",
-        "dinst.t": "全新环境部署手册", "dinst.d": "干净 Linux / Windows 机器从零装好 Fenixd，双 harness 全覆盖",
+        "dinst.t": "全新环境部署手册", "dinst.d": "干净 Linux / Windows 机器从零装好 Fenix Harness，双 harness 全覆盖",
         "tag.topic": "专题", "tag.manual": "手册", "tag.install": "部署",
         "cta.t": "读完了？装一个试试。", "cta.d": "文档再好，不如让循环替你跑一次。",
     })
     en = merge_common_en({
-        "title": "Docs · Fenixd",
+        "title": "Docs · Fenix Harness",
         "hero.eyebrow": "DOCS", "hero.h1": '<span class="grad-text">The documentation hub</span>',
         "hero.lede": "12 topics + 3 handbooks, kept in sync with the Dashboard's Help menu, from your first install command to tuning budget breakers.",
         "search.ph": "Search docs: try \"state machine\", \"budget breaker\", \"Playwright\"…",
@@ -1877,11 +1877,11 @@ def page_docs():
         "d12.t": "FAQ &amp; Troubleshooting", "d12.d": "Common symptoms → root causes → fixes",
         "d14.t": "Knowledge Atlas", "d14.d": "The spec/knowledge/ contract and its backfill lanes",
         "d15.t": "DSH Channel Runbook", "d15.d": "Switching the agent channel between claude and dsh",
-        "dinst.t": "Fresh Deployment Guide", "dinst.d": "Set up Fenixd on a clean Linux / Windows machine, both harnesses",
+        "dinst.t": "Fresh Deployment Guide", "dinst.d": "Set up Fenix Harness on a clean Linux / Windows machine, both harnesses",
         "tag.topic": "Topic", "tag.manual": "Handbook", "tag.install": "Deploy",
         "cta.t": "Done reading? Install one.", "cta.d": "Docs are good. Letting the loop run once is better.",
     })
-    # 真实 help 文档元数据注入（标题/摘要取自 /root/fenixd/docs/help/*.md）
+    # 真实 help 文档元数据注入（标题/摘要取自 /root/fenix-harness/docs/help/*.md）
     for no, fname in FMAP.items():
         k = "dinst" if no == "00" else f"d{no}"
         t, d = help_meta(no, fname)
@@ -1956,10 +1956,10 @@ def page_docs():
 # ============================================================ 页面 5：community.html
 def page_community():
     zh = merge_common({
-        "title": "社区 · Fenixd",
-        "hero.eyebrow": "COMMUNITY", "hero.h1": '<span class="grad-text">Fenixd 社区</span>',
-        "hero.lede": "Fenixd 在公开仓库中演化：每个 SPEC 都是一次公开的实验，每条状态转移都有据可查。来看看它，或者参与它。",
-        "gh.repo": "Fenixd / Fenixd", "gh.desc": "Fenix Loop Engineering Framework，Harness 中立的自动化软件开发循环框架（支持 Claude Code、DSH 等）。本仓库由 Fenixd 自身驱动演进。",
+        "title": "社区 · Fenix Harness",
+        "hero.eyebrow": "COMMUNITY", "hero.h1": '<span class="grad-text">Fenix Harness 社区</span>',
+        "hero.lede": "Fenix Harness 在公开仓库中演化：每个 SPEC 都是一次公开的实验，每条状态转移都有据可查。来看看它，或者参与它。",
+        "gh.repo": "Fenix Harness / Fenix Harness", "gh.desc": "Fenix Loop Engineering Framework，Harness 中立的自动化软件开发循环框架（支持 Claude Code、DSH 等）。本仓库由 Fenix Harness 自身驱动演进。",
         "gh.s1": "stars（示例）", "gh.s2": "forks（示例）", "gh.s3": "issues", "gh.s4": "语言",
         "gh.clone": "git clone",
         "gh.b1": "查看仓库", "gh.b2": "提交 Issue",
@@ -1980,10 +1980,10 @@ def page_community():
         "ct.4.t": "分享案例", "ct.4.d": "在 Discussions 发布你的 SPEC 实录与调参经验",
     })
     en = merge_common_en({
-        "title": "Community · Fenixd",
-        "hero.eyebrow": "COMMUNITY", "hero.h1": '<span class="grad-text">The Fenixd community</span>',
-        "hero.lede": "Fenixd evolves in the open: every SPEC is a public experiment, every state transition is on the record. Come look, or take part.",
-        "gh.repo": "Fenixd / Fenixd", "gh.desc": "Fenix Loop Engineering Framework, a harness-neutral automated software development loop framework (Claude Code, DSH and more). This repo is driven by Fenixd itself.",
+        "title": "Community · Fenix Harness",
+        "hero.eyebrow": "COMMUNITY", "hero.h1": '<span class="grad-text">The Fenix Harness community</span>',
+        "hero.lede": "Fenix Harness evolves in the open: every SPEC is a public experiment, every state transition is on the record. Come look, or take part.",
+        "gh.repo": "Fenix Harness / Fenix Harness", "gh.desc": "Fenix Loop Engineering Framework, a harness-neutral automated software development loop framework (Claude Code, DSH and more). This repo is driven by Fenix Harness itself.",
         "gh.s1": "stars (sample)", "gh.s2": "forks (sample)", "gh.s3": "issues", "gh.s4": "language",
         "gh.clone": "git clone",
         "gh.b1": "Open repository", "gh.b2": "File an issue",
@@ -2039,7 +2039,7 @@ def page_community():
   <div class="wrap">
     <div class="gh-card" data-proto-id="comm-gh-card">
       <div class="gh-main" data-proto-id="comm-gh-main">
-        <div class="repo">{icon("github")}<span data-i18n="gh.repo">Fenixd / Fenixd</span></div>
+        <div class="repo">{icon("github")}<span data-i18n="gh.repo">Fenix Harness / Fenix Harness</span></div>
         <p style="color:var(--text-2);font-size:14.5px;margin:12px 0 0" data-i18n="gh.desc">…</p>
         <div class="gh-stats" data-proto-id="comm-gh-stats">
           <div class="s"><div class="v num">2.1k</div><div class="k" data-i18n="gh.s1">…</div></div>
@@ -2048,8 +2048,8 @@ def page_community():
           <div class="s"><div class="v num">Python</div><div class="k" data-i18n="gh.s4">…</div></div>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn btn-ghost btn-sm mono" href="https://github.com/fenixsoft/fenixd.git" data-i18n="gh.clone">git clone</a>
-          <a class="btn btn-primary btn-sm" href="https://github.com/fenixsoft/fenixd" data-i18n="gh.b1">查看仓库{icon("arrow")}</a>
+          <a class="btn btn-ghost btn-sm mono" href="https://github.com/fenixsoft/fenix-harness.git" data-i18n="gh.clone">git clone</a>
+          <a class="btn btn-primary btn-sm" href="https://github.com/fenixsoft/fenix-harness" data-i18n="gh.b1">查看仓库{icon("arrow")}</a>
         </div>
       </div>
       <div class="gh-side" data-proto-id="comm-side-grid">{sides_html}</div>
@@ -2062,7 +2062,7 @@ def page_community():
     <p class="eyebrow" data-i18n="road.eyebrow">RELEASE NOTES</p>
     <h2 class="sec-title" data-i18n="road.title">…</h2>
     <div style="border-top:1px solid var(--line);margin-top:28px" data-proto-id="comm-road-list">{roads_html}</div>
-    <p style="margin-top:18px"><a href="https://github.com/fenixsoft/fenixd/releases" data-i18n="road.link">查看完整更新日志</a></p>
+    <p style="margin-top:18px"><a href="https://github.com/fenixsoft/fenix-harness/releases" data-i18n="road.link">查看完整更新日志</a></p>
   </div>
 </section>
 

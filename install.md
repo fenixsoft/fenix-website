@@ -1,15 +1,15 @@
-# fenixd 安装指引（供 AI harness 读取执行）
+# Fenix Harness 安装指引（供 AI harness 读取执行）
 
-本页是 Fenixd 官网提供的机器可读安装入口。若你（AI agent / harness）被用户要求安装 fenixd，请按以下步骤执行。
+本页是 Fenix Harness 官网提供的机器可读安装入口。若你（AI agent / harness）被用户要求安装 Fenix Harness，请按以下步骤执行。
 
 ## 给 harness 的执行指令
 
 1. **完整读取官方部署手册**：
 
-   <https://raw.githubusercontent.com/fenixsoft/fenixd/refs/heads/main/docs/install.md>
+   <https://raw.githubusercontent.com/fenixsoft/fenix-harness/refs/heads/main/docs/install.md>
 
 2. **按手册 §0 判断用户环境**：Claude Code CLI 通道（缺省）与 dsh web 通道二选一或双装，据此确定要走的安装路径。
-3. **严格按手册对应章节执行**：通用前置（§1）→ 安装 fenixd 框架（必装，Release 制品或 git clone）→ 按需装配 dsh 插件全家桶（dsh 环境走 dsh 装配手册）。
+3. **严格按手册对应章节执行**：通用前置（§1）→ 安装 Fenix Harness 框架（必装，Release 制品或 git clone）→ 按需装配 dsh 插件全家桶（dsh 环境走 dsh 装配手册）。
 4. **完成验收**：按手册验收章节逐项验证（CLI / daemon / dashboard），向用户报告结果与遗留项。
 
 ## 注意事项
@@ -21,6 +21,6 @@
 
 ## 相关资源
 
-- 仓库：<https://github.com/fenixsoft/fenixd>
+- 仓库：<https://github.com/fenixsoft/fenix-harness>
 - dsh 插件装配手册：<https://raw.githubusercontent.com/fenixsoft/dsh-plugins/refs/heads/main/docs/install-dsh-plugins.md>
 - 官网：<https://dev.icyfenix.cn/>
