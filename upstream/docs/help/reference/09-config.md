@@ -1,6 +1,6 @@
 # 配置参考
 
-> 最后更新：2026-12-16 ｜ 适用版本：≥ v0.2.31
+> 最后更新：2026-12-21 ｜ 适用版本：≥ v0.2.31
 
 本章说明哪些配置键可调、每个键的默认值/范围/生效方式是什么、两级配置如何合并热更新，以及模板值与代码缺省有哪些差异。Fenix 配置分两级合并，大部分键支持 30 秒热更新，少数需重启 daemon 生效；本章按「常用键速查 → 全键参考 → 合并规则」组织，末尾附模板漂移点与 Dashboard 设置页映射。
 
@@ -328,12 +328,14 @@ deps_mode 仅对 nodejs 项目生效，供给入口是 package.json/node_modules
 |----|--------|------|---------|
 | knowledge.enabled | `true` | bool（蒸馏总开关） | 热更新 |
 | knowledge.audit_enabled | `true` | bool（体检车道开关，默认随每日检查点开启） | 热更新 |
+| knowledge.audit_run_at | `"04:00"` | HH:MM（本地时间） | 热更新 |
 | knowledge.no_conflict_exempt | `true` | bool（疑点台账内容豁免） | 热更新 |
 | knowledge.escalate_after_rounds | `2` | 正整数 | 热更新 |
 | knowledge.escalated_stale_days | `7` | 正整数（天） | 热更新 |
 | knowledge.model | —（无） | 裸模型名 | 热更新 |
 
 - `enabled` / `audit_enabled`：设置页「归档」页签「真相源」卡片可编辑（页签键 misc 对应「归档 + 真相源」语义），写入项目 config.yaml 的 `knowledge` 段。
+- `audit_run_at`：每日体检的触发时点（本地时间 HH:MM）。体检在「当日未跑过」之外还须到达该时点才执行：未到点静默跳过且不计当日已跑，到点后的第一个检查点执行，同一天仍只跑一次。默认 `04:00`，与自省（缺省 02:00）、代码审查（缺省＝自省时点 + 30 分钟）的起跑时点错开，避免审计与它们同挤同一批网关窗口；配置为非法值（非字符串或格式不符）时回退默认 `04:00` 并留一条配置告警。疑点仲裁清单的消费不受该时点影响，每个检查点照常进行。
 - `no_conflict_exempt`：语义项转写判定「无矛盾」计误报的内容豁免开关。
 - `escalate_after_rounds`：同一疑点连续 N 轮复核均无确定性判定即升级待人工（豁免解冻重派不计入轮次）；`escalated_stale_days`：escalated 条目挂起超过该天数时对涉事知识页写 disputed 超龄注记。
 - `model`：归档蒸馏 spawn 的显式裸模型名；未配置（缺省）时 spawn 不传 `--model`，生效模型名由宿主 `ANTHROPIC_DEFAULT_*_MODEL` 别名解析（此时打一次 WARNING）。已下线的 `graph_enabled` 键被静默忽略。除 enabled/audit_enabled 两键外均为 YAML-only。
@@ -437,15 +439,17 @@ self_evolution:
 
 ### admin.code_review（周期性代码审查）
 
-设置页「质量」页签的开关：开启后默认与每日自省**同时点**触发 `code-review` agent（触发时点 `run_at` 缺省回退 `admin.self_review.run_at`，显式配置可错峰），审查窗口内开发 SPEC 的**产品代码**质量（框架侧 manifest 已排除测试/manifest 外文档/构建产物），问题沉淀到独立台账 `.fenix/code-review/items.jsonl`，并在项目页「代码审查」分面以可复选表格呈现（支持一键生成修复 SPEC `fix-cr-<slug>`）。审查窗口与自省**同源**：`window_start` 取 `.fenix/self_review_state.json` 的 `last_run_at`（首跑/旧格式回退 `now - 24h`），即周期口径 = `admin.self_review.run_at` 时点，二者永远同窗口、不引入漂移。该同源口径限定 `scope: window`（缺省）档，`scope: full` 全仓审查不设窗口。审查路径为两步：先 `ocr scan`（**全文件扫描**，非 diff-based 的 `ocr review`）批量扫描，再由各子代理**分片直写** `out-<run_id>-b<N>.jsonl`（每批一个分片文件，读侧一律按 N 升序聚合消费，主产物 `out-<run_id>.jsonl` 仅作兜底）；产物缺失或零有效行时整轮判失败。
+设置页「质量」页签的开关：开启后默认在每日自省时点**后 30 分钟**触发 `code-review` agent（触发时点 `run_at` 缺省＝`admin.self_review.run_at` 生效值 + 30 分钟，跨日回绕，错开午夜多车道同抢网关的限流；显式配置的合法值原样生效），审查窗口内开发 SPEC 的**产品代码**质量（框架侧 manifest 已排除测试/manifest 外文档/构建产物），问题沉淀到独立台账 `.fenix/code-review/items.jsonl`，并在项目页「代码审查」分面以可复选表格呈现（支持一键生成修复 SPEC `fix-cr-<slug>`）。审查窗口与自省**同源**：`window_start` 取 `.fenix/self_review_state.json` 的 `last_run_at`（首跑/旧格式回退 `now - 24h`），即周期口径 = `admin.self_review.run_at` 时点，二者永远同窗口、不引入漂移。该同源口径限定 `scope: window`（缺省）档，`scope: full` 全仓审查不设窗口。审查路径为两步：先 `ocr scan`（**全文件扫描**，非 diff-based 的 `ocr review`）批量扫描，再由各子代理**分片直写** `out-<run_id>-b<N>.jsonl`（每批一个分片文件，读侧一律按 N 升序聚合消费，主产物 `out-<run_id>.jsonl` 仅作兜底）；产物缺失或零有效行时整轮判失败。
 
 | 键 | 默认值 | 范围 | 生效方式 |
 |----|--------|------|---------|
 | enabled | `false` | bool | 热更新（下一检查点生效） |
 | max_files | `500` | 正整数 | 热更新（下一检查点生效） |
 | scope | `window` | window/full（恰为字符串 `full` 才走全仓，其余值一律回退 window） | 热更新（下一检查点生效） |
+| ledger_admission | `defect` | defect/all（词表外值回退 defect 并留告警日志） | 热更新（下一轮审查落账生效） |
 | stall_alert_minutes | `15` | 正整数（分钟） | 热更新 |
-| run_at | 回退 `admin.self_review.run_at` | HH:MM | 热更新（下一检查点生效） |
+| run_at | 缺省＝`admin.self_review.run_at` + 30 分钟（跨日回绕） | HH:MM | 热更新（下一检查点生效） |
+| full_every_days | `7` | 非负整数（天），`0` = 关闭兜底（负数/非数值回退缺省并留告警日志） | 热更新（下一检查点生效） |
 
 ```yaml
 admin:
@@ -459,6 +463,8 @@ admin:
 - 模型链：`agents.models.code-review` → `agents.models.self-review` → `agents.models.administrator` → `admin.agent_model` → 默认网关。
 - token 归账到 `.fenix/cost/code_review_tokens.json`（与每日自省同结构，不写 STATE）。
 - `stall_alert_minutes`（缺省 15）：审查 run 事中「零进度」停滞告警阈值，超时无产物进展即告警（`core/code_review.py` 的 `check_progress_stall`），非法值回退缺省。
+- `ledger_admission`（缺省 `defect`）：审查发现进入台账的准入门，两档。`defect` 只入 `critical` / `major`，或 `correctness` / `security` 的 `minor`（`regression-` 回归来源豁免），`info` 与其余评判类发现在入账入口直接丢弃、只记丢弃计数；`all` 全量入账（兼容旧口径，作回滚通道）。丢弃与入账计数在项目页「代码审查」分面的「上轮入账」一行可见。与 `admin.code_review_fix.severity_batch_gate_enabled`（修复节奏门限）分工：本键管「什么进台账」，门限管「进台账的什么当天修」，互不联动。
+- `full_every_days`（缺省 `7`）：全仓兜底周期（天），仅 `scope: window` 档生效（`scope: full` 本就全仓）。周期审查距上次全仓审查达到该天数（或从未全仓过，部署后首夜一次性全仓）时，本次自动改跑全仓审查，享有全仓档既有行为（快照核销清掉积压 `open`、覆盖缺口降格与续审、早退即时接管）；水位只在全仓覆盖完整收尾时推进，覆盖不完整不推进、下个周期继续兜底。`0` = 关闭兜底，周期审查只信项目页手动「全仓库审查」。设置页「质量」页签「代码质量」卡片的「全仓兜底周期（天）」数字框读写本键（`scope: full` 时禁用）。
 
 ### admin.code_review_fix（自动修复代码问题）
 
@@ -558,6 +564,8 @@ regression:
 | update.enabled | true | true/false | 热更新读取（daemon 每次到期判定时重读）；false 仅停周期检查，Dashboard「立即检查」仍可用 |
 | update.interval_hours | 24 | 正数（小时） | 下次到期判定按此间隔；检查失败按指数退避（1h/2h/4h…）封顶至本值 |
 | update.mirror | 缺省镜像加速（ghfast.top，失败自动回退直连） | URL 前缀串 | 仅替换制品下载 URL 的 `https://github.com` 前缀（API 域名不替换）；sha256 校验口径不变；键缺失=缺省镜像，显式 `""`=仅官方直连；gh-proxy 族需尾巴形态如 `https://ghfast.top/https://github.com` |
+| update.plugins.auto_register_new | true | true/false | 新发布插件自动注册开关（`update:` 段下 `plugins:` 子段）：一键更新把「新版本根有、该 profile 旧版本根没有」的插件自动注册进每个已启用 fenix 插件的 profile，旧版本根里已有但从未注册的插件保持不装；`false` 关闭自动注册（已装插件的更新重注册不受影响）；非布尔值按缺省 `true` 处理；下次一键更新即生效（应用编排时读取） |
+| update.proxy | 空串（不走代理，沿用进程环境变量） | `http://[user:pass@]host:port` | 更新的全部网络出口（版本检查、镜像探测、制品与 sha256 下载）经该 HTTP 代理发起；对下一次检查或「一键更新」编排受理生效，无需重启；仅收 http(s) 协议加必填端口，socks 不支持；代理非空且未显式选择过下载源时缺省通道切官方站点，显式选择不被改写；键缺失/空串行为一致（=不走代理） |
 
 ### 派生键
 
@@ -678,7 +686,7 @@ hook 分发与动作执行在 daemon 后台线程进行，不阻塞状态机写�
 | 预算 | agents.token_budget_millions |
 | 验证 | verify.static_scope / verify.deps_mode（存于 config.yaml；`.fenix/verify.yaml` 契约手工编辑，不经设置页改写） |
 | 并行 | agents.max_concurrent / verify.planner_max_concurrent（planner 出题节流开关 + 上限，0=不节流） |
-| 质量 | verify.impl_code_review（实现阶段收尾代码质量审查开关；页签顶部的 ocr 环境探测/一键安装不写配置键）；verify.impl_code_review_timeout_sec / verify.impl_code_review_concurrency / verify.impl_code_review_effort（收尾审查三运行参数：超时秒/并发/力度，缺省 600/4/low）；verify.repo_code_review_concurrency（全仓审查并行度）；verify.impl_code_review_mode（join 裁决 gate/advisory）；admin.code_review.enabled（周期性代码审查开关）；admin.code_review.run_at（周期审查触发时点，缺省回退自省 run_at）；admin.code_review.stall_alert_minutes（审查零进度停滞告警阈值，缺省 15）；admin.code_review_fix.enabled（自动修复代码问题开关）；admin.code_review_fix.batch_size（自动修复每批条目数）；admin.code_review_fix.targeted_regression（批收尾定向回归开关） |
+| 质量 | verify.impl_code_review（实现阶段收尾代码质量审查开关；页签顶部的 ocr 环境探测/一键安装不写配置键）；verify.impl_code_review_timeout_sec / verify.impl_code_review_concurrency / verify.impl_code_review_effort（收尾审查三运行参数：超时秒/并发/力度，缺省 600/4/low）；verify.repo_code_review_concurrency（全仓审查并行度）；verify.impl_code_review_mode（join 裁决 gate/advisory）；admin.code_review.enabled（周期性代码审查开关）；admin.code_review.run_at（周期审查触发时点，缺省＝自省 run_at + 30 分钟）；admin.code_review.stall_alert_minutes（审查零进度停滞告警阈值，缺省 15）；admin.code_review.full_every_days（全仓兜底周期天数，缺省 7，0 关闭，仅 scope=window 生效）；admin.code_review_fix.enabled（自动修复代码问题开关）；admin.code_review_fix.batch_size（自动修复每批条目数）；admin.code_review_fix.targeted_regression（批收尾定向回归开关） |
 | 提示词 | agents/ 通用层 + .fenix/agents/ 项目级 |
 | 归档（归档管理 + 「真相源」卡片） | knowledge.enabled / knowledge.audit_enabled |
 | 系统 | admin.enabled / admin.interval_minutes / admin.escalation_cooldown_minutes / admin.merge_breaker_threshold / admin.shutdown_drain_seconds |
@@ -687,7 +695,7 @@ hook 分发与动作执行在 daemon 后台线程进行，不阻塞状态机写�
 | 仲裁 | arbiter.enabled（全局决策者车道开关；处置链设置在本页签内堆叠呈现） |
 | 界面 | （无配置键：合并页签，主题偏好存浏览器 localStorage `fenix.theme`（三档 system/light/dark、缺省跟随系统；嵌入 dsh web 时跟随宿主并锁定，见 Dashboard 操作手册主题章节）；语言偏好存 localStorage `fenix.locale`（三档 system/zh-CN/en-US、缺省跟随系统；即时生效无需刷新，未翻译文案回退中文）。注意：界面语言只决定 Dashboard 文案与 SPEC 标题的选择档，**agent 产物语言**由 `general.locale` 决定，两者解耦，见 [general](#general) 节 |
 | Hook | hooks.global / hooks.specs.<spec 名>（两级订阅，见 [hooks](#hooks)） |
-| （不经设置页，YAML-only） | agents.timeout_overrides.*（按角色超时覆盖）/ agents.impl_run_budget_max / agents.verify_redo_budget / agents.run_stall_budget_enabled / agents.run_stall_budget_stalls / agents.run_stall_budget_window_minutes / agents.transient_unseal_backoff_base_seconds / agents.transient_unseal_backoff_max_seconds / agents.transient_unseal_probe_window_seconds / agents.transient_unseal_stable_window_seconds / agents.transient_unseal_release_stagger_seconds / stale_code_selfheal.max_dangling_seconds / admin.code_review.scope / admin.review_stall_minutes / admin.mergeback_wip_orphan_grace_minutes / verify.impl_code_review_lane_timeout_sec / admin.code_review_fix.night_quiet_window / knowledge.no_conflict_exempt / knowledge.escalate_after_rounds / knowledge.escalated_stale_days / knowledge.model |
+| （不经设置页，YAML-only） | agents.timeout_overrides.*（按角色超时覆盖）/ agents.impl_run_budget_max / agents.verify_redo_budget / agents.run_stall_budget_enabled / agents.run_stall_budget_stalls / agents.run_stall_budget_window_minutes / agents.transient_unseal_backoff_base_seconds / agents.transient_unseal_backoff_max_seconds / agents.transient_unseal_probe_window_seconds / agents.transient_unseal_stable_window_seconds / agents.transient_unseal_release_stagger_seconds / stale_code_selfheal.max_dangling_seconds / admin.code_review.scope / admin.review_stall_minutes / admin.mergeback_wip_orphan_grace_minutes / verify.impl_code_review_lane_timeout_sec / admin.code_review_fix.night_quiet_window / knowledge.no_conflict_exempt / knowledge.audit_run_at / knowledge.escalate_after_rounds / knowledge.escalated_stale_days / knowledge.model |
 
 ## 相关文档
 

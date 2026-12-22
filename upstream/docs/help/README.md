@@ -4,9 +4,6 @@
 
 本页是帮助中心的入口：先按手头需求的类型选出路线，再从阅读路径或完整目录进入具体文档。本文档集写给使用 Fenix 框架进行开发的用户，不要求你了解框架内部实现；无论是提需求、看进度，还是做审批、排故障，只需要知道该看哪篇、该做什么，下面都有对应入口。本文档集的示例贯穿使用团队书签墙这个虚构应用：成员在内网页上提交链接、标题和标签，列表按标签筛选，重复链接会被拒绝。
 
-![团队书签墙示例应用的真实页面：提交表单、标签筛选与书签列表（英文界面）](images/01-app-wall.png)
-
-
 ## 路线选择
 
 | 你手上有 | 走哪条路 |
@@ -19,8 +16,6 @@
 | 一个存量代码库 | 先用 `/fenix-setup` 接入项目（准备 `verify.yaml`、项目约定与知识索引），再立第一个 SPEC；步骤见[场景：存量代码库接入](scenarios/33-onboard-an-existing-codebase.md)。 |
 | SPEC 卡住，或想改一个正在跑的 SPEC | 先用 `/fenix-process <spec-name>` 看进展与卡点；要暂停、改方案或恢复，按[生命周期与状态机](getting-started/03-lifecycle.md)的冻结、解冻与恢复运行处置，现象对照[故障排查](runbooks/12-faq.md)。 |
 | 想知道要花多少 | 看[成本与预算](guides/26-cost-and-budgets.md)的花费量级与预算三档告警；要调预算键，查[配置参考](reference/09-config.md)。 |
-
-![Dashboard 概览页按书签墙项目过滤后的项目台账行（英文界面）](images/01-overview.png)
 
 拿不准时，可以对照[三条路线走查](scenarios/34-walk-through-three-routes.md)，看 fast-track 小改、full 标准闭环与存量项目首个 SPEC 的实际耗时和产物。
 
@@ -79,14 +74,14 @@
 | 16 | [界面批注](guides/16-prototype-annotation.md) | 原型确认（fenix-prototype）与页面调试（fenix-ui-debug）双通道浏览器批注 |
 | 17 | [安全与隐私](guides/17-safety-privacy.md) | 防自批与治理闭环、数据落盘敏感面、外部模型调用边界、运行权限假设 |
 | 20 | [最佳实践](guides/20-best-practices.md) | SPEC 粒度与拆分、验收标准写法、知识回填纪律、常见反模式 |
-| 21 | [Windows 测试工位](guides/21-playgroup-workstation.md) | 可选工位消费：skill 探测语义、统一 CLI、Dashboard 面板与软链注册 |
+| 21 | [测试工位](guides/21-playgroup-workstation.md) | 可选工位消费：各形态的命令面与实况、skill 探测语义、集成验证的形态选择与软链注册 |
 | 26 | [成本与预算](guides/26-cost-and-budgets.md) | 一次 SPEC 的花费量级、预算三档告警与烧钱止损入口 |
 
 ### 参考（reference）
 
 | # | 文档 | 一句话简介 |
 |---|------|-----------|
-| 04 | [CLI 操作手册](reference/04-cli.md) | 8 个 /fenix-* skill 详解 |
+| 04 | [CLI 操作手册](reference/04-cli.md) | 9 个 /fenix-* 命令详解 |
 | 09 | [配置参考](reference/09-config.md) | 常用键速查、全键参考与合并规则 |
 | 10 | [文件与数据地图](reference/10-artifacts.md) | STATE.md、runs、日志在哪查 |
 | 11 | [日志体系](reference/11-logs.md) | 各日志的用途、格式、轮转与归档 |

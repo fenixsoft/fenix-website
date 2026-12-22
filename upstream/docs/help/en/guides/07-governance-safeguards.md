@@ -1,6 +1,6 @@
 # Governance and safeguards
 
-> Last updated: 2026-12-16 ｜ Applies to: ≥ v0.2.31
+> Last updated: 2026-12-21 ｜ Applies to: ≥ v0.2.31
 
 This page walks through Fenix's safeguard mechanisms and scheduling governance rules. The safeguard section goes layer by layer through declaration lint, gates, and runtime guards, explaining what each one intercepts, what you see when it fires, and how to get out; the scheduling governance section gives the numeric values and configuration keys behind the budget, backoff, and circuit breaker rules.
 
@@ -253,6 +253,50 @@ After you add `verify.yaml` or the regression scenario, you do not need to wait 
 `daemon_errors` alerts have fingerprint-level noise reduction: the first scan after a daemon restart cools existing fingerprints down for 30 minutes, which avoids "re-announcing every old error on each restart"; duplicate entries with the same fingerprint are merged into a count. Project-level suppression shows up in two places: fixture projects with `fixture: true` in `dashboard.yaml` do not raise alerts for their errors, and "SPEC delivered but declared content missing" only sends a reminder and does not freeze the SPEC; artifact drift after delivery is a reminder, not an incident.
 
 Sporadic daemon errors do not flood the screen on every restart, and content drift on a delivered SPEC does not suddenly freeze your project. For details see [Abnormal state detection criteria](spec/knowledge/domains/admin-ops/admin-monitor.md) and [Alert denoising and attribution forensics](spec/knowledge/domains/run-resilience/error-attribution-denoise.md).
+
+### Ledger admission: which review findings enter the ledger
+
+Not every finding produced by code review enters the ledger. The admission rule keeps only a bounded defect set: findings rated `critical` or `major` are always admitted; `minor` findings are admitted only when their category is `correctness` or `security`; `info` and other judgement-class findings (style, naming, consistency, maintainability, and so on) are dropped at the ingest entry. Regression-sourced entries (categories with the `regression-` prefix) are exempt from this rule and keep the existing same-day re-fix channel.
+
+The admission setting lives in the "Ledger admission" dropdown of the "Code quality" card on the "Quality" tab of the Settings page, defaulting to "Defects only (defect)"; "Everything (all)" restores the legacy admit-everything behavior as a rollback channel. Invalid values fall back to the default and leave one warning log.
+
+Drops are counted: after each review round's ledger ingest, the added, merged-as-similar, and dropped counts appear in the "Last ingest" line of the "Code review" facet on the project page. In the normal state the drop count stays near zero; a persistently high count means the reviewer's reporting criteria have drifted and deserve a look. This divides labor cleanly with the fix-cadence gate (severity-based deferral) of "Auto-fix code issues": admission decides what enters the ledger, the gate decides which ledger entries get fixed the same day, and the two do not interact.
+
+For details see [Review ledger admission](spec/knowledge/domains/code-review-lane/review-ledger-admission.md).
+
+### Review stopping before all shards are dispatched: early-exit detection and immediate takeover
+
+A full-repository review lets the review agent split the work into batches and fan out subagents. Occasionally the agent stops working before every shard is dispatched: progress freezes halfway, the coverage numbers on the quality tab fall short, the run ends as `partial`, and a coverage-gap alert appears. The framework has a dedicated mechanical detection for this pattern plus minute-level remediation, so a manual full re-run is never needed.
+
+**How the framework detects it**: before dispatching batches, the review declares a batch plan; at wrap-up the framework reconciles the plan against actual product coverage, and a batch with zero result rows is recorded as a missing batch. When missing batches exist and the run itself finished cleanly (no rate-limit stop-loss, no error, no timeout, and not a drain shutdown), the framework marks the run as an early exit, meaning the review stopped before finishing its shards. The check reads only the framework's own reconciliation result and never parses the wording of the review's reply, so rate-limited, timed-out, and other environment-driven endings are not misclassified.
+
+**Immediate takeover in the same iteration**: once an early exit is detected, the framework does not wait for the next patrol tick (5 minutes by default); it dispatches a resume review within the same processing flow. The resume run covers only the remaining files and reuses the undispatched batch plan the main run already wrote, with no re-planning; the target is a resume dispatch within one minute of the main run finishing. All existing guards stay in force: the night quiet window, the single-flight check, the resume-attempt cap, and rate-limit attribution can each turn the takeover down, in which case it falls back to the regular patrol-tick channel and the pending list is never lost.
+
+**Consecutive early-exit notice**: when two full-repository reviews in a row end early, the operations page shows one informational alert, `code_review_early_exit` (once per day), telling you this failure mode keeps recurring and deserves a look at the review configuration (schedule headroom, concurrency cap) or model behavior; a normally completing run clears the counter. The notice is informational only, and the makeup review is always handled automatically by takeover and the patrol channel.
+
+For details see [Review early-exit takeover](spec/knowledge/domains/code-review-lane/review-early-exit-takeover.md) and [Coverage-gap demotion and resume arming](spec/knowledge/domains/code-review-lane/review-coverage-gap-enforcement.md).
+
+### Review rate-limit storm stop-loss: stop dispatching, no self-review, resume later
+
+When a full-repository review runs many subagents in parallel and the model gateway keeps rate-limiting (several subagents in a row fail immediately after launch), the review triggers its stop-loss: it stops dispatching new subagents at once, collects the results of the shards already in flight, and wraps up with a storm marker appended to its completion line. The remaining files are **not** reviewed by the review agent itself: cramming hundreds of files into a single overnight context is expensive and shallow, and it distorts the coverage numbers.
+
+A stop-loss ending is treated as a coverage gap rather than a success: the run's terminal state is demoted to partial with a coverage-gap alert, and the remaining list enters automatic resume review. The resume runs on the patrol channel at the next tick (right after a storm, backing off for one patrol cycle is the natural choice) with its concurrency reduced to 1 to avoid re-triggering the rate limit; the full-repository fallback watermark only advances after the resume chain has restored full coverage, so the framework never misrecords "the whole repository has been reviewed" before the gap is closed. A windowed review that ends in a storm does not enter the resume chain: the alert still fires, and the unreviewed files are re-covered by the next full-repository fallback run and by re-entering the window when the files change again.
+
+For details see [Full-repo review concurrency and 429 throttling](spec/knowledge/domains/code-review-lane/repo-review-concurrency.md) and [Coverage-gap demotion and resume arming](spec/knowledge/domains/code-review-lane/review-coverage-gap-enforcement.md).
+
+### Fix write hygiene: three writing disciplines for auto-fix
+
+The auto-fix agent follows three writing disciplines when modifying code; after each batch finishes, the framework mechanically scans that batch's branch commits and leaves a trace. The scan only measures and records: it never blocks the batch's merge-back and never triggers a retry:
+
+| Rule | Meaning |
+|------|---------|
+| No new comments or docstrings | No explanatory comments by default; the only exceptions are ignore markers (`[fenix-ignore:<id>]`) and at most one line explaining a non-obvious behavior change, which must not cite the entry id |
+| No ledger id annotations | Never add annotations like `code-review item <id>` to code; existing annotations are not cleaned up in passing (the out-of-list-change ban still applies) |
+| Each fix is bounded | A single fix changes at most 30 lines of product code (tests, configuration, and docs not counted); when it genuinely cannot be smaller, say why in that entry's reason field |
+
+The scan produces three metrics: comment lines added, ledger id annotation lines, and oversize entries. Any non-zero value leaves a warning-level log entry and accumulates into the fix chain's chain-level rollup snapshot; when all three are zero an ordinary log line is recorded. Persistently high metrics mean the fixer is quietly inflating code, and you can check the batch commits in the run records.
+
+For details see [Auto-fix lane orchestration](spec/knowledge/domains/code-fix-lane/code-fix-lane.md) and [code-fix agent](spec/knowledge/domains/code-fix-lane/code-fix-agent.md).
 
 ### How the mechanisms connect: the complete defense-in-depth chain
 
