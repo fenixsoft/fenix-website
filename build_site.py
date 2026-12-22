@@ -1111,12 +1111,71 @@ _RELEASE_LINKS_MARKER = '\n      <p class="rellinks"'
 _COMPARE_RE = re.compile(r"https://github\.com/[^/\s]+/[^/\s]+/compare/([^\s)\"']+)")
 
 
+_REL_ITEM_MAX = 3     # 每个 Release 在官网最多带几条变更摘要
+_REL_TEXT_MAX = 110   # 单条摘要截断长度（字符）
+
+
+def _rel_inline(text: str) -> str:
+    """Release 正文的最小 Markdown 子集 → HTML：整体转义后还原行内代码与粗体。"""
+    s = _esc(text)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    return s
+
+
+def _clip(text: str, limit: int = _REL_TEXT_MAX) -> str:
+    return text if len(text) <= limit else text[:limit - 1].rstrip() + "…"
+
+
+def _release_summary(body: str, tag: str) -> tuple[str, list[str]]:
+    """从 Release 正文取 (首行定位, 变更条目)，供官网「近期动态」摘要展示。
+
+    正文按仓库约定写：首行一句话定位本版、"## 变更" 下 "- " 条目、"## 兼容"
+    段（升级前看 Release 页，不上官网）。定位行去掉与版本胶囊重复的 "tag：" 前缀。
+    没有结构的正文退化为：首行作定位、其后 "- " 条目或段落作摘要；
+    "**Full Changelog**" 行一律丢弃（对比链接单独渲染）。
+    """
+    title, items = "", []
+    in_compat = False
+    for raw in (body or "").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("**Full Changelog**"):
+            continue
+        if line.startswith("## "):
+            in_compat = "兼容" in line
+            continue
+        if line.startswith("#"):
+            if not title:
+                title = line.lstrip("#").strip()
+            continue
+        if in_compat or line.startswith(("兼容：", "兼容:")):
+            continue
+        if line.startswith("- "):
+            item = line[2:].strip()
+            if item.endswith(("：", ":")):      # 「插件内容：」之类的小标签行，不带内容
+                continue
+            if len(items) < _REL_ITEM_MAX + 1:   # 多收一条：首条「用途」可能升格为标题
+                items.append(_clip(item))
+        elif not items and not title:
+            title = _clip(line)
+    if title.startswith(tag):
+        title = title[len(tag):].lstrip("：:").strip()
+    if title in ("版本说明", "Version notes", "版本说明。"):
+        title = ""
+    # 无有效标题时，「用途：」/「概述：」条目升格为定位行
+    if not title and items and items[0].startswith(("用途：", "用途:", "概述：", "概述:")):
+        title = items[0].split("：" if "：" in items[0] else ":", 1)[1].strip()
+        items = items[1:]
+    return _clip(title, 140), items[:_REL_ITEM_MAX]
+
+
 def fetch_gh_releases() -> tuple[list[dict] | None, str | None]:
     """拉取两仓库最近 N 个 Release → [{"key", "label", "releases": [...]}]。
 
     每 release 取 tag / 发布日期（UTC 日期）/ release 页链接 / 正文里自动生成的
-    "Full Changelog" 对比链接（拆出上一版 tag）。任一请求失败（网络/限速/非 200）
-    整体降级为 (None, 原因)，与 fetch_gh_counts 同口径：不中断构建。
+    "Full Changelog" 对比链接（拆出上一版 tag）/ 正文摘要（_release_summary）。
+    任一请求失败（网络/限速/非 200）整体降级为 (None, 原因)，与 fetch_gh_counts
+    同口径：不中断构建。
     """
     groups: list[dict] = []
     for key, slug, label in GH_RELEASE_REPOS:
@@ -1140,12 +1199,15 @@ def fetch_gh_releases() -> tuple[list[dict] | None, str | None]:
             m = _COMPARE_RE.search(rel.get("body") or "")
             compare = m.group(1) if m else ""
             prev, sep, cur = compare.partition("...")
+            title, items = _release_summary(rel.get("body") or "", tag)
             releases.append({
                 "tag": tag,
                 "date": str(rel.get("published_at") or "")[:10],
                 "url": rel.get("html_url") or f"https://github.com/{slug}/releases/tag/{tag}",
                 "prev": prev if (sep and cur) else "",
                 "compare": f"https://github.com/{slug}/compare/{compare}" if compare else "",
+                "title": title,
+                "items": items,
             })
         groups.append({"key": key, "label": label, "releases": releases})
     return groups, None
@@ -1178,16 +1240,21 @@ def render_release_rows(groups: list[dict] | None) -> tuple[str, int]:
             n += 1
             tag, date = _esc(r["tag"]), _esc(r["date"])
             url = _esc(r["url"])
+            # 标题 = Release 正文首行定位；没有正文时退化为日期（日期不再重复出现）
+            title = _rel_inline(r["title"]) if r.get("title") else ""
+            items = "".join(f'<p class="rel-item">{_rel_inline(it)}</p>'
+                            for it in r.get("items", []))
             cmp_html = ""
             if r["compare"]:
-                cmp_html = ('<span data-i18n="road.compare">变更</span>'
+                date_html = f'<span class="rel-date"> · {date}</span>' if title else ""
+                cmp_html = ('<p class="rel-meta"><span data-i18n="road.compare">变更</span>'
                             f'<a class="cmp" href="{_esc(r["compare"])}" '
-                            f'target="_blank" rel="noopener">{_esc(r["prev"])} → {tag}</a>')
+                            f'target="_blank" rel="noopener">{_esc(r["prev"])} → {tag}</a>'
+                            f'{date_html}</p>')
             out.append(
                 f'          <div class="roadrow"><span class="ver">'
                 f'<a href="{url}" target="_blank" rel="noopener">{tag}</a></span>'
-                f'<div><h3>{date}</h3>' + (f'<p>{cmp_html}</p>' if cmp_html else "")
-                + "</div></div>")
+                f'<div><h3>{title or date}</h3>{items}{cmp_html}</div></div>')
         out.append("        </div>")
     return "\n".join(out), n
 

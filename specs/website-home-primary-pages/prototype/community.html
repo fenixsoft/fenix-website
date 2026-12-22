@@ -411,6 +411,11 @@ p,li,dd,dt,td,th,h1,h2,h3,h4,h5{letter-spacing:0}
 .roadrow p a{color:var(--color-blue);border-bottom:1px solid transparent;transition:border-color .18s}
 .roadrow p a:hover{border-bottom-color:var(--color-blue)}
 .roadrow .cmp{margin-left:.35rem}
+/* Release 正文摘要（构建注入）：首行定位作标题，变更条目逐行，对比链接与日期同行 */
+.roadrow .rel-item{margin-top:.3rem}
+.roadrow .rel-meta{margin-top:.55rem}
+.roadrow .rel-date{color:var(--color-muted-ink-2)}
+.roadrow code{font-family:var(--font-mono);font-size:.82em;background:var(--color-paper-2);padding:.05rem .3rem;border-radius:4px}
 .rellinks{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.6rem}
 .docgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem)}
 .doccard{border:1px solid var(--color-line);background:#fff;padding:1.35rem 1.35rem;position:relative;overflow:hidden;min-width:0}
@@ -686,7 +691,7 @@ figure.fig .figcap{align-items:flex-end}
              （版本链到 release 页 · 发布日期 · 上一版→本版对比链接）；API 不可达时为兜底行 -->
         <div class="roadrow">
           <span class="ver"><a href="https://github.com/fenixsoft/fenixd/releases/tag/v0.2.34" target="_blank" rel="noopener">v0.2.34</a></span>
-          <div><h3>2026-12-22</h3><p><span data-i18n="road.compare">变更</span><a class="cmp" href="https://github.com/fenixsoft/fenixd/compare/v0.2.33...v0.2.34" target="_blank" rel="noopener">v0.2.33 → v0.2.34</a></p></div>
+          <div><h3>修复版——Dashboard 更新面板「立即检查」结果误显示的修复。</h3><p class="rel-item">Dashboard「自动更新」页签点「立即检查」后，面板不再误显示「尚未执行过更新检查」。</p><p class="rel-meta"><span data-i18n="road.compare">变更</span><a class="cmp" href="https://github.com/fenixsoft/fenixd/compare/v0.2.33...v0.2.34" target="_blank" rel="noopener">v0.2.33 → v0.2.34</a><span class="rel-date"> · 2026-12-22</span></p></div>
         </div>
       </div>
       <p class="rellinks"><a class="dl" href="https://github.com/fenixsoft/fenixd/releases" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-ink);border-bottom:1px solid var(--color-ink);padding-bottom:.2rem"><span data-i18n="road.link">fenixd 完整更新日志</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a><a class="dl" href="https://github.com/fenixsoft/dsh-plugins/releases" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-ink);border-bottom:1px solid var(--color-ink);padding-bottom:.2rem"><span data-i18n="road.link2">dsh-plugins 完整更新日志</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
