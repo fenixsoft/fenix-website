@@ -1127,13 +1127,28 @@ def _clip(text: str, limit: int = _REL_TEXT_MAX) -> str:
     return text if len(text) <= limit else text[:limit - 1].rstrip() + "…"
 
 
-def _release_summary(body: str, tag: str) -> tuple[str, list[str]]:
-    """从 Release 正文取 (首行定位, 变更条目)，供官网「近期动态」摘要展示。
+_REL_SPLIT = "---"   # 双语正文的分隔线（中文在前、英文在后）
 
-    正文按仓库约定写：首行一句话定位本版、"## 变更" 下 "- " 条目、"## 兼容"
-    段（升级前看 Release 页，不上官网）。定位行去掉与版本胶囊重复的 "tag：" 前缀。
-    没有结构的正文退化为：首行作定位、其后 "- " 条目或段落作摘要；
-    "**Full Changelog**" 行一律丢弃（对比链接单独渲染）。
+
+def _split_bilingual(body: str) -> tuple[str, str | None]:
+    """把 Release 正文拆成 (中文段, 英文段)：以单独一行 ``---`` 为界；没有分隔线
+    时英文段为 None（官网两种语言都显示同一段）。"""
+    lines = (body or "").splitlines()
+    for i, raw in enumerate(lines):
+        if raw.strip() == _REL_SPLIT:
+            en = "\n".join(lines[i + 1:]).strip()
+            return "\n".join(lines[:i]).strip(), (en or None)
+    return (body or "").strip(), None
+
+
+def _release_summary(body: str, tag: str) -> tuple[str, list[str]]:
+    """从 Release 正文的一种语言段取 (首行定位, 变更条目)，供官网「近期动态」摘要展示。
+
+    正文按仓库约定写：首行一句话定位本版、"## 变更 / Changes" 下 "- " 条目、
+    "## 兼容 / Compatibility" 段（升级前看 Release 页，不上官网）。定位行去掉与
+    版本胶囊重复的 "tag：" 前缀。没有结构的正文退化为：首行作定位、其后 "- " 条目
+    或段落作摘要；"**Full Changelog**" 行一律丢弃（对比链接单独渲染）。破折号
+    「——」不进官网：定位行改冒号衔接，条目改逗号（源头约定见各仓 AGENTS/CLAUDE）。
     """
     title, items = "", []
     in_compat = False
@@ -1142,13 +1157,14 @@ def _release_summary(body: str, tag: str) -> tuple[str, list[str]]:
         if not line or line.startswith("**Full Changelog**"):
             continue
         if line.startswith("## "):
-            in_compat = "兼容" in line
+            h = line[3:].lower()
+            in_compat = "兼容" in line or "compat" in h
             continue
         if line.startswith("#"):
             if not title:
                 title = line.lstrip("#").strip()
             continue
-        if in_compat or line.startswith(("兼容：", "兼容:")):
+        if in_compat or line.startswith(("兼容：", "兼容:", "Compatibility:", "compatibility:")):
             continue
         if line.startswith("- "):
             item = line[2:].strip()
@@ -1166,6 +1182,8 @@ def _release_summary(body: str, tag: str) -> tuple[str, list[str]]:
     if not title and items and items[0].startswith(("用途：", "用途:", "概述：", "概述:")):
         title = items[0].split("：" if "：" in items[0] else ":", 1)[1].strip()
         items = items[1:]
+    title = title.replace("——", "：").replace("—", "：")
+    items = [it.replace("——", "，").replace("—", "，") for it in items]
     return _clip(title, 140), items[:_REL_ITEM_MAX]
 
 
@@ -1199,18 +1217,65 @@ def fetch_gh_releases() -> tuple[list[dict] | None, str | None]:
             m = _COMPARE_RE.search(rel.get("body") or "")
             compare = m.group(1) if m else ""
             prev, sep, cur = compare.partition("...")
-            title, items = _release_summary(rel.get("body") or "", tag)
+            zh_body, en_body = _split_bilingual(rel.get("body") or "")
+            zh_title, zh_items = _release_summary(zh_body, tag)
+            en_title, en_items = _release_summary(en_body, tag) if en_body else ("", [])
             releases.append({
                 "tag": tag,
                 "date": str(rel.get("published_at") or "")[:10],
                 "url": rel.get("html_url") or f"https://github.com/{slug}/releases/tag/{tag}",
                 "prev": prev if (sep and cur) else "",
                 "compare": f"https://github.com/{slug}/compare/{compare}" if compare else "",
-                "title": title,
-                "items": items,
+                "zh": {"title": zh_title, "items": zh_items},
+                "en": {"title": en_title, "items": en_items},
             })
         groups.append({"key": key, "label": label, "releases": releases})
     return groups, None
+
+
+RELEASE_I18N_UPDATES: dict[str, dict[str, str]] = {"zh": {}, "en": {}}
+
+
+def _release_body_html(r: dict, lang: str) -> str:
+    """单个 Release 在一种语言下的内容块：标题 / 变更条目 / 对比链接 + 日期。
+
+    标题 = 该语言正文的首行定位；没有时退化为日期（日期不再重复出现）。
+    """
+    note = r[lang]
+    date, tag = _esc(r["date"]), _esc(r["tag"])
+    title = _rel_inline(note["title"]) if note["title"] else ""
+    items = "".join(f'<p class="rel-item">{_rel_inline(it)}</p>' for it in note["items"])
+    cmp_html = ""
+    if r["compare"]:
+        date_html = f'<span class="rel-date"> · {date}</span>' if title else ""
+        label = "变更" if lang == "zh" else "Changes"
+        cmp_html = (f'<p class="rel-meta"><span data-i18n="road.compare">{label}</span>'
+                    f'<a class="cmp" href="{_esc(r["compare"])}" '
+                    f'target="_blank" rel="noopener">{_esc(r["prev"])} → {tag}</a>'
+                    f'{date_html}</p>')
+    return f'<h3>{title or date}</h3>{items}{cmp_html}'
+
+
+def update_i18n_releases(html: str, updates: dict[str, dict[str, str]]) -> str:
+    """把 Release 内容块写进 community.html 的 PROTO_I18N（键 rel.<组>.<tag>）。
+
+    先清掉两包里陈旧的 rel.* 键（仓库版本集合随构建变化），再按语言原位写入。
+    """
+    marker = "window.PROTO_I18N = "
+    pos = html.find(marker)
+    if pos < 0:
+        raise BuildError("inject", "community.html 缺少 PROTO_I18N 字典（真相源漂移）")
+    start = html.index("{", pos + len(marker))
+    end = _scan_json_object(html, start)
+    i18n = json.loads(html[start:end + 1])
+    for lang in ("zh", "en"):
+        pack = i18n.get(lang)
+        if not isinstance(pack, dict):
+            raise BuildError("inject", f"PROTO_I18N 缺少 {lang} 字典")
+        for key in [k for k in pack if k.startswith("rel.")]:
+            del pack[key]
+        pack.update(updates[lang])
+    return html[:start] + json.dumps(i18n, ensure_ascii=False) + html[end + 1:]
 
 
 def render_release_rows(groups: list[dict] | None) -> tuple[str, int]:
@@ -1222,6 +1287,8 @@ def render_release_rows(groups: list[dict] | None) -> tuple[str, int]:
     """
     rows: list[str] = []
     if groups is None:
+        RELEASE_I18N_UPDATES.clear()
+        RELEASE_I18N_UPDATES.update({"zh": {}, "en": {}})
         for _key, slug, _label in GH_RELEASE_REPOS:
             page = _esc(f"https://github.com/{slug}/releases")
             rows.append(
@@ -1232,6 +1299,7 @@ def render_release_rows(groups: list[dict] | None) -> tuple[str, int]:
         return "\n".join("        " + r for r in rows), len(rows)
     out: list[str] = []
     n = 0
+    i18n_updates: dict[str, dict[str, str]] = {"zh": {}, "en": {}}
     for g in groups:
         out.append('        <div class="relgroup">')
         out.append(f'          <div class="relgrouplbl" data-i18n="road.{g["key"]}.label">'
@@ -1240,22 +1308,20 @@ def render_release_rows(groups: list[dict] | None) -> tuple[str, int]:
             n += 1
             tag, date = _esc(r["tag"]), _esc(r["date"])
             url = _esc(r["url"])
-            # 标题 = Release 正文首行定位；没有正文时退化为日期（日期不再重复出现）
-            title = _rel_inline(r["title"]) if r.get("title") else ""
-            items = "".join(f'<p class="rel-item">{_rel_inline(it)}</p>'
-                            for it in r.get("items", []))
-            cmp_html = ""
-            if r["compare"]:
-                date_html = f'<span class="rel-date"> · {date}</span>' if title else ""
-                cmp_html = ('<p class="rel-meta"><span data-i18n="road.compare">变更</span>'
-                            f'<a class="cmp" href="{_esc(r["compare"])}" '
-                            f'target="_blank" rel="noopener">{_esc(r["prev"])} → {tag}</a>'
-                            f'{date_html}</p>')
+            key = f'rel.{g["key"]}.{r["tag"]}'
+            # 两种语言各生成一份内容块：zh 写进标记，en 进 i18n 字典，随界面语言切换；
+            # 英文段缺失（旧说明只有中文）时英文界面回落中文内容
+            zh_html = _release_body_html(r, "zh")
+            en_html = _release_body_html(r, "en") if r["en"]["title"] or r["en"]["items"] else zh_html
+            for lang, html in (("zh", zh_html), ("en", en_html)):
+                i18n_updates[lang][key] = html
             out.append(
                 f'          <div class="roadrow"><span class="ver">'
                 f'<a href="{url}" target="_blank" rel="noopener">{tag}</a></span>'
-                f'<div><h3>{title or date}</h3>{items}{cmp_html}</div></div>')
+                f'<div data-i18n-html="{key}">{zh_html}</div></div>')
         out.append("        </div>")
+    RELEASE_I18N_UPDATES.clear()
+    RELEASE_I18N_UPDATES.update(i18n_updates)
     return "\n".join(out), n
 
 
@@ -1280,7 +1346,8 @@ def inject_releases(html: str) -> str:
               file=sys.stderr)
     body, n_rows = render_release_rows(groups)
     head = html[:start] + _RELEASE_LIST_MARKER.replace(">", f' data-release-rows="{n_rows}">', 1)
-    return head + "\n" + body + "\n      " + html[close:]
+    out = head + "\n" + body + "\n      " + html[close:]
+    return update_i18n_releases(out, RELEASE_I18N_UPDATES)
 
 
 # ============================================================ 6. verify + smoke

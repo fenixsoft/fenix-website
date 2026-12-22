@@ -414,7 +414,8 @@ p,li,dd,dt,td,th,h1,h2,h3,h4,h5{letter-spacing:0}
 .doccard .dl:hover{color:var(--color-blue);border-color:var(--color-blue)}
 .doccard .dl svg{width:13px;height:13px}
 /* 学习路径卡链接：箭头在文字前、同一行（全局 img,svg{display:block} 会让行内 svg 独占一行） */
-.cell .dl{display:inline-flex;align-items:center;gap:.4rem}
+.cell .dl{display:inline-flex;align-items:center;gap:.35rem;margin-top:.75rem;padding:0;border-bottom:none;font-family:var(--font-mono);font-size:.6875rem;font-weight:400;letter-spacing:.06em;color:var(--color-blue);transition:opacity .18s var(--ease)}
+.cell .dl:hover{opacity:.72}
 .cell .dl svg{width:13px;height:13px;flex:none}
 .grouplbl{font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--color-blue);font-size:.6875rem;margin:clamp(2.2rem,4vw,3.2rem) 0 1rem}
 .grouplbl:first-child{margin-top:0}
