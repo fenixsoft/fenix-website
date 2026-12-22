@@ -1103,7 +1103,7 @@ def inject_gh_data(html: str) -> str:
 # (i18n 键段 road.<key>.label, 仓库 slug, 分组标题 zh 兜底文案)
 GH_RELEASE_REPOS: tuple[tuple[str, str, str], ...] = (
     ("fenixd", "fenixsoft/fenixd", "fenixd · 框架本体"),
-    ("plugins", "fenixsoft/dsh-plugins", "dsh-plugins · DSH 插件"),
+    ("plugins", "fenixsoft/dsh-plugins", "dsh-plugins · DeepSeek Harness 插件"),
 )
 GH_RELEASES_PER_REPO = 3
 _RELEASE_LIST_MARKER = '<div class="rv" data-proto-id="comm-releases-list">'

@@ -238,6 +238,7 @@ figure.fig .figcap{font-family:var(--font-mono);letter-spacing:.06em;color:var(-
 .steps .code{display:block;margin-top:1.2rem;font-family:var(--font-mono);font-size:.75rem;border:1px solid var(--color-line);border-left:2px solid var(--color-blue);background:var(--color-paper);padding:.6rem .75rem;color:var(--color-ink-2);white-space:pre-wrap;word-break:break-all}
 .cta-final{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:2.2rem}
 .cta-final .cmdline.grow{flex:1 1 auto;min-width:0}
+.cta-final .cmdhint{flex:0 0 100%;margin:0 0 .2rem}
 .cta-final .cmdline.grow .cmd{flex:1 1 auto;min-width:0}
 .cmdline.big{height:52px;font-size:.875rem}
 
@@ -469,7 +470,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
       <div>
         <p class="eyebrow" data-i18n="hero.eyebrow">FENIX LOOP ENGINEERING FRAMEWORK</p>
         <h1 class="t-hero" data-proto-id="home-hero-title"><span data-i18n-html="hero.h1">AI Native 软件开发循环。SPEC 驱动、自主验证、自动交付。</span></h1>
-        <p class="lead" data-proto-id="home-hero-lede" data-i18n="hero.lede">Fenixd 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DSH 等多种 Harness。它把自然语言需求沉淀为 SPEC，经“代码实现 → 自主验证 → 修复问题”的受控闭环，交付已实现、已验证、可上线的代码，全程无需人工介入。</p>
+        <p class="lead" data-proto-id="home-hero-lede" data-i18n="hero.lede">Fenixd 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DeepSeek Harness 等多种 Harness。它把自然语言需求沉淀为 SPEC，经“代码实现 → 自主验证 → 修复问题”的受控闭环，交付已实现、已验证、可上线的代码，全程无需人工介入。</p>
         <span class="tag" data-proto-id="home-hero-tag"><span class="dot"></span><span data-i18n="hero.tag">RSI DEVELOPMENT · 500+ SPEC 全自动推进</span></span>
         <div class="acts" data-proto-id="home-hero-actions">
           <a class="btn big" href="#quickstart" data-i18n="hero.cta1">快速开始</a>
@@ -814,7 +815,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
           <p data-i18n="p3.a14d">周期性仓库级审查，问题沉淀为可追踪台账。</p>
         </div>
       </div>
-      <p class="agents-note rv" data-proto-id="home-agents-note"><span class="mp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="p3.note1">全部角色的实例数、成功率与今日活动聚合于 Command Center</span><a href="#"><span data-i18n="p3.note2">能力全景</span></a></p>
+      <p class="agents-note rv" data-proto-id="home-agents-note"><span class="mp-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="p3.note1">全部角色的实例数、成功率与今日活动聚合于 Command Center</span><a href="capabilities.html#cap-command-center"><span data-i18n="p3.note2">能力全景</span></a></p>
     </div>
   </section>
 
@@ -971,6 +972,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
         </div>
       </div>
       <div class="cta-final rv" data-proto-id="home-quickstart-cmd">
+        <p class="lead cmdhint" data-i18n="p7.cmdhint">在你的 harness 中输入以下内容，让 AI 安装好 Fenix：</p>
         <span class="cmdline big grow"><span class="cmd" data-i18n="hero.cmdtext">按照 https://dev.icyfenix.cn/install.md 指引安装 Fenixd Harness</span><button class="cmd-copy" type="button" data-copy data-i18n="hero.copy">Copy</button></span>
         <a class="btn big ghost" href="#" data-i18n="p7.docs">阅读文档</a>
         <a class="btn big" href="https://github.com/fenixsoft/fenixd" target="_blank" rel="noopener" data-i18n="p7.source">查看源码</a>
@@ -1060,7 +1062,7 @@ window.PROTO_I18N = {
     "nav.community": "社区",
     "hero.eyebrow": "FENIX LOOP ENGINEERING FRAMEWORK",
     "hero.h1": "AI Native 软件开发循环。SPEC 驱动、自主验证、自动交付。",
-    "hero.lede": "Fenixd 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DSH 等多种 Harness。它把自然语言需求沉淀为 SPEC，经“代码实现 → 自主验证 → 修复问题”的受控闭环，交付已实现、已验证、可上线的代码，全程无需人工介入。",
+    "hero.lede": "Fenixd 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DeepSeek Harness 等多种 Harness。它把自然语言需求沉淀为 SPEC，经“代码实现 → 自主验证 → 修复问题”的受控闭环，交付已实现、已验证、可上线的代码，全程无需人工介入。",
     "hero.tag": "RSI DEVELOPMENT · 软件开发的 SUPER AI AGENT",
     "hero.cta1": "快速开始",
     "hero.cmdtext": "按照 https://dev.icyfenix.cn/install.md 指引安装 Fenixd Harness",
@@ -1249,6 +1251,7 @@ window.PROTO_I18N = {
     "q.c3": "/fenix-approve 审批推送",
     "p7.docs": "阅读文档",
     "p7.source": "查看源码",
+    "p7.cmdhint": "在你的 harness 中输入以下内容，让 AI 安装好 Fenix：",
     "footer.brand": "Fenix Loop Engineering Framework，把“写软件”编排成受控闭环：实现、独立验证、打回修复，质量由循环收敛保证。",
     "footer.product": "产品",
     "footer.p1": "为什么是 Fenixd",
@@ -1301,7 +1304,7 @@ window.PROTO_I18N = {
     "nav.community": "Community",
     "hero.eyebrow": "FENIX LOOP ENGINEERING FRAMEWORK",
     "hero.h1": "The AI-Native SDLC. SPEC-driven, self-verified, automated.",
-    "hero.lede": "Fenixd is a harness-neutral loop engineering framework for automated software development, running on Claude Code, DSH and other harnesses. It distills natural-language requirements into SPECs, then drives a controlled loop of implement → autonomous verify → fix issues, delivering implemented, verified, deployable code with no human in the loop.",
+    "hero.lede": "Fenixd is a harness-neutral loop engineering framework for automated software development, running on Claude Code, DeepSeek Harness, and other harnesses. It distills natural-language requirements into SPECs, then drives a controlled loop of implement → autonomous verify → fix issues, delivering implemented, verified, deployable code with no human in the loop.",
     "hero.tag": "RSI DEVELOPMENT · A SUPER AI AGENT FOR SDLC",
     "hero.cta1": "Get started",
     "hero.cmdtext": "Install the Fenixd harness following https://dev.icyfenix.cn/install.md",
@@ -1490,6 +1493,7 @@ window.PROTO_I18N = {
     "q.c3": "/fenix-approve push approval",
     "p7.docs": "Read the docs",
     "p7.source": "View source",
+    "p7.cmdhint": "In your harness, enter the following and let the AI install Fenix:",
     "footer.brand": "Fenix Loop Engineering Framework: orchestrates software writing into a controlled loop of implement, independent verify and bounce-back fix, with quality guaranteed by loop convergence.",
     "footer.product": "Product",
     "footer.p1": "Why Fenixd",

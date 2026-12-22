@@ -431,6 +431,16 @@ p,li,dd,dt,td,th,h1,h2,h3,h4,h5{letter-spacing:0}
 .cell.wide:hover .wideimg img{transform:scale(1.02)}
 .cell.wide .wideimg{min-width:0;position:relative;z-index:1}
 .cell.wide .widetext{min-width:0;position:relative;z-index:1}
+.cell .dl{display:inline-flex;align-items:center;gap:.35rem;margin-top:.75rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;color:var(--color-blue);transition:opacity .18s var(--ease)}
+.cell .dl:hover{opacity:.72}
+.cell.wide.stations{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.stationgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;min-width:0;position:relative;z-index:1}
+.stationgrid figure{margin:0;min-width:0}
+.stationgrid img{width:100%;height:clamp(5.5rem,8.5vw,8rem);object-fit:cover;object-position:50% 30%;border:1px solid var(--color-line);cursor:zoom-in;display:block;transition:transform .6s var(--ease)}
+.stationgrid figure:hover img{transform:scale(1.02)}
+.stationgrid figcaption{font-family:var(--font-mono);font-size:.625rem;letter-spacing:.06em;text-transform:uppercase;color:var(--color-muted-ink-2);margin-top:.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1080px){.stationgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cell.wide.stations{grid-template-columns:minmax(0,1fr)}}
 .statediagram{border:1px solid var(--color-line);background:#fff;padding:1rem 1rem .6rem}
 .statediagram svg{width:100%;height:auto;display:block}
 .dl svg{width:13px;height:13px;flex:none}
@@ -559,6 +569,10 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
         <p class="eyebrow" data-i18n="hero.eyebrow">CAPABILITIES</p>
         <h1 class="t-hero" data-proto-id="cap-hero-title" data-i18n="hero.h1">能力全景</h1>
         <p class="lead" data-i18n="hero.lede">从一句自然语言的需求到可上线生产产品的全程。</p>
+        <div class="acts">
+          <a class="btn big" href="index.html#quickstart" data-i18n="cta.b1">快速开始</a>
+          <a class="btn big ghost" href="docs.html" data-i18n="cta.b2">阅读文档</a>
+        </div>
       </div>
       <div <div <div <div class="capdiag rv" data-proto-id="cap-hero-matrix">
         <svg viewBox="0 0 560 430" role="img" aria-label="能力象限环：四组能力首尾相接构成一个受控循环">
@@ -572,8 +586,8 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
               <rect x="24" y="274" width="228" height="112"></rect>
             </g>
             <g font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing=".8" fill="#0F35E0">
-              <text x="40" y="68">04</text><text x="324" y="68">04</text>
-              <text x="324" y="298">05</text><text x="40" y="298">04</text>
+              <text x="40" y="68">03</text><text x="324" y="68">04</text>
+              <text x="324" y="298">04</text><text x="40" y="298">04</text>
             </g>
             <g font-family="Archivo, sans-serif" font-size="14" font-weight="600" fill="#000">
               <text x="40" y="94" data-i18n="grp.1.t">需求与治理</text>
@@ -600,7 +614,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
               <path d="M138 154 l-4 8 h8 z"></path>
             </g>
             <g font-family="Archivo, sans-serif" font-size="14" font-weight="600" fill="#000" text-anchor="middle">
-              <text x="280" y="204">13</text>
+              <text x="280" y="204">15</text>
             </g>
             <g font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing=".8" fill="#7C8797" text-anchor="middle">
               <text x="280" y="222" data-i18n="cap.c1">项能力</text>
@@ -625,9 +639,9 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
     <div class="wrap">
       <p class="snapshot" data-i18n="hero.lede">从一句自然语言的需求到可上线生产产品的全程</p>
       <ul>
-        <li><span class="num">04</span><span class="cap" data-i18n="hv.1.t">需求与治理</span><span class="sub" data-i18n="grp.1.d">把话说清楚，把口子守住</span></li>
+        <li><span class="num">03</span><span class="cap" data-i18n="hv.1.t">需求与治理</span><span class="sub" data-i18n="grp.1.d">把话说清楚，把口子守住</span></li>
         <li><span class="num">04</span><span class="cap" data-i18n="hv.2.t">实现与验证</span><span class="sub" data-i18n="grp.2.d">干活的是 Agent，验收的是证据</span></li>
-        <li><span class="num">05</span><span class="cap" data-i18n="hv.3.t">调度与运维</span><span class="sub" data-i18n="grp.3.d">看不见的手，看得见的兜底</span></li>
+        <li><span class="num">04</span><span class="cap" data-i18n="hv.3.t">调度与运维</span><span class="sub" data-i18n="grp.3.d">看不见的手，看得见的兜底</span></li>
         <li><span class="num">04</span><span class="cap" data-i18n="hv.4.t">观测与协作</span><span class="sub" data-i18n="grp.4.d">全过程可视，全状态可查</span></li>
       </ul>
     </div>
@@ -647,6 +661,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
             <div class="k"><span data-i18n="c1.tag">-</span><span class="kn">01</span></div>
             <h3 data-i18n="c1.t">-</h3>
             <p data-i18n="c1.d">-</p>
+            <a class="dl" href="help/31-build-from-a-conversation.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c1.link">读：对话转需求</span></a>
           </div>
           <div class="wideimg"><img src="assets/dash-spec-detail.png" alt="Dashboard 截图" loading="lazy" data-lb="cap.w1c"></div>
         </div></div>
@@ -655,12 +670,14 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
           <div class="k"><span data-i18n="c2.tag">-</span><span class="kn">02</span></div>
           <h3 data-i18n="c2.t">-</h3>
           <p data-i18n="c2.d">-</p>
+          <a class="dl" href="help/07-governance-safeguards.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c2.link">读：治理与保障</span></a>
         </div>
         <div class="cell">
           <span class="deco" data-deco="dots"></span>
           <div class="k"><span data-i18n="c3.tag">-</span><span class="kn">03</span></div>
           <h3 data-i18n="c3.t">-</h3>
           <p data-i18n="c3.d">-</p>
+          <a class="dl" href="help/03-lifecycle.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c3.link">读：生命周期与状态机</span></a>
         </div></div>
     </div>
   </section>
@@ -678,6 +695,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
             <div class="k"><span data-i18n="c5.tag">-</span><span class="kn">05</span></div>
             <h3 data-i18n="c5.t">-</h3>
             <p data-i18n="c5.d">-</p>
+            <a class="dl" href="help/05-verification.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c5.link">读：验证体系</span></a>
           </div>
           <div class="wideimg"><img src="assets/dash-project-specs.png" alt="Dashboard 截图" loading="lazy" data-lb="cap.w5c"></div>
         </div></div>
@@ -686,12 +704,29 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
           <div class="k"><span data-i18n="c4.tag">-</span><span class="kn">04</span></div>
           <h3 data-i18n="c4.t">-</h3>
           <p data-i18n="c4.d">-</p>
+          <a class="dl" href="help/25-meet-the-agents.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c4.link">读：Agent 角色一览</span></a>
         </div>
         <div class="cell">
           <span class="deco" data-deco="grid"></span>
           <div class="k"><span data-i18n="c6.tag">-</span><span class="kn">06</span></div>
           <h3 data-i18n="c6.t">-</h3>
           <p data-i18n="c6.d">-</p>
+          <a class="dl" href="help/05-verification.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c6.link">读：验证体系</span></a>
+        </div></div>
+      <div class="grid-cells rv grid-1" data-proto-id="cap-g2-workstations"><div class="cell wide stations">
+          <span class="deco" data-deco="dots"></span>
+          <div class="widetext">
+            <div class="k"><span data-i18n="c15.tag">workstation</span><span class="kn">15</span></div>
+            <h3 data-i18n="c15.t">测试工位</h3>
+            <p data-i18n="c15.d">四种形态的真实工位接入集成验证车道：Windows 桌面、Windows SSH、Linux SSH、Android——场景在真机执行，桌面实况与终端回传到 Dashboard 时间线。</p>
+            <a class="dl" href="help/21-playgroup-workstation.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c15.link">读：测试工位</span></a>
+          </div>
+          <div class="stationgrid">
+            <figure><img src="help/images/21-live-windows-desktop.png" alt="Windows 11 桌面上由 run-visible 启动的 PowerShell 窗口实况" loading="lazy" data-lb="cap.w15c1"><figcaption data-i18n="c15.f1">Windows 桌面上启动的 PowerShell 窗口实况</figcaption></figure>
+            <figure><img src="help/images/21-live-terminal-windows-ssh.png" alt="Windows SSH 形态的终端实况：PowerShell 命令与输出" loading="lazy" data-lb="cap.w15c2"><figcaption data-i18n="c15.f2">Windows SSH 终端的 PowerShell 命令与输出实况</figcaption></figure>
+            <figure><img src="help/images/21-live-terminal-linux-ssh.png" alt="Linux SSH 形态的终端实况：bash 命令与输出" loading="lazy" data-lb="cap.w15c3"><figcaption data-i18n="c15.f3">Linux SSH 终端的 bash 命令与输出实况</figcaption></figure>
+            <figure><img src="help/images/21-live-android.png" alt="Android 形态的画面实况：设备上的 Settings 应用" loading="lazy" data-lb="cap.w15c4"><figcaption data-i18n="c15.f4">Android 设备上 Settings 应用的画面实况</figcaption></figure>
+          </div>
         </div></div>
     </div>
   </section>
@@ -704,12 +739,13 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
         <div class="lbl"><span>03 · </span><span data-i18n="grp.3.t">-</span></div>
         <div><h2 class="stmt" data-i18n="grp.3.d">-</h2></div>
       </div>
-      <div class="grid-cells rv grid-1" data-proto-id="cap-g3-c7-wide"><div class="cell wide">
+      <div class="grid-cells rv grid-1" data-proto-id="cap-g3-c7-wide" id="cap-command-center"><div class="cell wide">
           <span class="deco" data-deco="rings"></span>
           <div class="widetext">
             <div class="k"><span data-i18n="c7.tag">-</span><span class="kn">07</span></div>
             <h3 data-i18n="c7.t">-</h3>
             <p data-i18n="c7.d">-</p>
+            <a class="dl" href="help/07-governance-safeguards.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c7.link">读：治理与保障</span></a>
           </div>
           <div class="wideimg"><img src="assets/dash-command.png" alt="Dashboard 截图" loading="lazy" data-lb="cap.w7c"></div>
         </div></div>
@@ -719,6 +755,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
             <div class="k"><span data-i18n="c9.tag">-</span><span class="kn">09</span></div>
             <h3 data-i18n="c9.t">-</h3>
             <p data-i18n="c9.d">-</p>
+            <a class="dl" href="help/12-faq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c9.link">读：故障排查</span></a>
           </div>
           <div class="wideimg"><img src="assets/dash-activities.png" alt="Dashboard 截图" loading="lazy" data-lb="cap.w9c"></div>
         </div></div>
@@ -727,12 +764,14 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
           <div class="k"><span data-i18n="c8.tag">-</span><span class="kn">08</span></div>
           <h3 data-i18n="c8.t">-</h3>
           <p data-i18n="c8.d">-</p>
+          <a class="dl" href="help/07-governance-safeguards.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c8.link">读：治理与保障</span></a>
         </div>
         <div class="cell">
           <span class="deco" data-deco="rings"></span>
           <div class="k"><span data-i18n="c10.tag">-</span><span class="kn">10</span></div>
           <h3 data-i18n="c10.t">-</h3>
           <p data-i18n="c10.d">-</p>
+          <a class="dl" href="help/09-config.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c10.link">读：配置参考</span></a>
         </div></div>
     </div>
   </section>
@@ -750,6 +789,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
             <div class="k"><span data-i18n="c11.tag">-</span><span class="kn">11</span></div>
             <h3 data-i18n="c11.t">-</h3>
             <p data-i18n="c11.d">-</p>
+            <a class="dl" href="help/08-dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c11.link">读：Dashboard 操作手册</span></a>
           </div>
           <div class="wideimg"><img src="assets/dash-overview.png" alt="Dashboard 截图" loading="lazy" data-lb="cap.w11c"></div>
         </div></div>
@@ -759,6 +799,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
             <div class="k"><span data-i18n="c14.tag">-</span><span class="kn">14</span></div>
             <h3 data-i18n="c14.t">-</h3>
             <p data-i18n="c14.d">-</p>
+            <a class="dl" href="help/14-knowledge-atlas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c14.link">读：知识真相源</span></a>
           </div>
           <div class="wideimg"><img src="assets/dash-knowledge.png" alt="Dashboard 截图" loading="lazy" data-lb="cap.w14c"></div>
         </div></div>
@@ -767,12 +808,14 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
           <div class="k"><span data-i18n="c12.tag">-</span><span class="kn">12</span></div>
           <h3 data-i18n="c12.t">-</h3>
           <p data-i18n="c12.d">-</p>
+          <a class="dl" href="help/11-logs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c12.link">读：日志体系</span></a>
         </div>
         <div class="cell">
           <span class="deco" data-deco="hex"></span>
           <div class="k"><span data-i18n="c13.tag">-</span><span class="kn">13</span></div>
           <h3 data-i18n="c13.t">-</h3>
           <p data-i18n="c13.d">-</p>
+          <a class="dl" href="help/04-cli.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="c13.link">读：CLI 操作手册</span></a>
         </div></div>
     </div>
   </section>
@@ -985,7 +1028,7 @@ window.PROTO_I18N = {
     "hv.2.t": "实现与验证",
     "hv.3.t": "调度与运维",
     "hv.4.t": "观测与协作",
-    "hero.lede": "Fenix Harness 提供的能力覆盖从自然语言的一句需求到可上线生产产品的全程。按“需求 / 交付 / 运维 / 观测”四组展开，共 13 类能力。",
+    "hero.lede": "Fenix Harness 提供的能力覆盖从自然语言的一句需求到可上线生产产品的全程。按“需求 / 交付 / 运维 / 观测”四组展开，共 15 类能力。",
     "grp.1.t": "需求与治理",
     "grp.1.d": "澄清意图，把控需求质量",
     "grp.2.t": "实现与验证",
@@ -1004,7 +1047,35 @@ window.PROTO_I18N = {
     "shot.c7": "Command Center, Agent 实例、成功率与今日活动",
     "shot.c9": "Ops 处置链, 升级水位与告警记录",
     "shot.c11": "跨项目总览, SPEC 总量、任务进度与 Token",
+    "cta.b1": "快速开始",
+    "cta.b2": "阅读文档",
     "c1.t": "SPEC 生成器",
+    "c1.link": "读：对话转需求",
+    "c2.link": "读：治理与保障",
+    "c3.link": "读：生命周期与状态机",
+    "c4.link": "读：Agent 角色一览",
+    "c5.link": "读：验证体系",
+    "c6.link": "读：验证体系",
+    "c7.link": "读：治理与保障",
+    "c8.link": "读：治理与保障",
+    "c9.link": "读：故障排查",
+    "c10.link": "读：配置参考",
+    "c11.link": "读：Dashboard 操作手册",
+    "c12.link": "读：日志体系",
+    "c13.link": "读：CLI 操作手册",
+    "c14.link": "读：知识真相源",
+    "c15.tag": "workstation",
+    "c15.t": "测试工位",
+    "c15.d": "四种形态的真实工位接入集成验证车道：Windows 桌面、Windows SSH、Linux SSH、Android——场景在真机执行，桌面实况与终端回传到 Dashboard 时间线，验证不再只跑在 CI 的无头容器里。",
+    "c15.link": "读：测试工位",
+    "c15.f1": "Windows 桌面",
+    "c15.f2": "Windows SSH",
+    "c15.f3": "Linux SSH",
+    "c15.f4": "Android",
+    "cap.w15c1": "测试工位 · Windows 桌面形态：run-visible 启动的 PowerShell 窗口桌面实况",
+    "cap.w15c2": "测试工位 · Windows SSH 形态：PowerShell 终端实况，含系统版本、进程与磁盘用量",
+    "cap.w15c3": "测试工位 · Linux SSH 形态：bash 终端实况，含发行版、内核、Python 与 git 版本",
+    "cap.w15c4": "测试工位 · Android 形态：设备 Settings 应用画面实况",
     "c1.tag": "/fenix-new",
     "c1.d": "一句话需求进来，需求 Agent 负责澄清、复杂度评估与时机确认，产出完整 SPEC，提案、设计、需求规格、任务清单四件套，全部落盘可审查。任务清单逐条带验收口径，实现进度以任务完成度量化呈现（截图中 22/22）；执行模式按复杂度建议 fast-track 或 full。SPEC 是后续一切环节的契约锚点：人审的是它，机器执行的也是它。",
     "c2.t": "方案评审门禁",
@@ -1021,7 +1092,7 @@ window.PROTO_I18N = {
     "c5.d": "规划器按 SPEC 生成验收场景，零 LLM 引擎逐条执行：web 用 Playwright 驱动真实浏览器、api 发真实 HTTP 请求断言、cli 校验进程输出与退出码。验证结果以计数呈现（截图中 Verify 15/15），连同耗时一并落在 SPEC 列表与详情里，机械正确性不靠模型自觉，靠断言跑出来。",
     "c6.t": "裁决器",
     "c6.tag": "adjudicator",
-    "c6.d": "验证引擎只产出数据，裁决器给出带证据的 verdict：通过、打回或升级。裁决绝不信任实现 Agent 的自我汇报，“说我做完了”不算数，断言通过才算数。缺陷带着证据进入打回修复循环，而不是消失在聊天记录里。",
+    "c6.d": "验证引擎只产出数据，裁决器给出带证据的裁决：通过、打回或升级。裁决绝不信任实现 Agent 的自我汇报，“说我做完了”不算数，断言通过才算数。缺陷带着证据进入打回修复循环，而不是消失在聊天记录里。",
     "c7.t": "PM 引擎",
     "c7.tag": "scheduler",
     "c7.d": "PM 引擎按优先级、依赖与并发上限调度全项目 SPEC：预算闸门控制单 SPEC 成本，失败退避与自动恢复处理运行期故障。Command Center 把 12 类 Agent 的实例数、成功率与今日活动聚合为编排视图（截图），调度决策有依据，资源水位可观察。",
@@ -1071,7 +1142,7 @@ window.PROTO_I18N = {
     "arch.k1d": "开机常驻、优雅重启、看门狗",
     "arch.k2": "Dashboard :8787",
     "arch.k2d": "跨项目实时可视化面板",
-    "arch.k3": "claude ↔ dsh 双通道",
+    "arch.k3": "Claude Code ↔ DeepSeek Harness 双通道",
     "arch.k3d": "执行通道可切换，SpawnSpec 进、归一化事件出",
     "arch.m.lede": "需求 Agent 立项时评估复杂度并给出明确建议；简单需求快跑，复杂改动多 Agent 分段。两者共用同一套验证门禁。",
     "mode.1.t": "fast-track · 快速路径",
@@ -1110,7 +1181,7 @@ window.PROTO_I18N = {
     "fig.hint": "滚轮缩放 · 双击 1:1 · 拖拽平移",
     "cap.w1c": "SPEC 生成器 · 任务逐条带验收口径，实现进度以任务完成度量化",
     "cap.w5c": "验证引擎 · 规划器生成场景，零 LLM 引擎逐条执行",
-    "cap.w7c": "PM 引擎 · 14 类 Agent 实例、成功率与今日活动",
+    "cap.w7c": "PM 引擎 · 16 类 Agent 实例、成功率与今日活动",
     "cap.w9c": "自愈链 · Ops 处置链、升级水位与告警记录",
     "cap.w11c": "Web Dashboard · 跨项目 SPEC 总量、任务进度与 Token",
     "cap.w14c": "知识蒸馏 · 按能力域组织的项目知识持续累积",
@@ -1118,7 +1189,7 @@ window.PROTO_I18N = {
     "lc.re2": "修复重派",
     "lc.rh": "人工恢复",
     "lc.bl": "受阻停靠",
-    "cap.c1": "项能力",
+    "cap.c1": "类能力",
     "cap.c2": "一个受控循环",
     "cap.c3": "CAPABILITIES · 全景图",
     "lc.cap": "FIG. 1 / 11 态状态机 · 非法转移直接拒绝",
@@ -1170,7 +1241,7 @@ window.PROTO_I18N = {
     "hv.2.t": "Implementation & Verification",
     "hv.3.t": "Scheduling & Operations",
     "hv.4.t": "Observability & Collaboration",
-    "hero.lede": "Fenix Harness covers the full journey from one natural-language requirement to production-ready software, in four groups: requirements / delivery / operations / observability. 13 capabilities.",
+    "hero.lede": "Fenix Harness covers the full journey from one natural-language requirement to production-ready software, in four groups: requirements / delivery / operations / observability. 15 capabilities.",
     "grp.1.t": "Requirements &amp; Governance",
     "grp.1.d": "Clarify intent, control requirement quality",
     "grp.2.t": "Delivery &amp; Verification",
@@ -1189,7 +1260,35 @@ window.PROTO_I18N = {
     "shot.c7": "Command Center, agent instances, success rate and daily activity",
     "shot.c9": "Ops disposition chain, escalations and alerts",
     "shot.c11": "Cross-project overview, SPEC totals and task progress",
+    "cta.b1": "Get Started",
+    "cta.b2": "Read the docs",
     "c1.t": "SPEC Generator",
+    "c1.link": "Read: From conversation to requirement",
+    "c2.link": "Read: Governance and safeguards",
+    "c3.link": "Read: Lifecycle and state machine",
+    "c4.link": "Read: Meet the agents",
+    "c5.link": "Read: Verification system",
+    "c6.link": "Read: Verification system",
+    "c7.link": "Read: Governance and safeguards",
+    "c8.link": "Read: Governance and safeguards",
+    "c9.link": "Read: Troubleshooting",
+    "c10.link": "Read: Configuration reference",
+    "c11.link": "Read: Dashboard handbook",
+    "c12.link": "Read: Logging",
+    "c13.link": "Read: CLI guide",
+    "c14.link": "Read: Knowledge source of truth",
+    "c15.tag": "workstation",
+    "c15.t": "Test workstations",
+    "c15.d": "Real workstations in four flavors join the integration-verification lane: Windows desktop, Windows SSH, Linux SSH, and Android. Scenarios run on real machines while desktop and terminal live views stream back to the Dashboard timeline, so verification is no longer confined to headless CI containers.",
+    "c15.link": "Read: Test workstations",
+    "c15.f1": "Windows desktop",
+    "c15.f2": "Windows SSH",
+    "c15.f3": "Linux SSH",
+    "c15.f4": "Android",
+    "cap.w15c1": "Test workstations · Windows desktop flavor: live view of a PowerShell window launched by run-visible",
+    "cap.w15c2": "Test workstations · Windows SSH flavor: live PowerShell terminal with OS version, process and disk usage",
+    "cap.w15c3": "Test workstations · Linux SSH flavor: live bash terminal with distro, kernel, Python and git versions",
+    "cap.w15c4": "Test workstations · Android flavor: live view of the Settings app on the device",
     "c1.tag": "/fenix-new",
     "c1.d": "A one-sentence need goes to the requirement agent for clarification, complexity assessment and timing, and comes out as a full SPEC, proposal, design, specs and task list, all on disk and reviewable. Each task carries acceptance criteria, and progress is quantified by task completion (22/22 in the screenshot); execution mode is recommended as fast-track or full by complexity. The SPEC is the contract anchor for everything downstream: humans review it, machines execute it.",
     "c2.t": "Design Review Gate",
@@ -1256,7 +1355,7 @@ window.PROTO_I18N = {
     "arch.k1d": "Resident at boot, graceful restart, watchdog",
     "arch.k2": "Dashboard :8787",
     "arch.k2d": "Cross-project live visualization",
-    "arch.k3": "claude ↔ dsh channels",
+    "arch.k3": "Claude Code ↔ DeepSeek Harness channels",
     "arch.k3d": "Switchable execution channel: SpawnSpec in, normalized events out",
     "arch.m.lede": "The requirement agent assesses complexity and recommends explicitly; simple needs run fast, complex changes run in segments. Both share the same verification gates.",
     "mode.1.t": "fast-track",
@@ -1295,7 +1394,7 @@ window.PROTO_I18N = {
     "fig.hint": "Scroll to zoom · double-click for 1:1 · drag to pan",
     "cap.w1c": "SPEC GENERATOR · EVERY TASK CARRIES ITS ACCEPTANCE CRITERION",
     "cap.w5c": "VERIFY ENGINE · PLANNER GENERATES, ZERO-LLM ENGINE EXECUTES",
-    "cap.w7c": "PM ENGINE · 14 AGENT ROLES, SUCCESS RATES, TODAY'S ACTIVITY",
+    "cap.w7c": "PM ENGINE · 16 AGENT ROLES, SUCCESS RATES, TODAY'S ACTIVITY",
     "cap.w9c": "SELF-HEALING · OPS DISPOSAL CHAIN AND ALERT LEDGER",
     "cap.w11c": "DASHBOARD · CROSS-PROJECT SPEC VOLUME, TASKS, TOKENS",
     "cap.w14c": "DISTILLATION · DOMAIN-ORGANIZED KNOWLEDGE COMPOUNDING",
