@@ -165,11 +165,13 @@ figure.fig .figcap{font-family:var(--font-mono);letter-spacing:.06em;color:var(-
 .cell .k .kn{color:var(--color-blue)}
 .cell h3{font-size:1.15rem;font-weight:600;letter-spacing:-.015em;margin:.9rem 0 .6rem}
 .cell p{color:var(--color-muted-ink);font-size:.9375rem}
-.cell .chip{display:inline-block;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.02em;border:1px solid var(--color-line-2);border-radius:999px;padding:.16rem .65rem;color:var(--color-ink-2);background:var(--color-paper);margin-top:.4rem;margin-right:.35rem}
-.cell .chip.hot{color:var(--color-blue);border-color:#b8c4f0;background:#eef1fb}
-.cell .chip.ok{color:#15803D;border-color:#86EFAC;background:#f2f9f4}
-.cell .chips{margin-top:.9rem}
-.cell .chips .chip{margin-top:0}
+.chip{display:inline-block;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.02em;border:1px solid var(--color-line-2);border-radius:999px;padding:.16rem .65rem;color:var(--color-ink-2);background:var(--color-paper);margin-top:.4rem;margin-right:.35rem}
+.chip.hot{color:var(--color-blue);border-color:#b8c4f0;background:#eef1fb}
+.chip.ok{color:#15803D;border-color:#86EFAC;background:#f2f9f4}
+.chips{margin-top:.9rem}
+.chips .chip{margin-top:0}
+/* 失控点导语里的六条路径胶囊（样式同机制卡「提案」胶囊 .chip.hot） */
+.pain-chips{margin-bottom:1rem}
 .cell.agent{display:flex;flex-direction:column;gap:0}
 .cell.agent .ahead{display:flex;gap:.85rem;align-items:center}
 .cell.agent .face{width:2.6rem;height:2.6rem;border:1.25px solid var(--color-ink);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--color-ink);flex:none;background:#fff}
@@ -221,7 +223,7 @@ figure.fig .figcap{font-family:var(--font-mono);letter-spacing:.06em;color:var(-
 .dark .cell .k .kn{color:var(--color-dark-blue)}
 .dark .cell h3{color:#fff}
 .dark .cell p{color:var(--color-dark-muted)}
-.dark .cell .chip{background:var(--color-dark-2);color:var(--color-dark-muted);border-color:var(--color-dark-line)}
+.dark .chip{background:var(--color-dark-2);color:var(--color-dark-muted);border-color:var(--color-dark-line)}
 .orgbg{position:absolute;z-index:0;pointer-events:none;user-select:none;opacity:.5;width:min(46%,560px);bottom:-14%;right:-8%;
   -webkit-mask-image:radial-gradient(76% 76% at 62% 42%,#000 22%,#0000006b 60%,#0000 84%);mask-image:radial-gradient(76% 76% at 62% 42%,#000 22%,#0000006b 60%,#0000 84%)}
 .orgbg.left{right:auto;left:-8%;-webkit-mask-image:radial-gradient(76% 76% at 40% 55%,#000 22%,#0000006b 60%,#0000 84%);mask-image:radial-gradient(76% 76% at 40% 55%,#000 22%,#0000006b 60%,#0000 84%)}
@@ -457,7 +459,7 @@ p,li,dd,dt,td,th,h1,h2,h3,h4,h5{letter-spacing:0}
 /* ============ CJK typography overrides (final cascade) ============ */
 /* mono 题注/标签含中文：字号提到 12px、行高 1.5、字距归零（对齐 DeepSeek 小字规格） */
 figure.fig .figcap,.hero-art .figtop,.proof .snapshot,.proof .sub,.agents-note,.grouplbl,.repstats .rk,
-.cell .k,.cell.agent .phase,.cell.agent .role,.p6 .figs .figcap,.cell .chip,.tagchip{
+.cell .k,.cell.agent .phase,.cell.agent .role,.p6 .figs .figcap,.cell .chip,.pain-chips .chip,.tagchip{
   font-size:12px;line-height:1.5;letter-spacing:0;word-spacing:0
 }
 /* 纯拉丁的 eyebrow / lbl / kn 保留 BMAD 式大写宽字距（不含中文，DeepSeek 同样对拉丁标题用负/宽字距） */
@@ -496,7 +498,7 @@ header.site{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px) 
 .capdiag svg text[data-i18n^="grp."]{font-size:13px}
 .capdiag svg text[data-i18n$=".d"]{font-size:8.2px}
 .why-art svg{width:100%;height:auto;display:block}
-.cell .chips{display:flex;flex-wrap:wrap;row-gap:8px}
+.chips{display:flex;flex-wrap:wrap;row-gap:8px}
 
 /* ---- round-1 (third revision): logo / nav / lightbox-hint ---- */
 /* 右侧图标 +25%（26px → 32.5px），与文字块垂直居中 */
@@ -564,7 +566,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
       <div>
         <p class="eyebrow" data-i18n="hero.eyebrow">WHY FENIXD</p>
         <h1 class="t-hero" data-proto-id="why-hero-title" data-i18n="hero.h1">为什么是 Fenixd</h1>
-        <p class="lead" data-i18n="hero.lede">AI 把写代码变快了十倍，也让软件的混乱积累快了十倍。</p>
+        <p class="lead" data-i18n="hero.lede">AI 将编码加速了十倍，也让软件的混乱积累快了十倍。</p>
         <div class="acts">
           <a class="btn big" href="index.html#quickstart" data-i18n="cta.b1">快速开始</a>
           <a class="btn big ghost" href="docs.html" data-i18n="cta.b2">阅读文档</a>
@@ -669,7 +671,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
         <div class="lbl" data-i18n="pain.eyebrow">THE ENTROPY LANDSCAPE</div>
         <div>
           <h2 class="stmt" data-i18n="pain.title">AI 编码的六个失控点</h2>
-          <p class="lead" data-i18n-html="pain.lede">快只是开始。当生成速度超过理解与验证的速度，失控会沿着这六条路径蔓延。<br>速度幻觉 · 代理债务 · 漂移不可见 · 验证缺位 · 知识流失 · 反馈迟滞<br><strong>Fenixd 的回答：</strong>对抗熵增靠机制，不靠自觉。SPEC 驱动锚定意图，循环验证拉回漂移，质量门禁确定性拦截，知识蒸馏让约束越用越强。</p>
+          <p class="lead" data-i18n-html="pain.lede">快只是开始。当生成速度超过理解与验证的速度，失控会沿着这六条路径蔓延。<span class="chips pain-chips"><span class="chip hot">速度幻觉</span><span class="chip hot">代理债务</span><span class="chip hot">意图漂移</span><span class="chip hot">验证缺位</span><span class="chip hot">知识流失</span><span class="chip hot">反馈迟滞</span></span><strong>Fenix Harness 的解决方案：</strong>对抗系统熵增必须依靠机制，而不是依赖更聪明的模型。SPEC 驱动锚定意图，循环验证拉回漂移，质量门禁确定性拦截，知识蒸馏让约束越用越显性。</p>
         </div>
       </div>
       <div class="grid-cells rv grid-3" data-proto-id="why-pains-grid">
@@ -719,7 +721,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
       <div class="shead rv">
         <div class="lbl" data-i18n="pillar.eyebrow">FOUR MECHANISMS</div>
         <div>
-          <h2 class="stmt" data-i18n="pillar.title">对抗熵增的四类机制</h2>
+          <h2 class="stmt" data-i18n="pillar.title">对抗系统熵增的工程机制</h2>
           <p class="lead" data-i18n="pillar.lede">熵增的修复没有单点方案。</p>
         </div>
       </div>
@@ -763,18 +765,19 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
       <div class="shead rv">
         <div class="lbl" data-i18n="map.eyebrow">THE ANSWER MAP</div>
         <div>
-          <h2 class="stmt" data-i18n="map.title">逐一化解失控点</h2>
-          <p class="lead" data-i18n="map.lede">每一个失控点都对应 Fenixd 的一项机制。</p>
+          <h2 class="stmt" data-i18n="map.title">管理好每一个项目失控点</h2>
+          <p class="lead" data-i18n="map.lede">每一个失控点都对应 Fenixd 的一项机制，机制并不是简单的提示词技巧，而是可被机器执行的严格工程约束。</p>
         </div>
       </div>
       <div class="maptable rv" data-proto-id="why-map-table">
-        <div class="maprow maphead"><div data-i18n="map.h1">失控点</div><div data-i18n="map.h2">Fenixd 的对策</div></div>
-        <div class="maprow"><div class="p" data-i18n="map.1.p">失控点</div><div class="a" data-i18n-html="map.1.d">对策</div></div>
-        <div class="maprow"><div class="p" data-i18n="map.2.p">失控点</div><div class="a" data-i18n-html="map.2.d">对策</div></div>
-        <div class="maprow"><div class="p" data-i18n="map.3.p">失控点</div><div class="a" data-i18n-html="map.3.d">对策</div></div>
-        <div class="maprow"><div class="p" data-i18n="map.4.p">失控点</div><div class="a" data-i18n-html="map.4.d">对策</div></div>
-        <div class="maprow"><div class="p" data-i18n="map.5.p">失控点</div><div class="a" data-i18n-html="map.5.d">对策</div></div>
-        <div class="maprow"><div class="p" data-i18n="map.6.p">失控点</div><div class="a" data-i18n-html="map.6.d">对策</div></div>
+        <div class="maprow maphead"><div data-i18n="map.h1">失控点</div><div data-i18n="map.h2">Fenix Harness 的解决方案</div></div>
+        <!-- 左列严格复制「AI 编码的六个失控点」卡片标题：直接引用 pain.N.t 键，单一真相源 -->
+        <div class="maprow"><div class="p" data-i18n="pain.1.t">速度幻觉之下的混乱</div><div class="a" data-i18n-html="map.1.d">对策</div></div>
+        <div class="maprow"><div class="p" data-i18n="pain.2.t">瓶颈从“编码”转移到“设计”</div><div class="a" data-i18n-html="map.2.d">对策</div></div>
+        <div class="maprow"><div class="p" data-i18n="pain.3.t">人类审查瓶颈</div><div class="a" data-i18n-html="map.3.d">对策</div></div>
+        <div class="maprow"><div class="p" data-i18n="pain.4.t">修复一个缺陷，带出几个新问题</div><div class="a" data-i18n-html="map.4.d">对策</div></div>
+        <div class="maprow"><div class="p" data-i18n="pain.5.t">代理熵，难以察觉的意图漂移</div><div class="a" data-i18n-html="map.5.d">对策</div></div>
+        <div class="maprow"><div class="p" data-i18n="pain.6.t">“用完即弃”成为软件新模式</div><div class="a" data-i18n-html="map.6.d">对策</div></div>
       </div>
     </div>
   </section>
@@ -787,7 +790,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
         <div class="lbl" data-i18n="loop.eyebrow">THE LOOP</div>
         <div>
           <h2 class="stmt" data-i18n="loop.title">一个 SPEC 的受控一生</h2>
-          <p class="lead" data-i18n="loop.lede">每一次转移都必须符合状态机的合法转移表。</p>
+          <p class="lead" data-i18n="loop.lede">每一次转移都必须符合状态机的合法转移表，“产品出现问题”被建模为正常研发路径。质量门禁使漂移不会累积，因为每一圈都会把它拉回来。</p>
         </div>
       </div>
       <div class="loopflow rv" data-proto-id="why-loop-flow">
@@ -837,7 +840,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
       <div class="shead rv">
         <div class="lbl" data-i18n="ev.eyebrow">EVIDENCE</div>
         <div>
-          <h2 class="stmt" data-i18n="ev.title">最直接的验证：它开发它自己</h2>
+          <h2 class="stmt" data-i18n="ev.title">RSI 自进化的开发框架：使用 Fenixd 持续改进 Fenixd</h2>
           <p class="lead" data-i18n="ev.lede">Fenixd 自身的演进完全由 Fenixd 驱动。</p>
         </div>
       </div>
@@ -972,7 +975,7 @@ window.PROTO_I18N = {
     "title": "为什么是 Fenixd · Fenixd",
     "hero.eyebrow": "WHY FENIXD",
     "hero.h1": "为什么是 Fenixd",
-    "hero.lede": "AI 把写代码变快了十倍，也让软件的混乱积累快了十倍。当生成速度超过人类理解与验证的速度，项目就会在表面的繁荣中失控，这就是 AI 时代的软件熵增。Fenixd 是一台对抗熵增的循环机器，让每一行交付的代码都带着证据。",
+    "hero.lede": "AI 将编码加速了十倍，也让软件的混乱积累快了十倍。当生成速度超过人类理解与验证的速度，项目就会在表面的繁荣中失控，这就是 AI 时代的软件熵增。Fenixd 是一台对抗熵增的循环机器，让每一行交付的代码都带有质量证据。",
     "whv.1.t": "SPEC 锚定意图",
     "whv.1.d": "一句话需求沉淀为可评审的契约",
     "whv.2.t": "循环拉回漂移",
@@ -997,39 +1000,33 @@ window.PROTO_I18N = {
     "story.note": "数据来源：DORA 2024 报告 · GitClear 2025（2.11 亿行变更分析）· Faros AI 2025（10,000 名开发者样本）",
     "pain.eyebrow": "THE ENTROPY LANDSCAPE",
     "pain.title": "AI 编码的六个失控点",
-    "pain.lede": "快只是开始。当生成速度超过理解与验证的速度，失控会沿着这六条路径蔓延。<br>速度幻觉 · 代理债务 · 漂移不可见 · 验证缺位 · 知识流失 · 反馈迟滞<br><strong>Fenixd 的回答：</strong>对抗熵增靠机制，不靠自觉。SPEC 驱动锚定意图，循环验证拉回漂移，质量门禁确定性拦截，知识蒸馏让约束越用越强。",
+    "pain.lede": "快只是开始。当生成速度超过理解与验证的速度，失控会沿着这六条路径蔓延。<span class=\"chips pain-chips\"><span class=\"chip hot\">速度幻觉</span><span class=\"chip hot\">代理债务</span><span class=\"chip hot\">意图漂移</span><span class=\"chip hot\">验证缺位</span><span class=\"chip hot\">知识流失</span><span class=\"chip hot\">反馈迟滞</span></span><strong>Fenix Harness 的解决方案：</strong>对抗系统熵增必须依靠机制，而不是依赖更聪明的模型。SPEC 驱动锚定意图，循环验证拉回漂移，质量门禁确定性拦截，知识蒸馏让约束越用越显性。",
     "pain.1.t": "速度幻觉之下的混乱",
     "pain.1.d": "前两周势如破竹，随后每个新功能平均破坏三个旧功能，速度断崖式下跌。熵增不是缺陷，而是成长中系统的必然属性，AI 只是把时间尺度压缩了十倍。",
-    "pain.2.t": "瓶颈从“写”转移到“懂”",
-    "pain.2.d": "代码产出快了十倍，人的理解速度没有变。代码库很快变成谁也不敢乱动的黑盒，“写它的是 AI，能解释它的也只有 AI”。",
+    "pain.2.t": "瓶颈从“编码”转移到“设计”",
+    "pain.2.d": "代码产出快了十倍，人的理解速度没有变。代码库很快变成谁也不敢乱动的黑盒，编码的是 AI，能解释它的也只有 AI。",
     "pain.3.t": "人类审查瓶颈",
     "pain.3.d": "PR 体积膨胀 154%、审查耗时上涨 91%，人工逐行审查在规模化生成面前彻底失效，资深工程师被 PR 淹没，把关形同虚设。",
-    "pain.4.t": "修一个缺陷，带出三个新问题",
+    "pain.4.t": "修复一个缺陷，带出几个新问题",
     "pain.4.d": "出 Bug 只能继续让 AI 修，修一个带出新的。有客服 Agent 系统上线后结构混乱到连开发自己都解释不清内部逻辑，陷入“AI 修 AI”的循环。",
-    "pain.5.t": "代理熵，漂移不可见",
+    "pain.5.t": "代理熵，难以察觉的意图漂移",
     "pain.5.d": "模型持续生成“局部正确”的代码，架构意图却在跨提交漂移。diff 式审查只看局部变更，功能测试通过反而掩盖系统性退化。",
-    "pain.6.t": "只写代码，重写胜过修复",
+    "pain.6.t": "“用完即弃”成为软件新模式",
     "pain.6.d": "AI 代码过于密集难以阅读，沦为“只写（write-only）”，连作者也无法完全理解；调试不如丢弃重写，意图与实现彻底脱钩。",
     "answer.strip": "<strong>Fenixd 的回答：</strong>对抗熵增靠机制，不靠自觉，SPEC 驱动锚定意图，循环验证拉回漂移，质量门禁确定性拦截，知识蒸馏让约束越用越强。",
     "pillar.eyebrow": "FOUR MECHANISMS",
-    "pillar.title": "对抗熵增的四类机制",
+    "pillar.title": "对抗系统熵增的工程机制",
     "pillar.lede": "熵增的修复没有单点方案，Fenixd 把四层手段工程化为四个相互咬合的机制。",
     "map.eyebrow": "THE ANSWER MAP",
-    "map.title": "管理住每一个项目失控点",
-    "map.lede": "每一个失控点都对应 Fenixd 的一项机制，不是提示词技巧，而是机器执行的工程约束。",
+    "map.title": "管理好每一个项目失控点",
+    "map.lede": "每一个失控点都对应 Fenixd 的一项机制，机制并不是简单的提示词技巧，而是可被机器执行的严格工程约束。",
     "map.h1": "失控点",
-    "map.h2": "Fenixd 的对策",
-    "map.1.p": "速度幻觉，先快后崩",
+    "map.h2": "Fenix Harness 的解决方案",
     "map.1.d": "<strong>SPEC 驱动锚定意图</strong>，每个 SPEC 携带明确验收标准，生成快≠交付快，交付以断言全部通过为准。",
-    "map.2.p": "瓶颈从写转移到懂",
     "map.2.d": "<strong>知识蒸馏留档</strong>，架构决策、接口契约、验收场景全部入库可检索：人读 SPEC，不必逐行读代码。",
-    "map.3.p": "审查瓶颈，人工失守",
     "map.3.d": "<strong>零 LLM 验证引擎</strong>，机械正确性交给确定性断言（web/api/cli），人只审意图与最终批准：把关从“逐行读”变为“审契约”。",
-    "map.4.p": "修一个，带三个",
     "map.4.d": "<strong>循环验证全量回归</strong>，每次修改跑全量验收断言，改坏即打回，永不进主干。",
-    "map.5.p": "代理熵，漂移不可见",
     "map.5.d": "<strong>全局状态机 + 确定性门禁</strong>，11 态生命周期让每一步漂移可见、可审计，非法转移直接拒绝。",
-    "map.6.p": "只写代码，重写胜过修复",
     "map.6.d": "<strong>SPEC 即行为文档</strong>，测试先于实现定义行为：代码可丢弃、契约长存，重写是安全的，因为行为有锚。",
     "pillar.1.t": "SPEC 驱动 · 锚定意图",
     "pillar.1.d": "在 AI 动手之前，把模糊意图沉淀为结构化 SPEC，提案、设计、需求规格与任务清单。它是全框架的通用语言：范围、接口与验收标准全部锚定在这份契约上，意图不再随对话漂移。",
@@ -1054,7 +1051,7 @@ window.PROTO_I18N = {
     "pillar.4.b2": "专家在环",
     "loop.eyebrow": "THE LOOP",
     "loop.title": "SPEC 的受控生命周期",
-    "loop.lede": "每一次转移都必须符合状态机的合法转移表，“不顺利”被建模为正常路径。漂移不会累积，因为每一圈都会把它拉回来。",
+    "loop.lede": "每一次转移都必须符合状态机的合法转移表，“产品出现问题”被建模为正常研发路径。质量门禁使漂移不会累积，因为每一圈都会把它拉回来。",
     "loop.n1.t": "需求",
     "loop.n1.d": "/fenix-new",
     "loop.n2.t": "SPEC",
@@ -1092,7 +1089,7 @@ window.PROTO_I18N = {
     "cmp.r5.a": "经验留在人脑与聊天记录",
     "cmp.r5.b": "断言与决策每次迭代蒸馏进仓库",
     "ev.eyebrow": "EVIDENCE",
-    "ev.title": "RSI 自进化的开发框架，使用 Fenixd 持续改进 Fenixd",
+    "ev.title": "RSI 自进化的开发框架：使用 Fenixd 持续改进 Fenixd",
     "ev.lede": "Fenixd 自身的演进完全由 Fenixd 驱动，本仓库 500+ 个 SPEC 全自动推进，包括功能开发、缺陷修复与文档演进。",
     "ev.1.v": "500+",
     "ev.1.k": "SPEC 全自动推进",
@@ -1163,7 +1160,7 @@ window.PROTO_I18N = {
     "title": "Why Fenixd · Fenixd",
     "hero.eyebrow": "WHY FENIXD",
     "hero.h1": "Why Fenixd",
-    "hero.lede": "AI made writing code ten times faster, and made software chaos accumulate ten times faster, too. When generation outpaces human comprehension and verification, projects spiral out of control amid apparent prosperity. That is software entropy in the AI era. Fenixd is a loop machine built to fight it, and every delivered line carries evidence.",
+    "hero.lede": "AI made coding ten times faster, and made software chaos accumulate ten times faster, too. When generation outpaces human comprehension and verification, projects spiral out of control amid apparent prosperity. That is software entropy in the AI era. Fenixd is a loop machine built to fight it, and every delivered line carries quality evidence.",
     "whv.1.t": "SPEC anchors intent",
     "whv.1.d": "One sentence becomes a reviewable contract",
     "whv.2.t": "Loops pull back drift",
@@ -1188,39 +1185,33 @@ window.PROTO_I18N = {
     "story.note": "Sources: DORA 2024 report · GitClear 2025 (211M changed lines) · Faros AI 2025 (10,000-developer sample)",
     "pain.eyebrow": "THE ENTROPY LANDSCAPE",
     "pain.title": "Six ways AI coding spins out of control",
-    "pain.lede": "Speed is just the beginning. When generation outpaces comprehension and verification, failure spreads along six paths.<br>Speed illusion · Agent debt · Invisible drift · Missing verification · Knowledge loss · Slow feedback<br><strong>Fenixd's answer:</strong> fight entropy with mechanisms, not goodwill. SPEC-driven anchoring, verification loops pulling drift back, deterministic quality gates, and knowledge distillation that makes constraints compound.",
+    "pain.lede": "Speed is just the beginning. When generation outpaces comprehension and verification, failure spreads along six paths.<span class=\"chips pain-chips\"><span class=\"chip hot\">Speed illusion</span><span class=\"chip hot\">Agent debt</span><span class=\"chip hot\">Intent drift</span><span class=\"chip hot\">Missing verification</span><span class=\"chip hot\">Knowledge loss</span><span class=\"chip hot\">Slow feedback</span></span><strong>Fenix Harness's solution:</strong> Fighting systemic entropy takes mechanisms, not smarter models. SPEC-driven anchoring of intent, verification loops pulling drift back, deterministic quality gates, and knowledge distillation that makes constraints more explicit with every use.",
     "pain.1.t": "Chaos beneath the speed illusion",
     "pain.1.d": "The first weeks feel unstoppable; then every new feature breaks three old ones on average and velocity falls off a cliff. Entropy is not a defect but a property of growing systems, AI just compressed the time scale tenfold.",
-    "pain.2.t": "The bottleneck moves from writing to understanding",
-    "pain.2.d": "Code now ships ten times faster, but human comprehension didn't speed up. The codebase quickly becomes a black box nobody dares to touch, \"AI wrote it, and only AI can explain it\".",
+    "pain.2.t": "The bottleneck moves from coding to design",
+    "pain.2.d": "Code now ships ten times faster, but human comprehension didn't speed up. The codebase quickly becomes a black box nobody dares to touch: AI wrote it, and only AI can explain it.",
     "pain.3.t": "The human review bottleneck",
     "pain.3.d": "PRs grow 154% bigger and review time rises 91%, line-by-line human review simply fails at scale. Senior engineers drown in pull requests while quality gates become a formality.",
-    "pain.4.t": "Fix one defect, surface three new ones",
+    "pain.4.t": "Fix one defect, surface several new ones",
     "pain.4.d": "When bugs appear, the only answer is \"let AI fix it\", and each fix breeds new bugs. A customer-service agent system shipped so tangled that even its own developers couldn't explain its logic.",
-    "pain.5.t": "Agentic entropy: invisible drift",
+    "pain.5.t": "Agentic entropy: undetectable intent drift",
     "pain.5.d": "The model keeps producing \"locally correct\" code while architectural intent drifts across commits. Diff-based review only sees local changes; passing feature tests mask systemic degradation.",
-    "pain.6.t": "Write-only code: rewriting beats fixing",
+    "pain.6.t": "Throwaway software becomes the new norm",
     "pain.6.d": "AI code is too dense to read, \"write-only\", even its author can't fully understand it. Debugging loses to throwaway rewrites, and intent decouples from implementation.",
     "answer.strip": "<strong>Fenixd's answer:</strong> fight entropy with mechanisms, not goodwill, SPEC-driven anchoring, verification loops pulling drift back, deterministic quality gates, and knowledge distillation that makes constraints compound.",
     "pillar.eyebrow": "FOUR MECHANISMS",
-    "pillar.title": "Four mechanisms against entropy",
+    "pillar.title": "Engineering mechanisms against systemic entropy",
     "pillar.lede": "There is no single-point fix for entropy, Fenixd engineers four layers into four interlocking mechanisms.",
     "map.eyebrow": "THE ANSWER MAP",
     "map.title": "Keep every project failure mode under control",
-    "map.lede": "Every failure path maps to a Fenixd mechanism, not prompt tricks, but machine-enforced engineering constraints.",
+    "map.lede": "Every failure point maps to a Fenixd mechanism; these are not mere prompt tricks but strict engineering constraints that a machine can execute.",
     "map.h1": "Failure path",
-    "map.h2": "Fenixd's answer",
-    "map.1.p": "The speed illusion",
+    "map.h2": "Fenix Harness's solution",
     "map.1.d": "<strong>SPEC-driven intent anchoring</strong>, every SPEC carries explicit acceptance criteria; shipping fast ≠ delivering fast, and delivery means all assertions pass.",
-    "map.2.p": "Understanding becomes the bottleneck",
     "map.2.d": "<strong>Knowledge distillation</strong>, architectural decisions, API contracts and acceptance scenarios are banked and searchable; humans read SPECs, not every line of code.",
-    "map.3.p": "Review breaks down",
     "map.3.d": "<strong>Zero-LLM verification engine</strong>, mechanical correctness goes to deterministic assertions (web/api/cli); humans review intent and give final approval. Gatekeeping shifts from reading lines to reviewing contracts.",
-    "map.4.p": "Fix one, break three",
     "map.4.d": "<strong>Full-regression verification loops</strong>, every change runs the entire assertion suite; breakage bounces back and never lands on main.",
-    "map.5.p": "Invisible agentic drift",
     "map.5.d": "<strong>Global state machine + deterministic gates</strong>, an 11-state lifecycle makes every step visible and auditable; illegal transitions are rejected outright.",
-    "map.6.p": "Write-only code",
     "map.6.d": "<strong>SPECs as behavioral documentation</strong>, tests define behavior before implementation; code is disposable, contracts persist. Rewrites are safe because behavior has an anchor.",
     "pillar.1.t": "SPEC-Driven · Anchor Intent",
     "pillar.1.d": "Before the AI writes code, vague intent distills into a structured SPEC, proposal, design, requirement specs and a task list. It is the framework's common language: scope, interfaces and acceptance criteria all anchor to this contract, so intent stops drifting with the conversation.",
@@ -1245,7 +1236,7 @@ window.PROTO_I18N = {
     "pillar.4.b2": "Experts in loop",
     "loop.eyebrow": "THE LOOP",
     "loop.title": "The controlled lifecycle of a SPEC",
-    "loop.lede": "Every transition must be legal in the state machine, \"going wrong\" is a modeled normal path. Drift never accumulates, because every lap pulls it back.",
+    "loop.lede": "Every transition must be legal in the state machine; \"the product has a problem\" is modeled as a normal development path. Quality gates keep drift from accumulating, because every lap pulls it back.",
     "loop.n1.t": "Requirement",
     "loop.n1.d": "/fenix-new",
     "loop.n2.t": "SPEC",

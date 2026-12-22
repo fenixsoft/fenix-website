@@ -293,6 +293,12 @@ def inject(html: str, agents: list[dict], source_base: str,
     html = html.replace(MODAL_HTML, "")
     html = html.replace('<!-- lightbox -->', MODAL_HTML + '\n<!-- lightbox -->', 1)
     html = html.replace('data-proto-id="home-agents-grid">', 'data-proto-id="home-agents-grid" data-agent-count="%d">' % len(agents), 1)
+    # 证据区「类 Agent 运行时角色」计数与卡片清单同源：原型写死的数字会随
+    # 清单演进漂移（曾停在 14 而卡片已是 16），带 data-agent-count-stat 标记
+    # 的 <span class="num"> 由此处按实际张数改写
+    html = re.sub(r'<span class="num" data-agent-count-stat>\d+</span>',
+                  '<span class="num" data-agent-count-stat>%d</span>' % len(agents),
+                  html, count=1)
     html = re.sub(r'<script type="application/json" id="agent-prompts">.*?</script>\n?', '', html, flags=re.S)
     html = html.replace('<script>\n/* ============ i18n ============ */',
                         data_tag + '\n<script>\n/* ============ i18n ============ */', 1)
@@ -352,11 +358,11 @@ def inject_i18n(html: str, n_agents: int | None = None) -> str:
     en_num = {16: "Sixteen", 17: "Seventeen"}.get(n_agents, str(n_agents))
     d["zh"].update({"agents.view": "查看提示词 →", "agents.close": "关闭",
                     "agents.source": "来自 fenixd 仓库 agents/ 目录",
-                    "p3.stmt": zh_num + "类命名角色，各自锚定一个阶段。",
+                    "p3.stmt": zh_num + "类命名角色，各自锚定一个 SDLC 阶段。",
                     "p3.lede": "从方案评审到知识蒸馏，各就其位。Agent 之间通过文件交接工作，而不是聊天记录；角色清单随仓库演进持续扩展。点击卡片查看该角色的系统提示词。"})
     d["en"].update({"agents.view": "View prompt →", "agents.close": "Close",
                     "agents.source": "From the fenixd repository agents/ directory",
-                    "p3.stmt": en_num + " named roles, each anchored to a phase.",
+                    "p3.stmt": en_num + " named roles, each anchored to an SDLC phase.",
                     "p3.lede": "From spec review to knowledge distillation, each in place. Agents hand work off through files, not chat history; the roster keeps growing with the repository. Click a card to read that role's system prompt."})
     # 每张卡片的 name / phase / desc 键（值来自注入到页面的 payload，保持单一数据源）
     import json as _json

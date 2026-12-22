@@ -404,6 +404,14 @@ p,li,dd,dt,td,th,h1,h2,h3,h4,h5{letter-spacing:0}
 .roadrow .ver{font-family:var(--font-mono);font-size:.75rem;color:var(--color-blue);border:1px solid var(--color-line);border-radius:var(--radius);padding:.32rem .5rem;height:fit-content;white-space:nowrap}
 .roadrow h3{font-size:1.02rem;font-weight:600}
 .roadrow p{color:var(--color-muted-ink);font-size:.875rem;margin-top:.35rem}
+/* 近期动态：按仓库分组的 GitHub Releases（构建时注入；此处的行是设计稿示意） */
+.relgroup+.relgroup{margin-top:1.4rem}
+.relgrouplbl{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted-ink);margin:0 0 .7rem}
+.roadrow .ver a{color:inherit}
+.roadrow p a{color:var(--color-blue);border-bottom:1px solid transparent;transition:border-color .18s}
+.roadrow p a:hover{border-bottom-color:var(--color-blue)}
+.roadrow .cmp{margin-left:.35rem}
+.rellinks{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.6rem}
 .docgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem)}
 .doccard{border:1px solid var(--color-line);background:#fff;padding:1.35rem 1.35rem;position:relative;overflow:hidden;min-width:0}
 .doccard .k{display:flex;gap:.5rem;align-items:center;font-family:var(--font-mono);font-size:.625rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted-ink-2)}
@@ -674,20 +682,14 @@ figure.fig .figcap{align-items:flex-end}
         </div>
       </div>
       <div class="rv" data-proto-id="comm-releases-list">
+        <!-- 设计稿示意行：构建时 build_site.inject_releases 整体替换为两仓库最近 3 个 GitHub Release
+             （版本链到 release 页 · 发布日期 · 上一版→本版对比链接）；API 不可达时为兜底行 -->
         <div class="roadrow">
-        <span class="ver" data-i18n="road.1.v">v0.9.x</span>
-        <div><h3 data-i18n="road.1.t">-</h3><p data-i18n="road.1.d">-</p></div>
+          <span class="ver"><a href="https://github.com/fenixsoft/fenixd/releases/tag/v0.2.34" target="_blank" rel="noopener">v0.2.34</a></span>
+          <div><h3>2026-12-22</h3><p><span data-i18n="road.compare">变更</span><a class="cmp" href="https://github.com/fenixsoft/fenixd/compare/v0.2.33...v0.2.34" target="_blank" rel="noopener">v0.2.33 → v0.2.34</a></p></div>
+        </div>
       </div>
-        <div class="roadrow">
-        <span class="ver" data-i18n="road.2.v">v0.9.x</span>
-        <div><h3 data-i18n="road.2.t">-</h3><p data-i18n="road.2.d">-</p></div>
-      </div>
-        <div class="roadrow">
-        <span class="ver" data-i18n="road.3.v">v0.9.x</span>
-        <div><h3 data-i18n="road.3.t">-</h3><p data-i18n="road.3.d">-</p></div>
-      </div>
-      </div>
-      <p style="margin-top:1.6rem"><a class="dl" href="https://github.com/fenixsoft/fenixd/releases" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-ink);border-bottom:1px solid var(--color-ink);padding-bottom:.2rem"><span data-i18n="road.link">查看完整更新日志</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
+      <p class="rellinks"><a class="dl" href="https://github.com/fenixsoft/fenixd/releases" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-ink);border-bottom:1px solid var(--color-ink);padding-bottom:.2rem"><span data-i18n="road.link">fenixd 完整更新日志</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a><a class="dl" href="https://github.com/fenixsoft/dsh-plugins/releases" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-ink);border-bottom:1px solid var(--color-ink);padding-bottom:.2rem"><span data-i18n="road.link2">dsh-plugins 完整更新日志</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
     </div>
   </section>
 
@@ -867,16 +869,12 @@ window.PROTO_I18N = {
     "side.4.d": "中文用户群，入口见 README",
     "road.eyebrow": "RELEASE NOTES",
     "road.title": "近期动态",
-    "road.1.v": "v0.9.x",
-    "road.1.t": "打回修复循环收敛率提升",
-    "road.1.d": "预算熔断阈值分级细化，回归率显著下降",
-    "road.2.v": "v0.8.x",
-    "road.2.t": "验证引擎多形态扩展",
-    "road.2.d": "web / api / cli 三形态场景 runner，Playwright 截图对比入列",
-    "road.3.v": "v0.7.x",
-    "road.3.t": "知识真相源上线",
-    "road.3.d": "spec/knowledge/ 能力域目录 + 回填体检车道",
-    "road.link": "查看完整更新日志",
+    "road.fenixd.label": "fenixd · 框架本体",
+    "road.plugins.label": "dsh-plugins · DSH 插件",
+    "road.compare": "变更",
+    "road.unavailable": "构建时无法获取 GitHub Releases，请直接在 GitHub 查看",
+    "road.link": "fenixd 完整更新日志",
+    "road.link2": "dsh-plugins 完整更新日志",
     "ct.eyebrow": "CONTRIBUTE",
     "ct.title": "参与贡献",
     "ct.lede": "从一句话 issue 到核心模块 PR，每个层级的参与都被欢迎，毕竟，这个项目最擅长把一句话变成完整交付。",
@@ -971,16 +969,12 @@ window.PROTO_I18N = {
     "side.4.d": "Chinese user group; entry in README",
     "road.eyebrow": "RELEASE NOTES",
     "road.title": "Recent updates",
-    "road.1.v": "v0.9.x",
-    "road.1.t": "Bounce-back loop converges better",
-    "road.1.d": "Tiered budget-breaker thresholds; regression rate down sharply",
-    "road.2.v": "v0.8.x",
-    "road.2.t": "Verification engine multi-modal",
-    "road.2.d": "web / api / cli scenario runners; Playwright screenshot diffing",
-    "road.3.v": "v0.7.x",
-    "road.3.t": "Knowledge atlas lands",
-    "road.3.d": "spec/knowledge/ domain index + backfill lanes",
-    "road.link": "Full changelog",
+    "road.fenixd.label": "fenixd · the framework",
+    "road.plugins.label": "dsh-plugins · DSH plugins",
+    "road.compare": "Changes",
+    "road.unavailable": "GitHub Releases were unavailable at build time; see them on GitHub",
+    "road.link": "Full fenixd changelog",
+    "road.link2": "Full dsh-plugins changelog",
     "ct.eyebrow": "CONTRIBUTE",
     "ct.title": "Get involved",
     "ct.lede": "From a one-line issue to a core-module PR, every level of participation is welcome, after all, turning one sentence into a full delivery is what this project does best.",

@@ -413,6 +413,9 @@ p,li,dd,dt,td,th,h1,h2,h3,h4,h5{letter-spacing:0}
 .doccard .dl{display:inline-flex;align-items:center;gap:.4rem;margin-top:.95rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-ink);border-bottom:1px solid var(--color-ink);padding-bottom:.2rem;transition:color .18s,border-color .18s}
 .doccard .dl:hover{color:var(--color-blue);border-color:var(--color-blue)}
 .doccard .dl svg{width:13px;height:13px}
+/* 学习路径卡链接：箭头在文字前、同一行（全局 img,svg{display:block} 会让行内 svg 独占一行） */
+.cell .dl{display:inline-flex;align-items:center;gap:.4rem}
+.cell .dl svg{width:13px;height:13px;flex:none}
 .grouplbl{font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--color-blue);font-size:.6875rem;margin:clamp(2.2rem,4vw,3.2rem) 0 1rem}
 .grouplbl:first-child{margin-top:0}
 .dark .btn.ghost{color:#fff;border-color:var(--color-dark-line-2)}
@@ -584,21 +587,21 @@ figure.fig .figcap{align-items:flex-end}
           <div class="k"><span class="kn">01</span></div>
           <h3 data-i18n="path.1.t">-</h3>
           <p data-i18n="path.1.d">-</p>
-          <a class="dl" href="https://dev.icyfenix.cn/help/01-quick-start.html" target="_blank" rel="noopener"><span data-i18n="path.1.link">-</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="dl" href="https://dev.icyfenix.cn/help/01-quick-start.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="path.1.link">-</span></a>
         </div>
         <div class="cell">
           <span class="deco" data-deco="hex"></span>
           <div class="k"><span class="kn">02</span></div>
           <h3 data-i18n="path.2.t">-</h3>
           <p data-i18n="path.2.d">-</p>
-          <a class="dl" href="https://dev.icyfenix.cn/help/05-verification.html" target="_blank" rel="noopener"><span data-i18n="path.2.link">-</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="dl" href="https://dev.icyfenix.cn/help/05-verification.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="path.2.link">-</span></a>
         </div>
         <div class="cell">
           <span class="deco drift" data-deco="circuit"></span>
           <div class="k"><span class="kn">03</span></div>
           <h3 data-i18n="path.3.t">-</h3>
           <p data-i18n="path.3.d">-</p>
-          <a class="dl" href="https://dev.icyfenix.cn/help/15-dsh-harness-runbook.html" target="_blank" rel="noopener"><span data-i18n="path.3.link">-</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a class="dl" href="https://dev.icyfenix.cn/help/15-dsh-harness-runbook.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span data-i18n="path.3.link">-</span></a>
         </div>
       </div>
     </div>
@@ -802,10 +805,10 @@ window.PROTO_I18N = {
     "search.kbd": "Ctrl K",
     "path.eyebrow": "LEARNING PATH",
     "path.title": "按你的角色选路径",
-    "path.1.t": "新手 · 30 分钟跑通第一单",
+    "path.1.t": "新手 · 30 分钟跑通第一个需求",
     "path.1.d": "安装 daemon → 一句话立项 → 看它跑完实现与验证。",
     "path.1.link": "读：快速上手",
-    "path.2.t": "进阶 · 调教你的循环",
+    "path.2.t": "进阶 · 调教你的开发循环",
     "path.2.d": "验证场景怎么写、预算熔断怎么调、告警怎么分级。",
     "path.2.link": "读：验证体系",
     "path.3.t": "专家 · 二次开发与通道切换",
@@ -916,10 +919,10 @@ window.PROTO_I18N = {
     "search.kbd": "Ctrl K",
     "path.eyebrow": "LEARNING PATH",
     "path.title": "Pick a path for your role",
-    "path.1.t": "Newcomer · first SPEC in 30 minutes",
+    "path.1.t": "Newcomer · first requirement end-to-end in 30 minutes",
     "path.1.d": "Install the daemon → file a one-liner → watch it implement and verify.",
     "path.1.link": "Read: Quick Start",
-    "path.2.t": "Practitioner · tune your loop",
+    "path.2.t": "Practitioner · tune your development loop",
     "path.2.d": "Writing verification scenarios, tuning budget breakers, alert levels.",
     "path.2.link": "Read: Verification",
     "path.3.t": "Expert · hacking &amp; channels",

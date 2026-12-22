@@ -10,7 +10,8 @@ Fenix 框架（fenixd，Fenix Loop Engineering Framework）的官方网站项目
 - 技术形态：零外部依赖的纯静态 HTML/CSS/JS，无框架、无运行时构建；构建脚本为 Python 标准库实现。
 - 动态数据（构建时注入，站点本体无后端）：
   - `help/*.html`（中文，lang=zh-CN）与 `help/en/*.html`（英文覆写层，lang=en）渲染页与 docs.html 文档卡片：浅克隆 [fenixsoft/fenixd](https://github.com/fenixsoft/fenixd) 的 `docs/help/` 整棵子树（含 `en/` 英文覆写、`diagrams/` 语义图、`images/` 截图、`manifest.json` 目录清单），以原型自带渲染管线生成；目录（顺序/分组/双标题）由 `manifest.json` 驱动；
-  - community.html 数据卡 stars / forks / open issues：GitHub 公共 API 真实值（API 失败时注入 `--` 占位并打印 WARN，构建不失败）。
+  - community.html 数据卡 stars / forks / open issues：GitHub 公共 API 真实值（API 失败时注入 `--` 占位并打印 WARN，构建不失败）；
+  - community.html「近期动态」：GitHub Releases API 取 [fenixsoft/fenixd](https://github.com/fenixsoft/fenixd) 与 [fenixsoft/dsh-plugins](https://github.com/fenixsoft/dsh-plugins) 各最近 3 个 Release（版本链到 release 页 · 发布日期 · 上一版→本版对比链接），整体替换原型里的示意行；API 失败时注入直链两仓库 Releases 页的兜底行并打印 WARN。
 - 构建时同步净化原型脚手架（仿样横幅、annotator.js、配色 dock），站点交互（中英切换、移动端菜单、灯箱）与原型一致。
 
 ## 本地构建与预览

@@ -19,6 +19,9 @@ build_site.py · fenixd-website 站点构建管线
     inject_gh_data  经 GitHub 公共 API 取 fenixsoft/fenixd 真实 stars/forks/open_issues，
                 注入 community.html 数据卡前三格（第四格语言为静态值，不动）；
                 API 失败降级注入 "--" 并打印 WARN，构建继续
+    inject_releases  经 GitHub Releases API 取 fenixd 与 dsh-plugins 两仓库最近 3 个 Release，
+                整体替换 community.html「近期动态」容器（版本链到 release 页 · 发布日期 ·
+                上一版→本版对比链接）；API 失败降级为直链 Releases 页的兜底行并打印 WARN
     verify      产物完整性（zh+en 页数 / 资源引用 / 页内与跨页锚点 / lang 属性 / 渲染残留）
     smoke       本地 http.server 冒烟：五页 + zh/en help 页 200 + 图文页标题与题注断言，
                 annotator.js 404
@@ -1096,6 +1099,123 @@ def inject_gh_data(html: str) -> str:
     return html
 
 
+# 近期动态：两仓库最近 N 个 GitHub Release（构建时注入；API 不可达时兜底行，构建不失败）。
+# (i18n 键段 road.<key>.label, 仓库 slug, 分组标题 zh 兜底文案)
+GH_RELEASE_REPOS: tuple[tuple[str, str, str], ...] = (
+    ("fenixd", "fenixsoft/fenixd", "fenixd · 框架本体"),
+    ("plugins", "fenixsoft/dsh-plugins", "dsh-plugins · DSH 插件"),
+)
+GH_RELEASES_PER_REPO = 3
+_RELEASE_LIST_MARKER = '<div class="rv" data-proto-id="comm-releases-list">'
+_RELEASE_LINKS_MARKER = '\n      <p class="rellinks"'
+_COMPARE_RE = re.compile(r"https://github\.com/[^/\s]+/[^/\s]+/compare/([^\s)\"']+)")
+
+
+def fetch_gh_releases() -> tuple[list[dict] | None, str | None]:
+    """拉取两仓库最近 N 个 Release → [{"key", "label", "releases": [...]}]。
+
+    每 release 取 tag / 发布日期（UTC 日期）/ release 页链接 / 正文里自动生成的
+    "Full Changelog" 对比链接（拆出上一版 tag）。任一请求失败（网络/限速/非 200）
+    整体降级为 (None, 原因)，与 fetch_gh_counts 同口径：不中断构建。
+    """
+    groups: list[dict] = []
+    for key, slug, label in GH_RELEASE_REPOS:
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{slug}/releases?per_page={GH_RELEASES_PER_REPO}",
+            headers={"Accept": "application/vnd.github+json",
+                     "X-GitHub-Api-Version": "2022-11-28",
+                     "User-Agent": "fenixd-website-build"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:  # noqa: BLE001 —— 网络/限速/非 200 一律降级
+            return None, f"{slug}: {exc}"
+        releases: list[dict] = []
+        for rel in data if isinstance(data, list) else []:
+            if not isinstance(rel, dict) or rel.get("draft"):
+                continue
+            tag = str(rel.get("tag_name") or "").strip()
+            if not tag:
+                continue
+            m = _COMPARE_RE.search(rel.get("body") or "")
+            compare = m.group(1) if m else ""
+            prev, sep, cur = compare.partition("...")
+            releases.append({
+                "tag": tag,
+                "date": str(rel.get("published_at") or "")[:10],
+                "url": rel.get("html_url") or f"https://github.com/{slug}/releases/tag/{tag}",
+                "prev": prev if (sep and cur) else "",
+                "compare": f"https://github.com/{slug}/compare/{compare}" if compare else "",
+            })
+        groups.append({"key": key, "label": label, "releases": releases})
+    return groups, None
+
+
+def render_release_rows(groups: list[dict] | None) -> tuple[str, int]:
+    """生成 comm-releases-list 容器内的行（缩进 8 空格），返回 (HTML, 行数)。
+
+    groups 为 None 时渲染兜底行：每仓库一行、直链其 Releases 页——构建时 API
+    不可达的诚实提示，不再展示写死的陈旧版本。分组标题 / 「变更」标签经
+    data-i18n 随语言切换；tag / 日期 / 链接语言中立。
+    """
+    rows: list[str] = []
+    if groups is None:
+        for _key, slug, _label in GH_RELEASE_REPOS:
+            page = _esc(f"https://github.com/{slug}/releases")
+            rows.append(
+                '<div class="roadrow"><span class="ver">--</span><div>'
+                '<h3 data-i18n="road.unavailable">构建时无法获取 GitHub Releases，'
+                f'请直接在 GitHub 查看</h3><p><a href="{page}" target="_blank" '
+                f'rel="noopener">{page}</a></p></div></div>')
+        return "\n".join("        " + r for r in rows), len(rows)
+    out: list[str] = []
+    n = 0
+    for g in groups:
+        out.append('        <div class="relgroup">')
+        out.append(f'          <div class="relgrouplbl" data-i18n="road.{g["key"]}.label">'
+                   f'{_esc(g["label"])}</div>')
+        for r in g["releases"]:
+            n += 1
+            tag, date = _esc(r["tag"]), _esc(r["date"])
+            url = _esc(r["url"])
+            cmp_html = ""
+            if r["compare"]:
+                cmp_html = ('<span data-i18n="road.compare">变更</span>'
+                            f'<a class="cmp" href="{_esc(r["compare"])}" '
+                            f'target="_blank" rel="noopener">{_esc(r["prev"])} → {tag}</a>')
+            out.append(
+                f'          <div class="roadrow"><span class="ver">'
+                f'<a href="{url}" target="_blank" rel="noopener">{tag}</a></span>'
+                f'<div><h3>{date}</h3>' + (f'<p>{cmp_html}</p>' if cmp_html else "")
+                + "</div></div>")
+        out.append("        </div>")
+    return "\n".join(out), n
+
+
+def inject_releases(html: str) -> str:
+    """整体替换 community.html「近期动态」容器内容为真实 Release 行。
+
+    容器闭合锚定在紧随其后的 <p class="rellinks">（真相源漂移即 BuildError）；
+    容器打上 data-release-rows 供 verify 核对（兜底行亦计数）。
+    """
+    start = html.find(_RELEASE_LIST_MARKER)
+    if start < 0:
+        raise BuildError("inject", "community.html 缺少 comm-releases-list 容器（真相源漂移）")
+    stop = html.find(_RELEASE_LINKS_MARKER, start)
+    if stop < 0:
+        raise BuildError("inject", "community.html 缺少 rellinks 链接段（真相源漂移）")
+    close = html.rfind("</div>", start, stop)
+    if close < 0:
+        raise BuildError("inject", "comm-releases-list 容器闭合定位失败")
+    groups, warn = fetch_gh_releases()
+    if warn:
+        print(f"[WARN] GitHub Releases API 不可达（{warn}），近期动态注入兜底行，构建继续",
+              file=sys.stderr)
+    body, n_rows = render_release_rows(groups)
+    head = html[:start] + _RELEASE_LIST_MARKER.replace(">", f' data-release-rows="{n_rows}">', 1)
+    return head + "\n" + body + "\n      " + html[close:]
+
+
 # ============================================================ 6. verify + smoke
 # 资源引用：src/href；data-i18n-href（语言跟随链接，"zh目标|en目标"）两段都校验存在
 REF_RE = re.compile(r'(?:src|href)="([^"]+)"|data-i18n-href="([^"|]+)\|([^"]+)"')
@@ -1114,6 +1234,10 @@ def verify(dist: Path, counts: dict) -> None:
     en_pages = sorted((dist / "help" / "en").rglob("*.html"))
     problems: list[str] = []
     index_has_agents = 'data-agent-slug=' in (dist / "index.html").read_text(encoding="utf-8")
+    # 近期动态必须已注入 Release 行（真实行或 API 不可达的兜底行均计数）
+    m_rows = re.search(r'data-release-rows="(\d+)"', (dist / "community.html").read_text(encoding="utf-8"))
+    if not m_rows or int(m_rows.group(1)) < 1:
+        problems.append("community.html 近期动态未注入 Release 行（comm-releases-list 真相源漂移）")
     if len(pages) != len(PAGES):
         problems.append(f"一级页数量 {len(pages)}（预期 {len(PAGES)}）")
     if len(helps) != counts["zh"]:
@@ -1309,6 +1433,8 @@ def main() -> int:
     print("[build_site] 5/6 inject_gh_data：注入 GitHub 仓库真实数据")
     cfile = TMP / "community.html"
     cfile.write_text(inject_gh_data(cfile.read_text(encoding="utf-8")), encoding="utf-8")
+    print("[build_site] 5b. inject_releases：注入两仓库最近 3 个 GitHub Release（近期动态）")
+    cfile.write_text(inject_releases(cfile.read_text(encoding="utf-8")), encoding="utf-8")
 
     print("[build_site] 6/6 verify：资源引用完整性 + 本地冒烟")
     verify(TMP, {"zh": rendered["n_zh"], "en": rendered["n_en"]})

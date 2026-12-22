@@ -469,7 +469,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
       <div>
         <p class="eyebrow" data-i18n="hero.eyebrow">FENIX LOOP ENGINEERING FRAMEWORK</p>
         <h1 class="t-hero" data-proto-id="home-hero-title"><span data-i18n-html="hero.h1">AI Native 软件开发循环。SPEC 驱动、自主验证、自动交付。</span></h1>
-        <p class="lead" data-proto-id="home-hero-lede" data-i18n="hero.lede">Fenixd 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DSH 等多种 Harness。它把自然语言需求沉淀为 SPEC，经“代码实现 → 自主验证 → 修复问题”的受控闭环，交付已实现、已验证、可上线的代码，全程无需人工介入，唯一的人工门禁是最终审批推送。</p>
+        <p class="lead" data-proto-id="home-hero-lede" data-i18n="hero.lede">Fenixd 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DSH 等多种 Harness。它把自然语言需求沉淀为 SPEC，经“代码实现 → 自主验证 → 修复问题”的受控闭环，交付已实现、已验证、可上线的代码，全程无需人工介入。</p>
         <span class="tag" data-proto-id="home-hero-tag"><span class="dot"></span><span data-i18n="hero.tag">RSI DEVELOPMENT · 500+ SPEC 全自动推进</span></span>
         <div class="acts" data-proto-id="home-hero-actions">
           <a class="btn big" href="#quickstart" data-i18n="hero.cta1">快速开始</a>
@@ -561,7 +561,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
       <p class="snapshot" data-proto-id="home-stats-label" data-i18n="stats.snapshot">仓库运转口径 · 来自 fenixd 自身仓库（dogfooding，口径见 SPEC 标注）</p>
       <ul data-proto-id="home-stats-grid">
         <li><span class="num">500+</span><span class="cap" data-i18n="stats.s1c">SPEC 全自动推进</span><span class="sub" data-i18n="stats.s1s">实现 → 验证 → 打回 → 推送</span></li>
-        <li><span class="num">14</span><span class="cap" data-i18n="stats.s2c">类 Agent 运行时角色</span><span class="sub" data-i18n="stats.s2s">立项到自愈全覆盖</span></li>
+        <li><span class="num" data-agent-count-stat>16</span><span class="cap" data-i18n="stats.s2c">类 Agent 运行时角色</span><span class="sub" data-i18n="stats.s2s">立项到自愈全覆盖</span></li>
         <li><span class="num">11</span><span class="cap" data-i18n="stats.s3c">态显式状态机</span><span class="sub" data-i18n="stats.s3s">非法转移直接拒绝</span></li>
         <li><span class="num">0</span><span class="cap" data-i18n="stats.s4c">数据库依赖</span><span class="sub" data-i18n="stats.s4s">文件即状态</span></li>
       </ul>
@@ -578,7 +578,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
         <div class="split">
           <div class="body" data-proto-id="home-problem-body">
             <h2 class="stmt"><span data-i18n-html="p1.stmt">没人拍板的决策，正在变成代码。</span></h2>
-            <p data-i18n="p1.p1">AI 助手擅长实现，却不擅长发现“没人做过的决定”：没写下来的合规约束、被默认的非目标、只存在于某个人脑中的接口契约。它们被悄悄写进代码，跨提交累积成系统性的“代理熵”。</p>
+            <p data-i18n="p1.p1">AI 擅长代码实现，却不擅长社交与设计：没被记录下来的合规约束、被默认的非功能性目标、只存在于某个人脑中的交互契约，等等。大型系统并非代码堆砌，而是由多个贡献者长期协作所达成的。当越来越多缺乏设计的代码被 AI 悄悄写进仓库，跨提交累积成系统性的代理熵。</p>
             <p data-i18n="p1.p2">Fenixd 在实现开始前把这些决策显式化为可审查的 SPEC，并作为持久上下文沉淀在仓库里，留给后续每一次工作继承。熵增不可怕，不可见才可怕。</p>
             <a class="more" href="https://dev.to/luistak/the-software-entropy-in-the-ai-era-1ok7" target="_blank" rel="noopener" style="margin-top:1.1rem"><span data-i18n="p1.link">阅读完整复盘：The Software Entropy in the AI Era</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
@@ -598,7 +598,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
         <div class="lbl" data-i18n="p2.lbl">02 · 机制</div>
         <div>
           <h2 class="stmt"><span data-i18n-html="p2.stmt">四类机制，把约束升级为机器执行的闸门。</span></h2>
-          <p class="lead" data-i18n="p2.lede">不依赖模型自觉。规格驱动流转，验证给出二元裁决，质量门禁把架构违规挡在合并之前，知识让框架越用越懂你的项目。</p>
+          <p class="lead" data-i18n="p2.lede">不依赖模型的聪明自觉。SPEC 驱动开发流程运转，机械验证给出二元裁决，质量门禁把架构违规挡在合并之前，知识蒸馏让框架越用越懂你的项目。</p>
         </div>
       </div>
       <div class="grid-cells rv" data-proto-id="home-mechanisms-grid">
@@ -654,7 +654,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
       <div class="shead rv">
         <div class="lbl" data-i18n="p3.lbl">03 · Agent 阵容</div>
         <div>
-          <h2 class="stmt"><span data-i18n-html="p3.stmt">十四类命名角色，各自锚定一个阶段。</span></h2>
+          <h2 class="stmt"><span data-i18n-html="p3.stmt">十四类命名角色，各自锚定一个 SDLC 阶段。</span></h2>
           <p class="lead" data-i18n="p3.lede">从方案评审到知识蒸馏，各就其位。Agent 之间通过文件交接工作，而不是聊天记录；角色清单随仓库演进持续扩展。点击卡片查看该角色的系统提示词。</p>
         </div>
       </div>
@@ -826,7 +826,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
         <div class="lbl" data-i18n="p4.lbl">04 · 落地产物</div>
         <div>
           <h2 class="stmt"><span data-i18n-html="p4.stmt">决策变成仓库里的文件。</span></h2>
-          <p class="lead" data-i18n="p4.lede">全部产物都是纯文本、随代码版本管理、可在 pull request 里评审、可被下一个接手的人继承。没有任何 Fenixd 托管的存储，因为别处无物可存。</p>
+          <p class="lead" data-i18n="p4.lede">全部产物都是纯文本、随代码版本管理、可在 pull request 里评审、可被下一个接手的人继承。没有任何额外的 Fenixd 托管的存储。</p>
         </div>
       </div>
       <div class="grid-cells rv grid-3" data-proto-id="home-artifacts-grid">
@@ -876,7 +876,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
     <div class="wrap">
       <div class="creed">
         <div class="lbl" style="font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--color-dark-blue);font-size:.6875rem;padding-bottom:1.6rem" data-i18n="p5.lbl">05 · 治理与控制</div>
-        <p class="creed-stmt" data-proto-id="home-governance-headline" data-i18n="p5.creed">无需运行时服务。没有遥测。没有新的数据通路。</p>
+        <p class="creed-stmt" data-proto-id="home-governance-headline" data-i18n="p5.creed">无需运行时服务。没有遥测。没有额外的数据通路。</p>
         <p class="lead" data-i18n="p5.lede">Fenixd 装进仓库的是 markdown、配置与 skill，执行它们的是你自己批准的 harness。没有任何 Fenixd 运行时接触你的代码、提示词或数据。</p>
       </div>
       <div class="grid-cells rv" data-proto-id="home-governance-grid">
@@ -943,7 +943,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
       <div class="shead rv">
         <div class="lbl" data-i18n="p7.lbl">07 · 开始</div>
         <div>
-          <h2 class="stmt"><span data-i18n-html="p7.stmt">装进一个仓库，跑通第一个 SPEC。</span></h2>
+          <h2 class="stmt"><span data-i18n-html="p7.stmt">快速开始，跑通你第一个自动开发的 SPEC</span></h2>
           <p class="lead" data-i18n="p7.lede">无需数据库、无需常驻服务集群，全部状态落在仓库的普通文件上。无需采购、无需开通、无需签字。</p>
         </div>
       </div>
@@ -1060,7 +1060,7 @@ window.PROTO_I18N = {
     "nav.community": "社区",
     "hero.eyebrow": "FENIX LOOP ENGINEERING FRAMEWORK",
     "hero.h1": "AI Native 软件开发循环。SPEC 驱动、自主验证、自动交付。",
-    "hero.lede": "Fenixd 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DSH 等多种 Harness。它把自然语言需求沉淀为 SPEC，经“代码实现 → 自主验证 → 修复问题”的受控闭环，交付已实现、已验证、可上线的代码，全程无需人工介入，唯一的人工门禁是最终审批推送。",
+    "hero.lede": "Fenixd 是 Harness 中立的自动化软件开发循环框架，支持 Claude Code、DSH 等多种 Harness。它把自然语言需求沉淀为 SPEC，经“代码实现 → 自主验证 → 修复问题”的受控闭环，交付已实现、已验证、可上线的代码，全程无需人工介入。",
     "hero.tag": "RSI DEVELOPMENT · 软件开发的 SUPER AI AGENT",
     "hero.cta1": "快速开始",
     "hero.cmdtext": "按照 https://dev.icyfenix.cn/install.md 指引安装 Fenixd Harness",
@@ -1093,14 +1093,14 @@ window.PROTO_I18N = {
     "stats.s4s": "文件即状态",
     "p1.lbl": "01 · 问题",
     "p1.stmt": "AI 时代的系统性熵增",
-    "p1.p1": "AI 助手擅长实现，却不擅长发现“没人做过的决定”：没写下来的合规约束、被默认的非目标、只存在于某个人脑中的接口契约。它们被悄悄写进代码，跨提交累积成系统性的“代理熵”。",
+    "p1.p1": "AI 擅长代码实现，却不擅长社交与设计：没被记录下来的合规约束、被默认的非功能性目标、只存在于某个人脑中的交互契约，等等。大型系统并非代码堆砌，而是由多个贡献者长期协作所达成的。当越来越多缺乏设计的代码被 AI 悄悄写进仓库，跨提交累积成系统性的代理熵。",
     "p1.p2": "Fenixd 在实现开始前把这些决策显式化为可审查的 SPEC，并作为持久上下文沉淀在仓库里，留给后续每一次工作继承。熵增不可怕，不可见才可怕。",
     "p1.figtop": "看不见的熵增",
     "p1.figsub": "每一次流转都可回放",
     "p1.figcap": "FIG. 2 / 跨项目实时总览 · SPEC 总量、任务进度与 Agent 水位",
     "p2.lbl": "02 · 机制",
     "p2.stmt": "四类机制，把约束固化为可被机器验证的门禁",
-    "p2.lede": "不依赖模型自觉。规格驱动流转，验证给出二元裁决，质量门禁把架构违规挡在合并之前，知识让框架越用越懂你的项目。",
+    "p2.lede": "不依赖模型的聪明自觉。SPEC 驱动开发流程运转，机械验证给出二元裁决，质量门禁把架构违规挡在合并之前，知识蒸馏让框架越用越懂你的项目。",
     "p2.m1k": "机制 01",
     "p2.m1t": "SPEC 驱动",
     "p2.m1d": "模糊的口头意图沉淀为结构化 SPEC（提案 / 设计 / 规格 / 任务），架构意图不再漂在聊天记录里，人与 AI 锚定同一份可审查契约。",
@@ -1122,7 +1122,7 @@ window.PROTO_I18N = {
     "p2.prompt": "说出你的下一个需求…",
     "p2.termcap": "FIG. 3 / 一次真实交互 · 一句话需求到审批推送",
     "p3.lbl": "03 · Agent 阵容",
-    "p3.stmt": "十七类命名角色，各自锚定一个阶段。",
+    "p3.stmt": "十七类命名角色，各自锚定一个 SDLC 阶段。",
     "p3.lede": "从方案评审到知识蒸馏，各就其位。Agent 之间通过文件交接工作，而不是聊天记录；角色清单随仓库演进持续扩展。点击卡片查看该角色的系统提示词。",
     "p3.note1": "全部角色的实例数、成功率与今日活动聚合于 Command Center",
     "p3.note2": "能力全景",
@@ -1184,7 +1184,7 @@ window.PROTO_I18N = {
     "p3.a14d": "周期性仓库级审查，问题沉淀为可追踪台账。",
     "p4.lbl": "04 · 落地产物",
     "p4.stmt": "决策即代码，将隐性信息转变为仓库里的文件",
-    "p4.lede": "全部产物都是纯文本、随代码版本管理、可在 pull request 里评审、可被下一个接手的人继承。没有任何 Fenixd 托管的存储，因为别处无物可存。",
+    "p4.lede": "全部产物都是纯文本、随代码版本管理、可在 pull request 里评审、可被下一个接手的人继承。没有任何额外的 Fenixd 托管的存储。",
     "p4.c1k": "内核 · Kernel",
     "p4.c1t": "四件套 SPEC",
     "p4.c1d": "proposal / design / specs / tasks，从澄清中派生、逐任务带验收口径。计划产物只添加上下文，从不改变路径。",
@@ -1204,7 +1204,7 @@ window.PROTO_I18N = {
     "p4.f3s": "已修复问题",
     "p4.f3c": "FIG. 6 / 代码审查 · 已修复问题台账",
     "p5.lbl": "05 · 治理与控制",
-    "p5.creed": "无需运行时服务。没有遥测。没有新的数据通路。",
+    "p5.creed": "无需运行时服务。没有遥测。没有额外的数据通路。",
     "p5.lede": "Fenixd 装进仓库的是 markdown、配置与 skill，执行它们的是你自己批准的 harness。没有任何 Fenixd 运行时接触你的代码、提示词或数据。",
     "p5.c1k": "数据通路",
     "p5.c1t": "无外联",
@@ -1234,7 +1234,7 @@ window.PROTO_I18N = {
     "p6.f3s": "为何决策可回放",
     "p6.f3c": "FIG. 9 / 谁在何时读了什么、改了什么、为何决策",
     "p7.lbl": "07 · 开始",
-    "p7.stmt": "选择一个代码仓库，跑通你第一个自动开发的 SPEC",
+    "p7.stmt": "快速开始，跑通你第一个自动开发的 SPEC",
     "p7.lede": "无需数据库、无需常驻服务集群，全部状态落在仓库的普通文件上。无需采购、无需开通、无需签字。",
     "p7.s1k": "接入",
     "p7.s1t": "接入 Fenixd",
@@ -1301,7 +1301,7 @@ window.PROTO_I18N = {
     "nav.community": "Community",
     "hero.eyebrow": "FENIX LOOP ENGINEERING FRAMEWORK",
     "hero.h1": "The AI-Native SDLC. SPEC-driven, self-verified, automated.",
-    "hero.lede": "Fenixd is a harness-neutral loop engineering framework for automated software development, running on Claude Code, DSH and other harnesses. It distills natural-language requirements into SPECs, then drives a controlled loop of implement → autonomous verify → fix issues, delivering implemented, verified, deployable code with no human in the loop. The only human gate is the final push approval.",
+    "hero.lede": "Fenixd is a harness-neutral loop engineering framework for automated software development, running on Claude Code, DSH and other harnesses. It distills natural-language requirements into SPECs, then drives a controlled loop of implement → autonomous verify → fix issues, delivering implemented, verified, deployable code with no human in the loop.",
     "hero.tag": "RSI DEVELOPMENT · A SUPER AI AGENT FOR SDLC",
     "hero.cta1": "Get started",
     "hero.cmdtext": "Install the Fenixd harness following https://dev.icyfenix.cn/install.md",
@@ -1334,14 +1334,14 @@ window.PROTO_I18N = {
     "stats.s4s": "files are the state",
     "p1.lbl": "01 · The problem",
     "p1.stmt": "Software systemic entropy in the AI era",
-    "p1.p1": "AI assistants are effective at implementation. What they cannot do is notice the decision nobody made: the compliance constraint never written down, the non-goal that was assumed, the interface contract that lived in someone's head. They slip into the code and compound across commits as agent entropy.",
+    "p1.p1": "AI is good at writing code, but not at the social and design work around it: the compliance constraint nobody wrote down, the non-functional goal everyone took for granted, the interaction contract that lived in one person's head, and so on. A large system is not a pile of code — it is what many contributors arrive at through long-term collaboration. As more and more design-free code slips into the repository through AI, it compounds across commits into systemic agent entropy.",
     "p1.p2": "Fenixd makes those decisions explicit, reviewable SPECs before implementation starts, and preserves them as durable context in the repository for every work that follows. Entropy is not the scary part; invisibility is.",
     "p1.figtop": "The invisible entropy",
     "p1.figsub": "Every transition replayable",
     "p1.figcap": "FIG. 2 / CROSS-PROJECT OVERVIEW · SPEC VOLUME, TASK PROGRESS, AGENT WATER MARKS",
     "p2.lbl": "02 · The mechanisms",
     "p2.stmt": "Four mechanisms that harden constraints into machine-verifiable gates",
-    "p2.lede": "No reliance on model self-discipline. Specs drive the flow, verification returns binary verdicts, quality gates block architecture violations before merge, and knowledge makes the framework understand your project better over time.",
+    "p2.lede": "No reliance on a model's cleverness or self-discipline. SPECs drive the development process, mechanical verification returns binary verdicts, quality gates stop architecture violations before merge, and knowledge distillation makes the framework understand your project better the more you use it.",
     "p2.m1k": "Mechanism 01",
     "p2.m1t": "SPEC-driven",
     "p2.m1d": "Vague verbal intent settles into structured SPECs (proposal / design / specs / tasks). Architectural intent no longer floats in chat logs; humans and AI anchor on the same reviewable contract.",
@@ -1363,7 +1363,7 @@ window.PROTO_I18N = {
     "p2.prompt": "Tell fenixd your next requirement…",
     "p2.termcap": "FIG. 3 / A REAL SESSION · FROM ONE SENTENCE TO PUSH APPROVAL",
     "p3.lbl": "03 · The agents",
-    "p3.stmt": "Seventeen named roles, each anchored to a phase.",
+    "p3.stmt": "Seventeen named roles, each anchored to an SDLC phase.",
     "p3.lede": "From spec review to knowledge distillation, each in place. Agents hand work off through files, not chat history; the roster keeps growing with the repository. Click a card to read that role's system prompt.",
     "p3.a5d": "Batch-fixes open items from the code-review ledger; merges back only after full regression passes.",
     "p3.note1": "Instances, success rates and today's activity of every role aggregate in Command Center",
@@ -1425,7 +1425,7 @@ window.PROTO_I18N = {
     "p3.a14d": "Periodic repository-wide review; issues settle into a traceable ledger",
     "p4.lbl": "04 · What it leaves behind",
     "p4.stmt": "Decisions as code: turn tacit knowledge into files in your repository",
-    "p4.lede": "Every artifact is plain text, version-controlled beside your code, reviewable in a pull request, and inheritable by whoever picks the work up next. There is no Fenixd-hosted storage of any kind, because there is nowhere else.",
+    "p4.lede": "Every artifact is plain text, version-controlled beside your code, reviewable in a pull request, and inheritable by whoever picks the work up next. There is no additional Fenixd-hosted storage.",
     "p4.c1k": "Kernel",
     "p4.c1t": "The four-part SPEC",
     "p4.c1d": "proposal / design / specs / tasks, derived from clarification, every task carrying an acceptance criterion. Planning artifacts add context; they never change the path.",
@@ -1445,7 +1445,7 @@ window.PROTO_I18N = {
     "p4.f3s": "resolved ledger",
     "p4.f3c": "FIG. 6 / CODE REVIEW · RESOLVED ISSUE LEDGER",
     "p5.lbl": "05 · Governance and control",
-    "p5.creed": "No runtime service needed. No telemetry. No new data path.",
+    "p5.creed": "No runtime service needed. No telemetry. No additional data path.",
     "p5.lede": "Fenixd installs markdown, configuration and skills into your repository; the harness you approved executes them. No Fenixd runtime ever sees your code, prompts, or data.",
     "p5.c1k": "Data path",
     "p5.c1t": "Nothing phones home",
@@ -1475,7 +1475,7 @@ window.PROTO_I18N = {
     "p6.f3s": "why it decided, replayable",
     "p6.f3c": "FIG. 9 / WHO READ WHAT, CHANGED WHAT, AND WHY",
     "p7.lbl": "07 · Get started",
-    "p7.stmt": "Pick a repository and run your first auto-developed SPEC",
+    "p7.stmt": "Quick start: run your first auto-developed SPEC",
     "p7.lede": "No database, no resident cluster; all state lives in ordinary files in the repository. Nothing to procure, nothing to provision, nothing to sign.",
     "p7.s1k": "Install",
     "p7.s1t": "Wire in Fenixd",
