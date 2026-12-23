@@ -19,7 +19,7 @@ build_site.py · fenix-website 站点构建管线
     inject_gh_data  经 GitHub 公共 API 取 fenixsoft/fenix-harness 真实 stars/forks/open_issues，
                 注入 community.html 数据卡前三格（第四格语言为静态值，不动）；
                 API 失败降级注入 "--" 并打印 WARN，构建继续
-    inject_releases  经 GitHub Releases API 取 Fenix Harness 与 dsh-plugins 两仓库最近 3 个 Release，
+    inject_releases  经 GitHub Releases API 取 Fenix 与 dsh-plugins 两仓库最近 3 个 Release，
                 整体替换 community.html「近期动态」容器（版本链到 release 页 · 发布日期 ·
                 上一版→本版对比链接）；API 失败降级为直链 Releases 页的兜底行并打印 WARN
     verify      产物完整性（zh+en 页数 / 资源引用 / 页内与跨页锚点 / lang 属性 / 渲染残留）
@@ -1102,7 +1102,7 @@ def inject_gh_data(html: str) -> str:
 # 近期动态：两仓库最近 N 个 GitHub Release（构建时注入；API 不可达时兜底行，构建不失败）。
 # (i18n 键段 road.<key>.label, 仓库 slug, 分组标题 zh 兜底文案)
 GH_RELEASE_REPOS: tuple[tuple[str, str, str], ...] = (
-    ("fenix-harness", "fenixsoft/fenix-harness", "Fenix Harness · 框架本体"),
+    ("fenix", "fenixsoft/fenix-harness", "Fenix · 框架本体"),
     ("plugins", "fenixsoft/dsh-plugins", "dsh-plugins · DeepSeek Harness 插件"),
 )
 GH_RELEASES_PER_REPO = 3
