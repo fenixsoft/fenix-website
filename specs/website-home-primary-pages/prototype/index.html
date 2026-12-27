@@ -423,6 +423,174 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
 .cell.linked .cell-more{margin-top:auto;padding-top:.85rem;font-family:var(--font-mono);font-size:12px;line-height:1.5;letter-spacing:.04em;color:var(--color-blue);border-bottom:1px solid transparent;width:fit-content}
 .cell.linked:hover .cell-more{border-color:var(--color-blue)}
 </style>
+<style id="sdlc-css">
+/* ============ SDLC loop carousel (home-mechanisms) ============ */
+.sdlc{position:relative;margin:0;background:#fff;border:1px solid var(--color-line-2);border-bottom:0;border-radius:var(--radius);overflow:hidden}
+.sdlc-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:calc(.5rem + 2px) .9rem 0;border-bottom:0;font-family:var(--font-mono);font-size:12px;line-height:1.5;letter-spacing:0;color:var(--color-muted-ink-2);text-transform:uppercase}
+.sdlc-top b{font-weight:500;color:var(--color-ink-2)}
+.sdlc-top-r{display:inline-flex;align-items:center;gap:.7rem}
+.sdlc-live{display:inline-flex;align-items:center;gap:.45rem;color:var(--color-ink)}
+.sdlc-live .dot{width:6px;height:6px;border-radius:50%;background:var(--color-blue);animation:sdlcBlink 1.5s ease-in-out infinite}
+@keyframes sdlcBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.sdlc-viewport{position:relative;overflow:hidden;background:#fff}
+.sdlc-stage{position:relative;aspect-ratio:16/9}
+.sdlc-segs{position:absolute;top:0;left:0;right:0;display:flex;gap:4px;padding:10px 12px 0;z-index:3;pointer-events:none}
+.sdlc-seg{flex:1;height:2px;background:var(--color-line);position:relative;overflow:hidden}
+.sdlc-seg i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--color-blue);display:block}
+.sdlc-seg.on{background:rgba(15,53,224,.28)}
+.sdlc-track{display:flex;height:100%;transition:transform .55s var(--ease)}
+.sdlc-slide{flex:0 0 100%;min-width:0;height:100%;padding:34px 32px 28px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px}
+.sdlc-slide.overview{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:18px;padding-top:40px}
+.sdlc-ohead{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;align-items:start}
+.sdlc-ohead h3{font-size:clamp(1.5rem,2.4vw,2rem);font-weight:600;letter-spacing:-.025em;line-height:1.12;margin-top:.35rem}
+.sdlc-olede{font-size:15px;line-height:1.6;color:var(--color-muted-ink);letter-spacing:0}
+.sdlc-k{font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--color-blue);text-transform:uppercase;letter-spacing:0}
+.sdlc-rail{display:flex;flex-direction:column;min-width:0}
+.sdlc-rail h3{font-size:clamp(1.35rem,2.1vw,1.7rem);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:.55rem 0 .75rem}
+.sdlc-rail h3 .arr{color:var(--color-blue);padding:0 .12em}
+.sdlc-rail p{font-size:14px;line-height:1.65;color:var(--color-muted-ink);letter-spacing:0}
+.sdlc-lbl{font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--color-muted-ink-2);margin:1rem 0 .35rem}
+.sdlc-rail .sdlc-lbl.first{margin-top:auto;padding-top:1rem}
+.sdlc-chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.sdlc-chip{font-family:var(--font-mono);font-size:12px;line-height:1.5;border:1px solid var(--color-line-2);padding:.12rem .5rem;color:var(--color-ink-2);background:var(--color-paper);border-radius:var(--radius);white-space:nowrap}
+.sdlc-chip.blue{color:var(--color-blue);border-color:#b8c4f0;background:#eef1fb}
+.sdlc-chip.st{background:#fff}
+.sdlc-main{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.sdlc-states{display:flex;align-items:center;gap:.3rem;flex-wrap:nowrap;overflow:hidden}
+.sdlc-state{font-family:var(--font-mono);font-size:11px;line-height:1.5;padding:.08rem .42rem;border:1px solid var(--color-line);color:var(--color-muted-ink-2);background:#fff;border-radius:var(--radius);white-space:nowrap}
+.sdlc-state.on{color:var(--color-blue);border-color:var(--color-blue);background:#eef1fb}
+.sdlc-state.end{color:#fff;background:var(--color-ink);border-color:var(--color-ink)}
+.sdlc-states .sep{color:var(--color-line-2);font-size:10px}
+.sdlc-diagram{flex:1;min-height:0;border:0;background:#fff;border-radius:0;padding:4px 6px;display:flex;align-items:center;justify-content:center}
+.sdlc-diagram svg{width:100%;height:100%;display:block}
+.sdlc-evidence{display:grid;grid-template-columns:284px minmax(0,1fr);gap:16px;height:180px}
+.sdlc-evidence.shots{grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:12px}
+.sdlc-evidence.noimg{display:flex;gap:12px}
+.sdlc-evidence.noimg .sdlc-points{display:contents}
+.sdlc-evidence.noimg .sdlc-points li{flex:1 1 0;min-width:0;border:1px solid var(--color-line);background:var(--color-paper);padding:.85rem 1rem .85rem 2rem;font-size:13.5px}
+.sdlc-evidence.noimg .sdlc-points li::before{top:1rem;left:.95rem}
+.sdlc-shot{margin:0;border:0;background:#fff;border-radius:0;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.sdlc-shot .imgwrap{flex:1;min-height:0;overflow:hidden;cursor:zoom-in;position:relative}
+.sdlc-shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;transition:transform .6s var(--ease)}
+.sdlc-shot:hover img{transform:scale(1.03)}
+.sdlc-shot .cap{font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--color-muted-ink-2);border-top:0;padding:.3rem .1rem 0;background:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sdlc-points{list-style:none;display:flex;flex-direction:column;gap:.55rem;min-width:0;margin:0;padding:.15rem 0}
+.sdlc-points li{position:relative;padding-left:1.15rem;font-size:13.5px;line-height:1.55;color:var(--color-ink-2);letter-spacing:0}
+.sdlc-points li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;background:var(--color-blue)}
+.sdlc-points li b{font-weight:600;color:var(--color-ink)}
+.sdlc-ctrl{display:flex;align-items:center;gap:.75rem;border-top:1px solid var(--color-line);padding:.5rem .6rem .5rem .9rem;background:var(--color-paper)}
+.sdlc-tabs{display:flex;gap:.2rem;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.sdlc-tabs::-webkit-scrollbar{display:none}
+.sdlc-tab{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--font-mono);font-size:12px;line-height:1.5;padding:.4rem .7rem;border:1px solid transparent;border-radius:var(--radius);color:var(--color-muted-ink);background:transparent;white-space:nowrap;cursor:pointer;transition:color .18s var(--ease),border-color .18s var(--ease),background-color .18s var(--ease)}
+.sdlc-tab .num{color:var(--color-blue)}
+.sdlc-tab:hover{color:var(--color-ink);border-color:var(--color-line-2)}
+.sdlc-tab.on{color:var(--color-ink);background:#fff;border-color:var(--color-ink)}
+.sdlc-arrows{display:flex;align-items:center;gap:.35rem;flex:none}
+.sdlc-cap{font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--color-ink-2);margin-right:.5rem;white-space:nowrap}
+.sdlc-count{font-family:var(--font-mono);font-size:12px;line-height:1.5;color:var(--color-muted-ink);min-width:5.5ch;text-align:center;font-variant-numeric:tabular-nums;margin-right:.25rem}
+.sdlc-btn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--color-line-2);background:#fff;border-radius:var(--radius);color:var(--color-ink);cursor:pointer;transition:border-color .18s var(--ease),background-color .18s var(--ease);padding:0}
+.sdlc-btn:hover{border-color:var(--color-ink)}
+.sdlc-btn:focus-visible,.sdlc-tab:focus-visible{outline:2px solid var(--color-blue);outline-offset:2px}
+.sdlc-btn svg{width:16px;height:16px}
+.sdlc-btn.sdlc-btn-sm{width:28px;height:28px;border-color:var(--color-line)}
+.sdlc-btn.sdlc-btn-sm svg{width:15px;height:15px}
+.sdlc-btn .ic-min{display:none}
+.sdlc-btn[aria-pressed="true"] .ic-max{display:none}
+.sdlc-btn[aria-pressed="true"] .ic-min{display:inline-flex}
+/* PPT mode: stage only, scaled proportionally from its 1280x720 design box */
+.sdlc:fullscreen,.sdlc.fs{background:#fff;border:0;border-radius:0;margin:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sdlc.fs{position:fixed;inset:0;z-index:1000}
+body.sdlc-fs .lb{z-index:1100!important}
+.sdlc:fullscreen .sdlc-top,.sdlc:fullscreen .sdlc-ctrl,.sdlc.fs .sdlc-top,.sdlc.fs .sdlc-ctrl{display:none}
+.sdlc:fullscreen .sdlc-viewport,.sdlc.fs .sdlc-viewport{width:var(--fsw,100vw);height:var(--fsh,56.25vw)}
+.sdlc:fullscreen .sdlc-stage,.sdlc.fs .sdlc-stage{width:1280px;height:720px;aspect-ratio:auto;transform:scale(var(--fsz,1));transform-origin:top left}
+.sdlc-btn .ic-play{display:none}
+.sdlc-btn[aria-pressed="true"] .ic-play{display:inline-flex}
+.sdlc-btn[aria-pressed="true"] .ic-pause{display:none}
+.sdlc-btn[aria-pressed="true"]{background:var(--color-ink);color:#fff;border-color:var(--color-ink)}
+/* svg grammar (hero-diagram style) */
+.sdlc-svg text{font-family:var(--font-sans)}
+.sdlc-svg .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;fill:var(--color-muted-ink-2);text-transform:uppercase}
+.sdlc-svg .n{font-size:14px;font-weight:600;fill:var(--color-ink)}
+.sdlc-svg .n.sm{font-size:13px}
+.sdlc-svg .n.w{fill:#fff}
+.sdlc-svg .s{font-family:var(--font-mono);font-size:10px;fill:var(--color-muted-ink-2)}
+.sdlc-svg .s.b{fill:var(--color-blue)}.sdlc-svg .s.g{fill:var(--color-verified)}.sdlc-svg .s.r{fill:var(--color-signal)}
+.sdlc-svg .m{font-family:var(--font-mono);font-size:10.5px;fill:var(--color-ink-2)}
+.sdlc-svg .m.w{fill:#fff}.sdlc-svg .m.d{fill:var(--color-dark-muted)}.sdlc-svg .m.g{fill:#86efac}.sdlc-svg .m.b{fill:var(--color-dark-blue)}.sdlc-svg .m.r{fill:#fca5a5}
+.sdlc-svg .m.lg{fill:var(--color-verified)}.sdlc-svg .m.lr{fill:var(--color-signal)}.sdlc-svg .m.lb{fill:var(--color-blue)}
+.sdlc-svg .node{fill:#fff;stroke:var(--color-ink-2);stroke-width:1.25}
+.sdlc-svg .node.hot,.sdlc-svg .node.agent{stroke:var(--color-blue);stroke-width:2}
+.sdlc-svg .node.agent .pn{stroke:var(--color-ink-2)}
+.sdlc-svg .node.dark{fill:var(--color-ink);stroke:var(--color-ink)}
+.sdlc-svg .node.paper{fill:var(--color-paper-2);stroke:var(--color-line-2)}
+.sdlc-svg .node.ok{stroke:var(--color-verified);stroke-width:1.5}
+.sdlc-svg .node.sig{stroke:var(--color-signal);stroke-width:1.5}
+.sdlc-svg .term{fill:var(--color-dark-2);stroke:var(--color-dark-line-2);stroke-width:1}
+.sdlc-svg .bar{fill:var(--color-line)}.sdlc-svg .bar.fill{fill:var(--color-blue)}
+.sdlc-svg .e{fill:none;stroke:var(--color-line-2);stroke-width:1.25}
+.sdlc-svg .e.ink{stroke:var(--color-ink-2)}
+.sdlc-svg .e.thick{stroke-width:2}
+.sdlc-svg .e.hot{stroke:var(--color-blue);stroke-width:1.75}
+.sdlc-svg .e.dash{stroke-dasharray:3 4}
+.sdlc-svg .e.fb{stroke:var(--color-blue);stroke-dasharray:3 4;animation:sdlcDash 1.6s linear infinite}
+.sdlc-svg .e.darkline{stroke:var(--color-dark-line)}
+.sdlc-svg .ah{fill:var(--color-line-2)}
+.sdlc-svg .ah.ink{fill:var(--color-ink-2)}.sdlc-svg .ah.hot,.sdlc-svg .ah.fb{fill:var(--color-blue)}
+.sdlc-svg .pn{fill:#fff;stroke:var(--color-ink-2);stroke-width:1.25;transition:fill .34s var(--ease),stroke .34s var(--ease)}
+.sdlc-svg .pn.dark{fill:var(--color-ink)}
+.sdlc.is-live .sdlc-slide.on .pn{animation:sdlcPulse var(--cyc,6.4s) var(--ease) infinite;animation-delay:var(--nd,0s)}
+.sdlc-svg .node.dash{stroke:var(--color-ink-2);stroke-width:1.25;stroke-dasharray:4 3}
+/* artifact boxes above nodes & state chips: sequential blue highlight synced to the travelling dot */
+.sdlc-svg .ab{color:var(--color-line-2)}
+.sdlc-svg .ab rect{fill:var(--color-paper-2);stroke:currentColor;stroke-width:1}
+.sdlc-svg .ab text{font-family:var(--font-mono);font-size:10px;fill:var(--color-muted-ink)}
+.sdlc.is-live .sdlc-slide.on .ab.glow{animation:sdlcGlowColor var(--cyc,6.4s) infinite;animation-delay:var(--nd,0s)}
+.sdlc.is-live .sdlc-slide.on .ab.glow text{animation:sdlcGlowText var(--cyc,6.4s) infinite;animation-delay:var(--nd,0s)}
+.sdlc-svg .st{color:var(--color-line-2)}
+.sdlc-svg .st rect{fill:#fff;stroke:currentColor;stroke-width:1}
+.sdlc-svg .st text{font-family:var(--font-mono);font-size:11px;fill:var(--color-muted-ink)}
+.sdlc-svg .st.end text{fill:#fff;font-weight:600}
+.sdlc-svg .st.end{color:var(--color-ink)}
+.sdlc-svg .st.end rect{fill:var(--color-ink)}
+.sdlc-svg .st.end text{fill:#fff}
+.sdlc.is-live .sdlc-slide.on .st.glow{animation:sdlcGlowColor var(--cyc,6.4s) infinite;animation-delay:var(--nd,0s)}
+.sdlc.is-live .sdlc-slide.on .st.glow:not(.end) text{animation:sdlcGlowText var(--cyc,6.4s) infinite;animation-delay:var(--nd,0s)}
+.sdlc-svg .stg{color:var(--color-line-2)}
+.sdlc-svg .stg > rect{fill:none;stroke:currentColor;stroke-width:1;stroke-dasharray:3 3}
+.sdlc-svg .stg > text{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;fill:var(--color-muted-ink)}
+.sdlc.is-live .sdlc-slide.on .stg.glow{animation:sdlcGlowColor var(--cyc,6.4s) infinite;animation-delay:var(--nd,0s)}
+.sdlc.is-live .sdlc-slide.on .stg.glow > text{animation:sdlcGlowText var(--cyc,6.4s) infinite;animation-delay:var(--nd,0s)}
+.sdlc.is-live .sdlc-slide.on .st.glow:not(.end) rect{animation:sdlcGlowFill var(--cyc,6.4s) infinite;animation-delay:var(--nd,0s)}
+@keyframes sdlcGlowColor{0%,14%{color:var(--color-blue)}22%,100%{color:var(--color-line-2)}}
+@keyframes sdlcGlowText{0%,14%{fill:var(--color-blue)}22%,100%{fill:var(--color-muted-ink)}}
+@keyframes sdlcGlowFill{0%,14%{fill:#eef1fb}22%,100%{fill:#fff}}
+.sdlc.is-live .sdlc-slide.on .pn.dark{animation:none}
+@keyframes sdlcPulse{0%,16%,100%{fill:#fff;stroke:var(--color-ink-2)}8%{fill:var(--color-blue);stroke:var(--color-blue)}}
+@keyframes sdlcDash{to{stroke-dashoffset:-14}}
+.sdlc-svg .dot{fill:var(--color-blue);opacity:0;transition:opacity .3s}
+.sdlc-slide.on.motion .sdlc-svg .dot{opacity:1}
+.sdlc-slide:not(.on) *{animation-play-state:paused!important}
+@media (max-width:1100px){.sdlc-slide{grid-template-columns:250px minmax(0,1fr);gap:20px;padding:28px 24px 22px}.sdlc-slide.overview{padding-top:36px}.sdlc-evidence{grid-template-columns:230px minmax(0,1fr)}.sdlc-ohead{grid-template-columns:1fr;gap:.6rem;align-items:start}}
+@media (max-width:760px){
+  .sdlc-stage{aspect-ratio:auto}
+  .sdlc-slide,.sdlc-slide.overview{grid-template-columns:1fr;grid-template-rows:none;gap:14px;padding:24px 16px 18px}
+  .sdlc-main{gap:10px}
+  .sdlc-states{flex-wrap:wrap}
+  .sdlc-diagram{overflow-x:auto;justify-content:flex-start;padding:6px}
+  .sdlc-diagram svg{min-width:640px;height:auto}
+  .sdlc-evidence,.sdlc-evidence.shots{grid-template-columns:1fr;height:auto}
+  .sdlc-evidence.noimg{flex-direction:column}
+  .sdlc-rail .sdlc-lbl.first{margin-top:1rem}
+  .sdlc-shot{height:190px}
+  .sdlc-ctrl{flex-wrap:wrap;gap:.5rem .75rem}
+  .sdlc-tabs{order:2;flex-basis:100%}
+  .sdlc-arrows{order:1;margin-left:auto}
+  .sdlc-cap{display:none}
+  .sdlc-top{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.sdlc-track{transition:none}.sdlc-svg .e.fb{animation:none}}
+</style>
 </head>
 <body>
 <noscript><style>html.i18n-pending body{visibility:visible}</style></noscript>
@@ -598,10 +766,12 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
       <div class="shead rv">
         <div class="lbl" data-i18n="p2.lbl">02 · 机制</div>
         <div>
-          <h2 class="stmt"><span data-i18n-html="p2.stmt">四类机制，把约束升级为机器执行的闸门。</span></h2>
+          <h2 class="stmt"><span data-i18n-html="p2.stmt">AI 软件工厂把软件开发建模为一条全自动、可回放、24 小时运转的闭环</span></h2>
           <p class="lead" data-i18n="p2.lede">不依赖模型的聪明自觉。SPEC 驱动开发流程运转，机械验证给出二元裁决，质量门禁把架构违规挡在合并之前，知识蒸馏让框架越用越懂你的项目。</p>
         </div>
       </div>
+            <!-- ================= SDLC LOOP CAROUSEL (prototype) ================= -->
+      <figure class="sdlc rv" id="sdlc" data-proto-id="home-sdlc-carousel" role="region" aria-roledescription="carousel"><div class="sdlc-top" data-proto-id="home-sdlc-carousel-topbar"><b data-i18n="sdlc.top.k">FENIX SDLC LOOP · 五步闭环 · 从意图到软件制品</b><span class="sdlc-top-r"><span class="sdlc-live"><i class="dot"></i>LIVE</span><button class="sdlc-btn sdlc-btn-sm" type="button" data-sdlc-fs data-sdlc-k="sdlc.ctrl.fs" aria-pressed="false"><span class="ic-max"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span><span class="ic-min"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></span></button></span></div><div class="sdlc-viewport" data-proto-id="home-sdlc-carousel-stage"><div class="sdlc-stage"><div class="sdlc-segs" aria-hidden="true"><span class="sdlc-seg"><i></i></span><span class="sdlc-seg"><i></i></span><span class="sdlc-seg"><i></i></span><span class="sdlc-seg"><i></i></span><span class="sdlc-seg"><i></i></span><span class="sdlc-seg"><i></i></span></div><div class="sdlc-track"><div class="sdlc-slide overview" role="group" aria-roledescription="slide" aria-hidden="false" data-proto-id="home-sdlc-slide-0"><div class="sdlc-ohead"><div><div data-i18n="sdlc.o.hk" class="sdlc-k">OVERVIEW · 五步闭环</div><h3 data-i18n="sdlc.o.title">从用户意图到可上线生产的软件制品</h3></div><p data-i18n="sdlc.o.lede" class="sdlc-olede">Fenix 是一套 AI 软件工厂，把软件开发建模为一条可回放的闭环：需求、设计、实现、测试、验收五步均由 AI 自动推进。质量门禁在任何一步发现缺陷，都沿打回环回到实现重做，最终产生稳定的生产制品。</p></div><div class="sdlc-diagram" data-proto-id="home-sdlc-slide-0-diagram"><svg class="sdlc-svg" viewBox="0 -4 1136 458" role="img" aria-labelledby="sdlc.o.aria-t" preserveAspectRatio="xMidYMid meet" style="--cyc:8.4s"><title id="sdlc.o.aria-t" data-i18n="sdlc.o.aria">Fenix 闭环五步总图</title><text data-i18n="sdlc.o.k1" x="0" y="12" class="k">FENIX 闭环五步 · FIVE-STEP LOOP</text><text data-i18n="sdlc.o.k2" x="1136" y="12" class="k" text-anchor="end">INTENT → ARTIFACT</text><circle class="dot" r="3.4"><animateMotion begin="indefinite" dur="8.4s" calcMode="linear" keyPoints="0;0.2;0.4;0.6;0.8;1;1" keyTimes="0;0.143;0.286;0.429;0.571;0.714;1" repeatCount="indefinite" path="M79,148 H1049"/></circle><g class="ab"><rect x="15.0" y="34" width="128" height="26" rx="2"/><text data-i18n="sdlc.o.e0" x="79.0" y="50.5" text-anchor="middle">一句想法</text></g><path class="e hot" d="M79.0,60 L79.0,107.5"/><path class="ah hot" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(79.0,112) rotate(90.0)"/><g class="ab glow" style="--nd:1.2s"><rect x="209.0" y="34" width="128" height="26" rx="2"/><text data-i18n="sdlc.o.e1" x="273.0" y="50.5" text-anchor="middle">一份 SPEC</text></g><path class="e ink" d="M273.0,112 L273.0,64.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(273.0,60) rotate(-90.0)"/><g class="ab glow" style="--nd:2.4s"><rect x="403.0" y="34" width="128" height="26" rx="2"/><text data-i18n="sdlc.o.e2" x="467.0" y="50.5" text-anchor="middle">一个 worktree</text></g><path class="e ink" d="M467.0,112 L467.0,64.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(467.0,60) rotate(-90.0)"/><g class="ab glow" style="--nd:3.6s"><rect x="597.0" y="34" width="128" height="26" rx="2"/><text data-i18n="sdlc.o.e3" x="661.0" y="50.5" text-anchor="middle">一份报告</text></g><path class="e ink" d="M661.0,112 L661.0,64.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(661.0,60) rotate(-90.0)"/><g class="ab glow" style="--nd:4.8s"><rect x="791.0" y="34" width="128" height="26" rx="2"/><text data-i18n="sdlc.o.e4" x="855.0" y="50.5" text-anchor="middle">一个软件制品</text></g><path class="e ink" d="M855.0,112 L855.0,64.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(855.0,60) rotate(-90.0)"/><g class="ab glow" style="--nd:6.0s"><rect x="985.0" y="34" width="128" height="26" rx="2"/><text data-i18n="sdlc.o.e5" x="1049.0" y="50.5" text-anchor="middle">知识文档</text></g><path class="e ink" d="M1049.0,112 L1049.0,64.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(1049.0,60) rotate(-90.0)"/><rect class="node agent" x="0" y="112" width="158" height="72" rx="2" /><rect class="pn" x="9" y="121" width="8" height="8" style="--nd:0.0s"/><text data-i18n="sdlc.o.n0.t" x="79.0" y="145.0" class="n" text-anchor="middle">需求</text><text data-i18n="sdlc.o.n0.s0" x="79.0" y="159.0" class="s" text-anchor="middle">说清楚要做什么</text><path class="e ink" d="M158,148 L189.5,148.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(194,148) rotate(0.0)"/><rect class="node agent" x="194" y="112" width="158" height="72" rx="2" /><rect class="pn" x="203" y="121" width="8" height="8" style="--nd:1.2s"/><text data-i18n="sdlc.o.n1.t" x="273.0" y="145.0" class="n" text-anchor="middle">设计</text><text data-i18n="sdlc.o.n1.s0" x="273.0" y="159.0" class="s" text-anchor="middle">写 SPEC 与计划</text><path class="e ink" d="M352,148 L383.5,148.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(388,148) rotate(0.0)"/><rect class="node agent" x="388" y="112" width="158" height="72" rx="2" /><rect class="pn" x="397" y="121" width="8" height="8" style="--nd:2.4s"/><text data-i18n="sdlc.o.n2.t" x="467.0" y="145.0" class="n" text-anchor="middle">实现</text><text data-i18n="sdlc.o.n2.s0" x="467.0" y="159.0" class="s" text-anchor="middle">在 worktree 改代码</text><path class="e ink" d="M546,148 L577.5,148.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(582,148) rotate(0.0)"/><rect class="node agent" x="582" y="112" width="158" height="72" rx="2" /><rect class="pn" x="591" y="121" width="8" height="8" style="--nd:3.6s"/><text data-i18n="sdlc.o.n3.t" x="661.0" y="145.0" class="n" text-anchor="middle">测试</text><text data-i18n="sdlc.o.n3.s0" x="661.0" y="159.0" class="s" text-anchor="middle">跑场景收证据</text><path class="e ink" d="M740,148 L771.5,148.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(776,148) rotate(0.0)"/><rect class="node dash" x="776" y="112" width="158" height="72" rx="2" /><rect class="pn" x="785" y="121" width="8" height="8" style="--nd:4.8s"/><text data-i18n="sdlc.o.n4.t" x="855.0" y="145.0" class="n" text-anchor="middle">验收</text><text data-i18n="sdlc.o.n4.s0" x="855.0" y="159.0" class="s" text-anchor="middle">门禁裁决 · 出软件制品</text><path class="e ink" d="M934,148 L965.5,148.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(970,148) rotate(0.0)"/><rect class="node dark" x="970" y="112" width="158" height="72" rx="2" /><text data-i18n="sdlc.o.n5.t" x="1049.0" y="145.0" class="n w" text-anchor="middle">推送</text><text data-i18n="sdlc.o.n5.s0" x="1049.0" y="159.0" class="m w" text-anchor="middle">合并入主干</text><path class="e fb" d="M661,184 L661,220 L467,220 L467.0,188.5"/><path class="ah fb" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(467,184) rotate(-90.0)"/><text data-i18n="sdlc.o.fb" x="564" y="213" class="s b" text-anchor="middle">测试发现缺陷，打回修改</text><rect class="node paper" x="0" y="250" width="1136" height="90" rx="2" /><text data-i18n="sdlc.o.band" x="16" y="272" class="k">产物 · ARTIFACTS</text><rect class="node paper" x="16" y="282" width="200" height="36" rx="2" /><text data-i18n="sdlc.o.a0" x="116.0" y="303.5" class="m" text-anchor="middle">proposal / design / tasks</text><rect class="node paper" x="240" y="282" width="200" height="36" rx="2" /><text data-i18n="sdlc.o.a1" x="340.0" y="303.5" class="m" text-anchor="middle">实现分支</text><rect class="node paper" x="464" y="282" width="200" height="36" rx="2" /><text data-i18n="sdlc.o.a2" x="564.0" y="303.5" class="m" text-anchor="middle">验证报告</text><rect class="node paper" x="688" y="282" width="200" height="36" rx="2" /><text data-i18n="sdlc.o.a3" x="788.0" y="303.5" class="m" text-anchor="middle">软件制品</text><rect class="node paper" x="912" y="282" width="200" height="36" rx="2" /><text data-i18n="sdlc.o.a4" x="1012.0" y="303.5" class="m" text-anchor="middle">知识文档</text><g class="stg glow" style="--nd:0.0s"><rect x="16.0" y="386" width="88.2" height="64" rx="2"/><text data-i18n="sdlc.o.g0" x="60.099999999999994" y="405" text-anchor="middle">需求</text><g class="st glow" style="--nd:0.0s"><rect x="27.0" y="414" width="66.2" height="26" rx="2"/><text data-i18n="sdlc.o.st00" x="60.099999999999994" y="431.0" text-anchor="middle">drafted</text></g></g><g class="stg glow" style="--nd:1.2s"><rect x="149.9" y="386" width="190.4" height="64" rx="2"/><text data-i18n="sdlc.o.g1" x="245.12" y="405" text-anchor="middle">设计</text><g class="st glow" style="--nd:1.2s"><rect x="163.9" y="414" width="79.4" height="26" rx="2"/><text data-i18n="sdlc.o.st10" x="203.62" y="431.0" text-anchor="middle">reviewing</text></g><path class="e" d="M246.32,427.0 L265.8,427.0"/><path class="ah " d="M-6,-4 L4,0 L-6,4 Z" transform="translate(270.32,427.0) rotate(0.0)"/><g class="st glow" style="--nd:1.2s"><rect x="273.3" y="414" width="53.0" height="26" rx="2"/><text data-i18n="sdlc.o.st11" x="299.82" y="431.0" text-anchor="middle">ready</text></g></g><g class="stg glow" style="--nd:2.4s"><rect x="386.0" y="386" width="249.8" height="64" rx="2"/><text data-i18n="sdlc.o.g2" x="510.93999999999994" y="405" text-anchor="middle">实现</text><g class="st glow" style="--nd:2.4s"><rect x="400.0" y="414" width="99.2" height="26" rx="2"/><text data-i18n="sdlc.o.st20" x="449.64" y="431.0" text-anchor="middle">implementing</text></g><path class="e" d="M502.23999999999995,427.0 L521.7,427.0"/><path class="ah " d="M-6,-4 L4,0 L-6,4 Z" transform="translate(526.24,427.0) rotate(0.0)"/><g class="st glow" style="--nd:2.4s"><rect x="529.2" y="414" width="92.6" height="26" rx="2"/><text data-i18n="sdlc.o.st21" x="575.54" y="431.0" text-anchor="middle">implemented</text></g></g><g class="stg glow" style="--nd:3.6s"><rect x="681.6" y="386" width="197.0" height="64" rx="2"/><text data-i18n="sdlc.o.g3" x="780.06" y="405" text-anchor="middle">测试</text><g class="st glow" style="--nd:3.6s"><rect x="695.6" y="414" width="66.2" height="26" rx="2"/><text data-i18n="sdlc.o.st30" x="728.66" y="431.0" text-anchor="middle">testing</text></g><path class="e" d="M764.76,427.0 L784.3,427.0"/><path class="ah " d="M-6,-4 L4,0 L-6,4 Z" transform="translate(788.76,427.0) rotate(0.0)"/><g class="st glow" style="--nd:3.6s"><rect x="791.8" y="414" width="72.8" height="26" rx="2"/><text data-i18n="sdlc.o.st31" x="828.16" y="431.0" text-anchor="middle">verified</text></g></g><g class="stg glow" style="--nd:4.8s"><rect x="924.3" y="386" width="68.4" height="64" rx="2"/><text data-i18n="sdlc.o.g4" x="958.48" y="405" text-anchor="middle">验收</text><g class="st glow" style="--nd:4.8s"><rect x="935.3" y="414" width="46.4" height="26" rx="2"/><text data-i18n="sdlc.o.st40" x="958.48" y="431.0" text-anchor="middle">done</text></g></g><g class="stg glow" style="--nd:6.0s"><rect x="1038.4" y="386" width="81.6" height="64" rx="2"/><text data-i18n="sdlc.o.g5" x="1079.2" y="405" text-anchor="middle">推送</text><g class="st glow end" style="--nd:6.0s"><rect x="1049.4" y="414" width="59.6" height="26" rx="2"/><text data-i18n="sdlc.o.st50" x="1079.2" y="431.0" text-anchor="middle">pushed</text></g></g><path class="e" d="M112.05999999999999,427.0 L137.6,427.0"/><path class="ah " d="M-6,-4 L4,0 L-6,4 Z" transform="translate(142.06,427.0) rotate(0.0)"/><path class="e" d="M348.18,427.0 L373.7,427.0"/><path class="ah " d="M-6,-4 L4,0 L-6,4 Z" transform="translate(378.18,427.0) rotate(0.0)"/><path class="e" d="M643.6999999999999,427.0 L669.2,427.0"/><path class="ah " d="M-6,-4 L4,0 L-6,4 Z" transform="translate(673.6999999999999,427.0) rotate(0.0)"/><path class="e" d="M886.42,427.0 L911.9,427.0"/><path class="ah " d="M-6,-4 L4,0 L-6,4 Z" transform="translate(916.42,427.0) rotate(0.0)"/><path class="e" d="M1000.54,427.0 L1026.0,427.0"/><path class="ah " d="M-6,-4 L4,0 L-6,4 Z" transform="translate(1030.54,427.0) rotate(0.0)"/></svg></div></div><div class="sdlc-slide step" role="group" aria-roledescription="slide" aria-hidden="true" data-proto-id="home-sdlc-slide-1"><div class="sdlc-rail" data-proto-id="home-sdlc-slide-1-rail"><div data-i18n="sdlc.s1.rk" class="sdlc-k">STEP 01 / 05</div><h3 data-i18n-html="sdlc.s1.title">意图<span class="arr">→</span>需求文档</h3><p data-i18n="sdlc.s1.lede">用 /fenix-new 说出一句话需求，planner-plan 追问澄清边界与验收口径，把口头意图沉淀为 proposal、design、tasks 三份文档。架构决策第一次被写下来，而不是漂在聊天记录里。</p><div data-i18n="sdlc.s1.artk" class="sdlc-lbl first">产物 · ARTIFACTS</div><div class="sdlc-chips"><span data-i18n="sdlc.s1.art0" class="sdlc-chip">proposal.md</span><span data-i18n="sdlc.s1.art1" class="sdlc-chip">design.md</span><span data-i18n="sdlc.s1.art2" class="sdlc-chip">tasks.md</span></div><div data-i18n="sdlc.s1.actk" class="sdlc-lbl">参与者 · ACTORS</div><div class="sdlc-chips"><span data-i18n="sdlc.s1.act0" class="sdlc-chip blue">planner-plan</span><span data-i18n="sdlc.s1.act1" class="sdlc-chip blue">PM Engine</span></div><div data-i18n="sdlc.s1.stk" class="sdlc-lbl">状态 · STATES</div><div class="sdlc-chips"><span data-i18n="sdlc.s1.st0" class="sdlc-chip st">drafted</span><span data-i18n="sdlc.s1.st1" class="sdlc-chip st">reviewing</span><span data-i18n="sdlc.s1.st2" class="sdlc-chip st">ready</span></div></div><div class="sdlc-main"><div class="sdlc-states" aria-hidden="true"><span class="sdlc-state on">drafted</span><span class="sep">→</span><span class="sdlc-state on">reviewing</span><span class="sep">→</span><span class="sdlc-state">ready</span><span class="sep">→</span><span class="sdlc-state">implementing</span><span class="sep">→</span><span class="sdlc-state">implemented</span><span class="sep">→</span><span class="sdlc-state">testing</span><span class="sep">→</span><span class="sdlc-state">verified</span><span class="sep">→</span><span class="sdlc-state">done</span><span class="sep">→</span><span class="sdlc-state end">pushed</span></div><div class="sdlc-diagram" data-proto-id="home-sdlc-slide-1-diagram"><svg class="sdlc-svg" viewBox="0 0 800 350" role="img" aria-labelledby="sdlc.s1.aria-t" preserveAspectRatio="xMidYMid meet" ><title id="sdlc.s1.aria-t" data-i18n="sdlc.s1.aria">步骤 01 子图：一句意图经 /fenix-new 与 planner-plan 澄清，沉淀为 SPEC 三件套</title><text data-i18n="sdlc.s1.k" x="0" y="12" class="k">INTENT → SPEC · /fenix-new</text><circle class="dot" r="3.4"><animateMotion begin="indefinite" dur="5s" repeatCount="indefinite" path="M75,66 H635"/></circle><text data-i18n="sdlc.s1.k1" x="75" y="26" class="k" text-anchor="middle">INPUT</text><text data-i18n="sdlc.s1.k2" x="310" y="26" class="k" text-anchor="middle">AGENT</text><text data-i18n="sdlc.s1.k3" x="635" y="26" class="k" text-anchor="middle">OUTPUT</text><rect class="node" x="0" y="30" width="150" height="72" rx="2" /><rect class="pn" x="9" y="39" width="8" height="8" style="--nd:0.0s"/><text data-i18n="sdlc.s1.n1.t" x="75.0" y="63.0" class="n" text-anchor="middle">一句想法</text><text data-i18n="sdlc.s1.n1.s0" x="75.0" y="77.0" class="s" text-anchor="middle">用户意图 · 自然语言</text><path class="e ink" d="M150,66 L205.5,66.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(210,66) rotate(0.0)"/><rect class="node agent" x="210" y="30" width="200" height="72" rx="2" /><rect class="pn" x="219" y="39" width="8" height="8" style="--nd:1.1s"/><text data-i18n="sdlc.s1.n2.t" x="310.0" y="63.0" class="n" text-anchor="middle">planner-plan</text><text data-i18n="sdlc.s1.n2.s0" x="310.0" y="77.0" class="s" text-anchor="middle">追问 · 边界 · 验收口径</text><path class="e ink" d="M410,66 L465.5,66.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(470,66) rotate(0.0)"/><rect class="node" x="470" y="30" width="330" height="72" rx="2" /><rect class="pn" x="479" y="39" width="8" height="8" style="--nd:2.2s"/><text data-i18n="sdlc.s1.n3.t" x="635.0" y="56.0" class="n" text-anchor="middle">SPEC 三件套</text><text data-i18n="sdlc.s1.n3.s0" x="635.0" y="70.0" class="s" text-anchor="middle">proposal.md · design.md · tasks.md</text><text data-i18n="sdlc.s1.n3.s1" x="635.0" y="84.0" class="s" text-anchor="middle">spec/changes/&lt;name&gt;/</text><path class="e" d="M310,102 L310.0,133.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(310,138) rotate(90.0)"/><path class="e" d="M635,102 L635.0,133.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(635,138) rotate(90.0)"/><rect class="term" x="0" y="138" width="380" height="204" rx="2" /><path class="e darkline" d="M0,160 H380"/><circle cx="12" cy="149" r="3" fill="#404854"/><circle cx="22" cy="149" r="3" fill="#404854"/><circle cx="32" cy="149" r="3" fill="#404854"/><text data-i18n="sdlc.s1.tb" x="44" y="153" class="m d">FENIX · /FENIX-NEW · 澄清对话</text><text data-i18n="sdlc.s1.t.l0" x="14" y="186" class="m w">$ /fenix-new 给书签墙加按标签筛选</text><text data-i18n="sdlc.s1.t.l1" x="14" y="206" class="m d">&gt; Q1 标签筛选是单选还是多选？   用户：单选</text><text data-i18n="sdlc.s1.t.l2" x="14" y="226" class="m d">&gt; Q2 没有结果时怎么展示？       用户：空态</text><text data-i18n="sdlc.s1.t.l3" x="14" y="246" class="m g">✓ SPEC 已生成 · proposal / design / tasks</text><text data-i18n="sdlc.s1.t.l4" x="14" y="266" class="m g">✓ 建议执行模式 full · 14 tasks · 6 验收场景</text><text data-i18n="sdlc.s1.t.l5" x="14" y="286" class="m b">STATE  drafted → reviewing</text><rect class="node paper" x="410" y="138" width="390" height="204" rx="2" /><text data-i18n="sdlc.s1.pk" x="426" y="162" class="k">产物 · ARTIFACTS</text><text data-i18n="sdlc.s1.f.l0" x="426" y="184" class="m">spec/changes/bookmark-tag-filter/</text><text data-i18n="sdlc.s1.f.l1" x="426" y="204" class="m">├─ proposal.md    为什么做 · 验收口径</text><text data-i18n="sdlc.s1.f.l2" x="426" y="224" class="m">├─ design.md      怎么做 · 接口 · 数据</text><text data-i18n="sdlc.s1.f.l3" x="426" y="244" class="m">├─ specs/         验收场景与断言</text><text data-i18n="sdlc.s1.f.l4" x="426" y="264" class="m">└─ tasks.md       分步任务清单</text><text data-i18n="sdlc.s1.f.l5" x="426" y="284" class="m">.fenix/STATE.md  drafted → reviewing</text></svg></div><div class="sdlc-evidence shots" style="--n:2" data-proto-id="home-sdlc-slide-1-evidence"><figure class="sdlc-shot" data-proto-id="home-sdlc-slide-1-shot"><div class="imgwrap"><img src="assets/dash-project-specs.png" loading="lazy" data-lb="sdlc.s1.shot" alt="Dashboard 项目 SPEC 列表截图"></div><figcaption class="cap" data-i18n="sdlc.s1.shot">FIG · SPEC 账本 · Dashboard 截图</figcaption></figure><figure class="sdlc-shot" data-proto-id="home-sdlc-slide-1-shot-2"><div class="imgwrap"><img src="assets/dash-spec-doc-proposal.png" loading="lazy" data-lb="sdlc.s1.shot2" alt="SPEC 详情页点开 Document 后的 Proposal 文档弹窗截图"></div><figcaption class="cap" data-i18n="sdlc.s1.shot2">FIG · SPEC 详情 · Document 弹窗 · Proposal</figcaption></figure></div></div></div><div class="sdlc-slide step" role="group" aria-roledescription="slide" aria-hidden="true" data-proto-id="home-sdlc-slide-2"><div class="sdlc-rail" data-proto-id="home-sdlc-slide-2-rail"><div data-i18n="sdlc.s2.rk" class="sdlc-k">STEP 02 / 05</div><h3 data-i18n-html="sdlc.s2.title">需求<span class="arr">→</span>详细设计</h3><p data-i18n="sdlc.s2.lede">设计阶段把需求落成可执行的方案：接口契约、数据模型、验收场景一次写清；涉及界面时先出高保真原型，经浏览器批注确认后回填 SPEC。spec-review 独立评审方案的目的适配、漏洞与回归风险，通过即晋升 ready。</p><div data-i18n="sdlc.s2.artk" class="sdlc-lbl first">产物 · ARTIFACTS</div><div class="sdlc-chips"><span data-i18n="sdlc.s2.art0" class="sdlc-chip">design.md</span><span data-i18n="sdlc.s2.art1" class="sdlc-chip">verify.yaml</span><span data-i18n="sdlc.s2.art2" class="sdlc-chip">原型 HTML</span></div><div data-i18n="sdlc.s2.actk" class="sdlc-lbl">参与者 · ACTORS</div><div class="sdlc-chips"><span data-i18n="sdlc.s2.act0" class="sdlc-chip blue">spec-review</span><span data-i18n="sdlc.s2.act1" class="sdlc-chip blue">fenix-prototype</span><span data-i18n="sdlc.s2.act2" class="sdlc-chip blue">你 · 晋升 ready</span></div><div data-i18n="sdlc.s2.stk" class="sdlc-lbl">状态 · STATES</div><div class="sdlc-chips"><span data-i18n="sdlc.s2.st0" class="sdlc-chip st">reviewing</span><span data-i18n="sdlc.s2.st1" class="sdlc-chip st">ready</span><span data-i18n="sdlc.s2.st2" class="sdlc-chip st">blocked</span></div></div><div class="sdlc-main"><div class="sdlc-states" aria-hidden="true"><span class="sdlc-state">drafted</span><span class="sep">→</span><span class="sdlc-state on">reviewing</span><span class="sep">→</span><span class="sdlc-state on">ready</span><span class="sep">→</span><span class="sdlc-state">implementing</span><span class="sep">→</span><span class="sdlc-state">implemented</span><span class="sep">→</span><span class="sdlc-state">testing</span><span class="sep">→</span><span class="sdlc-state">verified</span><span class="sep">→</span><span class="sdlc-state">done</span><span class="sep">→</span><span class="sdlc-state end">pushed</span></div><div class="sdlc-diagram" data-proto-id="home-sdlc-slide-2-diagram"><svg class="sdlc-svg" viewBox="0 0 800 350" role="img" aria-labelledby="sdlc.s2.aria-t" preserveAspectRatio="xMidYMid meet" ><title id="sdlc.s2.aria-t" data-i18n="sdlc.s2.aria">步骤 02 子图：SPEC 经设计落成 design.md 与 verify.yaml，spec-review 评审后晋升 ready</title><text data-i18n="sdlc.s2.k" x="0" y="12" class="k">SPEC → DESIGN · spec-review</text><circle class="dot" r="3.4"><animateMotion begin="indefinite" dur="6s" repeatCount="indefinite" path="M85,66 H585 V154"/></circle><text data-i18n="sdlc.s2.k1" x="85" y="26" class="k" text-anchor="middle">INPUT</text><text data-i18n="sdlc.s2.k2" x="340" y="26" class="k" text-anchor="middle">DESIGN</text><text data-i18n="sdlc.s2.k3" x="655" y="26" class="k" text-anchor="middle">AGENT</text><rect class="node" x="0" y="30" width="170" height="72" rx="2" /><rect class="pn" x="9" y="39" width="8" height="8" style="--nd:0.0s"/><text data-i18n="sdlc.s2.n1.t" x="85.0" y="63.0" class="n" text-anchor="middle">SPEC 三件套</text><text data-i18n="sdlc.s2.n1.s0" x="85.0" y="77.0" class="s" text-anchor="middle">drafted · 待评审</text><path class="e ink" d="M170,66 L225.5,66.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(230,66) rotate(0.0)"/><rect class="node" x="230" y="30" width="220" height="72" rx="2" /><rect class="pn" x="239" y="39" width="8" height="8" style="--nd:1.1s"/><text data-i18n="sdlc.s2.n2.t" x="340.0" y="56.0" class="n" text-anchor="middle">design.md</text><text data-i18n="sdlc.s2.n2.s0" x="340.0" y="70.0" class="s" text-anchor="middle">接口契约 · 数据模型</text><text data-i18n="sdlc.s2.n2.s1" x="340.0" y="84.0" class="s" text-anchor="middle">验收场景 verify.yaml</text><path class="e ink" d="M450,66 L505.5,66.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(510,66) rotate(0.0)"/><rect class="node agent" x="510" y="30" width="290" height="72" rx="2" /><rect class="pn" x="519" y="39" width="8" height="8" style="--nd:2.2s"/><text data-i18n="sdlc.s2.n3.t" x="655.0" y="63.0" class="n" text-anchor="middle">spec-review</text><text data-i18n="sdlc.s2.n3.s0" x="655.0" y="77.0" class="s" text-anchor="middle">独立评审 · 只读 · 单轮</text><path class="e" d="M585,102 L585.0,133.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(585,138) rotate(90.0)"/><text data-i18n="sdlc.s2.v1" x="585" y="120" class="s g" text-anchor="middle">approved / repaired</text><path class="e" d="M725,102 L725.0,133.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(725,138) rotate(90.0)"/><text data-i18n="sdlc.s2.v2" x="725" y="120" class="s r" text-anchor="middle">rejected</text><rect class="node ok" x="521" y="138" width="128" height="32" rx="2" /><text data-i18n="sdlc.s2.c1" x="585.0" y="157.5" class="s" text-anchor="middle">ready · 就绪</text><rect class="node sig" x="661" y="138" width="128" height="32" rx="2" /><text data-i18n="sdlc.s2.c2" x="725.0" y="157.5" class="s" text-anchor="middle">blocked · 等人工</text><text data-i18n="sdlc.s2.n1t" x="521" y="200" class="s">晋升后进入 PM Engine 调度池</text><text data-i18n="sdlc.s2.n2t" x="521" y="220" class="s">gates.promote_mode = manual 时</text><text data-i18n="sdlc.s2.n3t" x="521" y="240" class="s">由你在 Dashboard 点「晋升 ready」</text><path class="e" d="M340,102 L340.0,133.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(340,138) rotate(90.0)"/><rect class="node paper" x="0" y="138" width="470" height="204" rx="2" /><text data-i18n="sdlc.s2.pk" x="16" y="162" class="k">设计产物 · DESIGN OUTPUTS</text><text data-i18n="sdlc.s2.d.l0" x="16" y="184" class="m">design.md</text><text data-i18n="sdlc.s2.d.l1" x="16" y="204" class="m">├─ 架构决策与取舍</text><text data-i18n="sdlc.s2.d.l2" x="16" y="224" class="m">├─ 接口契约 API / 事件</text><text data-i18n="sdlc.s2.d.l3" x="16" y="244" class="m">├─ 数据模型与迁移</text><text data-i18n="sdlc.s2.d.l4" x="16" y="264" class="m">└─ 非功能目标</text><text data-i18n="sdlc.s2.d.l5" x="16" y="284" class="m">verify.yaml · 场景 web / api / cli</text><path class="e" d="M262,174 V326"/><text data-i18n="sdlc.s2.pq" x="278" y="184" class="s b">涉及界面？先出原型</text><rect class="node paper" x="278" y="196" width="176" height="26" rx="2" /><text data-i18n="sdlc.s2.pr1" x="366.0" y="212.5" class="s" text-anchor="middle">fenix-prototype 原型</text><path class="e" d="M366,222 L366.0,231.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(366,236) rotate(90.0)"/><rect class="node paper" x="278" y="236" width="176" height="26" rx="2" /><text data-i18n="sdlc.s2.pr2" x="366.0" y="252.5" class="s" text-anchor="middle">浏览器批注 · 迭代</text><path class="e" d="M366,262 L366.0,271.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(366,276) rotate(90.0)"/><rect class="node" x="278" y="276" width="176" height="26" rx="2" /><text data-i18n="sdlc.s2.pr3" x="366.0" y="292.5" class="s" text-anchor="middle">认可 → 回填 SPEC</text><text data-i18n="sdlc.s2.pn" x="278" y="328" class="s">原型入库 = UI 真相源</text></svg></div><div class="sdlc-evidence shots" style="--n:3" data-proto-id="home-sdlc-slide-2-evidence"><figure class="sdlc-shot" data-proto-id="home-sdlc-slide-2-shot"><div class="imgwrap"><img src="assets/dash-spec-doc-design.png" loading="lazy" data-lb="sdlc.s2.shot1" alt="SPEC 文档弹窗中选中 design.md 的截图"></div><figcaption class="cap" data-i18n="sdlc.s2.shot1">FIG · Document 弹窗 · design.md</figcaption></figure><figure class="sdlc-shot" data-proto-id="home-sdlc-slide-2-shot-2"><div class="imgwrap"><img src="assets/dash-spec-timeline-review.png" loading="lazy" data-lb="sdlc.s2.shot2" alt="运行时间轴中 Spec review Agent 节点及其评审输出"></div><figcaption class="cap" data-i18n="sdlc.s2.shot2">FIG · Run timeline · Spec review 输出</figcaption></figure><figure class="sdlc-shot" data-proto-id="home-sdlc-slide-2-shot-3"><div class="imgwrap"><img src="assets/proto-annotate.png" loading="lazy" data-lb="sdlc.s2.shot3" alt="高保真原型页面与批注面板截图"></div><figcaption class="cap" data-i18n="sdlc.s2.shot3">FIG · 原型页面 · 浏览器批注</figcaption></figure></div></div></div><div class="sdlc-slide step" role="group" aria-roledescription="slide" aria-hidden="true" data-proto-id="home-sdlc-slide-3"><div class="sdlc-rail" data-proto-id="home-sdlc-slide-3-rail"><div data-i18n="sdlc.s3.rk" class="sdlc-k">STEP 03 / 05</div><h3 data-i18n-html="sdlc.s3.title">设计<span class="arr">→</span>代码实现</h3><p data-i18n="sdlc.s3.lede">daemon 按文件变化唤醒，通常几秒内由 PM Engine 派发；implementer 在独立 git worktree 里逐任务实现、逐项勾选 tasks.md。并行的 SPEC 各改各的工作区互不污染，完成后 merge-back 合并回主树，run 结束 worktree 自动清理。</p><div data-i18n="sdlc.s3.artk" class="sdlc-lbl first">产物 · ARTIFACTS</div><div class="sdlc-chips"><span data-i18n="sdlc.s3.art0" class="sdlc-chip">实现分支</span><span data-i18n="sdlc.s3.art1" class="sdlc-chip">commits</span><span data-i18n="sdlc.s3.art2" class="sdlc-chip">tasks.md ✓</span></div><div data-i18n="sdlc.s3.actk" class="sdlc-lbl">参与者 · ACTORS</div><div class="sdlc-chips"><span data-i18n="sdlc.s3.act0" class="sdlc-chip blue">implementer</span><span data-i18n="sdlc.s3.act1" class="sdlc-chip blue">code-review</span><span data-i18n="sdlc.s3.act2" class="sdlc-chip blue">repair</span></div><div data-i18n="sdlc.s3.stk" class="sdlc-lbl">状态 · STATES</div><div class="sdlc-chips"><span data-i18n="sdlc.s3.st0" class="sdlc-chip st">ready</span><span data-i18n="sdlc.s3.st1" class="sdlc-chip st">implementing</span><span data-i18n="sdlc.s3.st2" class="sdlc-chip st">implemented</span></div></div><div class="sdlc-main"><div class="sdlc-states" aria-hidden="true"><span class="sdlc-state">drafted</span><span class="sep">→</span><span class="sdlc-state">reviewing</span><span class="sep">→</span><span class="sdlc-state on">ready</span><span class="sep">→</span><span class="sdlc-state on">implementing</span><span class="sep">→</span><span class="sdlc-state on">implemented</span><span class="sep">→</span><span class="sdlc-state">testing</span><span class="sep">→</span><span class="sdlc-state">verified</span><span class="sep">→</span><span class="sdlc-state">done</span><span class="sep">→</span><span class="sdlc-state end">pushed</span></div><div class="sdlc-diagram" data-proto-id="home-sdlc-slide-3-diagram"><svg class="sdlc-svg" viewBox="0 0 800 350" role="img" aria-labelledby="sdlc.s3.aria-t" preserveAspectRatio="xMidYMid meet" ><title id="sdlc.s3.aria-t" data-i18n="sdlc.s3.aria">步骤 03 子图：ready 的 SPEC 被 PM Engine 派发到独立 worktree，implementer 逐任务实现并合并回主干</title><text data-i18n="sdlc.s3.k" x="0" y="12" class="k">DESIGN → CODE · implementer · worktree</text><circle class="dot" r="3.4"><animateMotion begin="indefinite" dur="5s" repeatCount="indefinite" path="M65,66 H625"/></circle><text data-i18n="sdlc.s3.k1" x="65" y="26" class="k" text-anchor="middle">STATE</text><text data-i18n="sdlc.s3.k2" x="290" y="26" class="k" text-anchor="middle">ISOLATION</text><text data-i18n="sdlc.s3.k3" x="625" y="26" class="k" text-anchor="middle">AGENT</text><rect class="node" x="0" y="30" width="130" height="72" rx="2" /><rect class="pn" x="9" y="39" width="8" height="8" style="--nd:0.0s"/><text data-i18n="sdlc.s3.n1.t" x="65.0" y="63.0" class="n" text-anchor="middle">ready</text><text data-i18n="sdlc.s3.n1.s0" x="65.0" y="77.0" class="s" text-anchor="middle">就绪 · 调度池</text><path class="e ink" d="M130,66 L195.5,66.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(200,66) rotate(0.0)"/><text data-i18n="sdlc.s3.a1" x="165" y="58" class="s" text-anchor="middle">调度派发</text><rect class="node" x="200" y="30" width="180" height="72" rx="2" /><rect class="pn" x="209" y="39" width="8" height="8" style="--nd:1.1s"/><text data-i18n="sdlc.s3.n2.t" x="290.0" y="63.0" class="n" text-anchor="middle">git worktree</text><text data-i18n="sdlc.s3.n2.s0" x="290.0" y="77.0" class="s" text-anchor="middle">spec/&lt;name&gt; · 独立工作区</text><path class="e ink" d="M380,66 L445.5,66.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(450,66) rotate(0.0)"/><rect class="node agent" x="450" y="30" width="350" height="72" rx="2" /><rect class="pn" x="459" y="39" width="8" height="8" style="--nd:2.2s"/><text data-i18n="sdlc.s3.n3.t" x="625.0" y="56.0" class="n" text-anchor="middle">implementer</text><text data-i18n="sdlc.s3.n3.s0" x="625.0" y="70.0" class="s" text-anchor="middle">逐任务实现 · 逐项勾选 tasks.md</text><text data-i18n="sdlc.s3.n3.s1" x="625.0" y="84.0" class="s" text-anchor="middle">commit → merge-back 主干</text><path class="e" d="M290,102 L290.0,133.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(290,138) rotate(90.0)"/><path class="e" d="M625,102 L625.0,133.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(625,138) rotate(90.0)"/><rect class="node" x="0" y="138" width="380" height="204" rx="2" /><text data-i18n="sdlc.s3.pk" x="12" y="162" class="k">WORKTREE 隔离 · 并行 SPEC 互不污染</text><path class="e ink thick" d="M16,316 H364"/><text data-i18n="sdlc.s3.main" x="364" y="334" class="s" text-anchor="end">main · 主干</text><path class="e" d="M40,316 L40,216 L130,216 L130.0,316.0"/><rect class="pn" x="36" y="212" width="8" height="8" style="--nd:3.3s"/><text data-i18n="sdlc.s3.l0" x="50" y="208" class="s">spec-a</text><text data-i18n="sdlc.s3.m0" x="122" y="308" class="s" text-anchor="end">merge-back</text><path class="e" d="M150,316 L150,246 L250,246 L250.0,316.0"/><rect class="pn" x="146" y="242" width="8" height="8" style="--nd:4.4s"/><text data-i18n="sdlc.s3.l1" x="160" y="238" class="s">spec-b</text><text data-i18n="sdlc.s3.m1" x="242" y="308" class="s" text-anchor="end">merge-back</text><path class="e" d="M270,316 L270,276 L350,276 L350.0,316.0"/><rect class="pn" x="266" y="272" width="8" height="8" style="--nd:5.5s"/><text data-i18n="sdlc.s3.l2" x="280" y="268" class="s">spec-c</text><text data-i18n="sdlc.s3.m2" x="342" y="308" class="s" text-anchor="end">merge-back</text><rect class="node paper" x="410" y="138" width="390" height="204" rx="2" /><text data-i18n="sdlc.s3.tk" x="426" y="162" class="m">tasks.md · 进度 11 / 14</text><rect class="bar" x="426" y="170" width="358" height="4" rx="2" /><rect class="bar fill" x="426" y="170" width="281" height="4" rx="2" /><text data-i18n="sdlc.s3.t.l0" x="426" y="194" class="m">[x] 1.1 数据模型 Bookmark.tag</text><text data-i18n="sdlc.s3.t.l1" x="426" y="214" class="m">[x] 1.2 GET /api/bookmarks?tag=</text><text data-i18n="sdlc.s3.t.l2" x="426" y="234" class="m">[x] 1.3 前端标签 chips 与筛选</text><text data-i18n="sdlc.s3.t.l3" x="426" y="254" class="m">[ ] 1.4 空态与错误态</text><text data-i18n="sdlc.s3.t.l4" x="426" y="274" class="m">[ ] 1.5 回归场景补进 verify.yaml</text><text data-i18n="sdlc.s3.t.l5" x="426" y="294" class="m lb">→ commit  feat(bookmark): tag filter</text></svg></div><div class="sdlc-evidence shots" style="--n:3" data-proto-id="home-sdlc-slide-3-evidence"><figure class="sdlc-shot" data-proto-id="home-sdlc-slide-3-shot"><div class="imgwrap"><img src="assets/dash-activities.png" loading="lazy" data-lb="sdlc.s3.shot" alt="Dashboard Operations 活动列表截图"></div><figcaption class="cap" data-i18n="sdlc.s3.shot">FIG · Operations 活动列表 · Dashboard 截图</figcaption></figure><figure class="sdlc-shot" data-proto-id="home-sdlc-slide-3-shot-2"><div class="imgwrap"><img src="assets/dash-spec-tasks.png" loading="lazy" data-lb="sdlc.s3.shot2" alt="SPEC 详情页 Task list 任务进度区：完成率、进度条与分组勾选的任务清单（add-english-titles-for-active-specs）"></div><figcaption class="cap" data-i18n="sdlc.s3.shot2">FIG · SPEC 详情 · Task list 任务进度</figcaption></figure><figure class="sdlc-shot" data-proto-id="home-sdlc-slide-3-shot-3"><div class="imgwrap"><img src="assets/dash-spec-timeline-dev.png" loading="lazy" data-lb="sdlc.s3.shot3" alt="运行时间轴中 Dev Agent 节点及其交付摘要"></div><figcaption class="cap" data-i18n="sdlc.s3.shot3">FIG · Run timeline · Dev Agent 输出</figcaption></figure></div></div></div><div class="sdlc-slide step" role="group" aria-roledescription="slide" aria-hidden="true" data-proto-id="home-sdlc-slide-4"><div class="sdlc-rail" data-proto-id="home-sdlc-slide-4-rail"><div data-i18n="sdlc.s4.rk" class="sdlc-k">STEP 04 / 05</div><h3 data-i18n-html="sdlc.s4.title">实现<span class="arr">→</span>验证报告</h3><p data-i18n="sdlc.s4.lede">verifier 启动被测实例，按 verify.yaml 逐条执行 web / api / cli 场景并留存证据，产出验证报告；planner-judge 只读报告给出二元裁决，零 LLM 门禁不依赖模型自觉。通过进入 verified，发现缺陷则 bug-found 打回实现，预算与熔断约束轮次。</p><div data-i18n="sdlc.s4.artk" class="sdlc-lbl first">产物 · ARTIFACTS</div><div class="sdlc-chips"><span data-i18n="sdlc.s4.art0" class="sdlc-chip">验证报告</span><span data-i18n="sdlc.s4.art1" class="sdlc-chip">evidence/</span><span data-i18n="sdlc.s4.art2" class="sdlc-chip">verdict</span></div><div data-i18n="sdlc.s4.actk" class="sdlc-lbl">参与者 · ACTORS</div><div class="sdlc-chips"><span data-i18n="sdlc.s4.act0" class="sdlc-chip blue">verifier</span><span data-i18n="sdlc.s4.act1" class="sdlc-chip blue">planner-judge</span><span data-i18n="sdlc.s4.act2" class="sdlc-chip blue">code-fix</span></div><div data-i18n="sdlc.s4.stk" class="sdlc-lbl">状态 · STATES</div><div class="sdlc-chips"><span data-i18n="sdlc.s4.st0" class="sdlc-chip st">implemented</span><span data-i18n="sdlc.s4.st1" class="sdlc-chip st">testing</span><span data-i18n="sdlc.s4.st2" class="sdlc-chip st">verified</span><span data-i18n="sdlc.s4.st3" class="sdlc-chip st">bug-found</span></div></div><div class="sdlc-main"><div class="sdlc-states" aria-hidden="true"><span class="sdlc-state">drafted</span><span class="sep">→</span><span class="sdlc-state">reviewing</span><span class="sep">→</span><span class="sdlc-state">ready</span><span class="sep">→</span><span class="sdlc-state">implementing</span><span class="sep">→</span><span class="sdlc-state on">implemented</span><span class="sep">→</span><span class="sdlc-state on">testing</span><span class="sep">→</span><span class="sdlc-state on">verified</span><span class="sep">→</span><span class="sdlc-state">done</span><span class="sep">→</span><span class="sdlc-state end">pushed</span></div><div class="sdlc-diagram" data-proto-id="home-sdlc-slide-4-diagram"><svg class="sdlc-svg" viewBox="0 0 800 350" role="img" aria-labelledby="sdlc.s4.aria-t" preserveAspectRatio="xMidYMid meet" ><title id="sdlc.s4.aria-t" data-i18n="sdlc.s4.aria">步骤 04 子图：verifier 启动实例执行 web/api/cli 场景产出验证报告，planner-judge 门禁裁决，通过 verified、缺陷打回</title><text data-i18n="sdlc.s4.k" x="0" y="12" class="k">CODE → VERIFY · verifier · planner-judge</text><circle class="dot" r="3.4"><animateMotion begin="indefinite" dur="6s" repeatCount="indefinite" path="M65,66 H620 V140"/></circle><text data-i18n="sdlc.s4.k1" x="65" y="26" class="k" text-anchor="middle">STATE</text><text data-i18n="sdlc.s4.k2" x="300" y="26" class="k" text-anchor="middle">AGENT</text><text data-i18n="sdlc.s4.k3" x="620" y="26" class="k" text-anchor="middle">OUTPUT</text><rect class="node" x="0" y="30" width="130" height="72" rx="2" /><rect class="pn" x="9" y="39" width="8" height="8" style="--nd:0.0s"/><text data-i18n="sdlc.s4.n1.t" x="65.0" y="63.0" class="n" text-anchor="middle">implemented</text><text data-i18n="sdlc.s4.n1.s0" x="65.0" y="77.0" class="s" text-anchor="middle">已实现 · 启动验证</text><path class="e ink" d="M130,66 L195.5,66.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(200,66) rotate(0.0)"/><text data-i18n="sdlc.s4.a1" x="165" y="58" class="s" text-anchor="middle">启动实例</text><rect class="node agent" x="200" y="30" width="200" height="72" rx="2" /><rect class="pn" x="209" y="39" width="8" height="8" style="--nd:1.1s"/><text data-i18n="sdlc.s4.n2.t" x="300.0" y="56.0" class="n" text-anchor="middle">verifier</text><text data-i18n="sdlc.s4.n2.s0" x="300.0" y="70.0" class="s" text-anchor="middle">web · api · cli 场景逐条执行</text><text data-i18n="sdlc.s4.n2.s1" x="300.0" y="84.0" class="s" text-anchor="middle">证据落盘 · BASE_URL</text><path class="e ink" d="M400,66 L435.5,66.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(440,66) rotate(0.0)"/><rect class="node" x="440" y="30" width="360" height="72" rx="2" /><rect class="pn" x="449" y="39" width="8" height="8" style="--nd:2.2s"/><text data-i18n="sdlc.s4.n3.t" x="620.0" y="56.0" class="n" text-anchor="middle">验证报告</text><text data-i18n="sdlc.s4.n3.s0" x="620.0" y="70.0" class="s" text-anchor="middle">场景结果 · 截图 · 日志</text><text data-i18n="sdlc.s4.n3.s1" x="620.0" y="84.0" class="s" text-anchor="middle">report.md + evidence/</text><path class="e" d="M620,102 L620.0,133.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(620,138) rotate(90.0)"/><rect class="node" x="0" y="138" width="380" height="204" rx="2" /><text data-i18n="sdlc.s4.gk" x="12" y="162" class="k">PLANNER-JUDGE · 零 LLM 门禁</text><path class="e ink" d="M410,200 L274.5,200.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(270,200) rotate(180.0)"/><rect class="node agent" x="110" y="178" width="160" height="44" rx="2" /><text data-i18n="sdlc.s4.g.t" x="190" y="197" class="n" text-anchor="middle">planner-judge</text><text data-i18n="sdlc.s4.g.s" x="190" y="212" class="s" text-anchor="middle">只认证据 · 二元裁决</text><path class="e" d="M190,222 L190,238 L110,238 L110.0,249.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(110,254) rotate(90.0)"/><path class="e" d="M190,222 L190,238 L290,238 L290.0,249.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(290,254) rotate(90.0)"/><rect class="node ok" x="40" y="254" width="140" height="32" rx="2" /><text data-i18n="sdlc.s4.c1" x="110.0" y="273.5" class="s" text-anchor="middle">✓ verified · 门禁通过</text><rect class="node sig" x="220" y="254" width="140" height="32" rx="2" /><text data-i18n="sdlc.s4.c2" x="290.0" y="273.5" class="s" text-anchor="middle">✗ bug-found · 打回修复</text><path class="e fb" d="M290,286 L290,314 L20,314 L20.0,106.5"/><path class="ah fb" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(20,102) rotate(-90.0)"/><text data-i18n="sdlc.s4.fb" x="160" y="305" class="s b">修复重派 · 计入预算与熔断</text><rect class="node paper" x="410" y="138" width="390" height="204" rx="2" /><text data-i18n="sdlc.s4.rp" x="426" y="162" class="m">report.md · bookmark-tag-filter</text><text data-i18n="sdlc.s4.r.l0" x="426" y="184" class="m lg">✓ web   列表按标签筛选生效 · s3-page-filtered.png</text><text data-i18n="sdlc.s4.r.l1" x="426" y="204" class="m lg">✓ api   GET /api/bookmarks?tag=x → 200 · 3 items</text><text data-i18n="sdlc.s4.r.l2" x="426" y="224" class="m lg">✓ cli   重复链接拒绝 · exit 1</text><text data-i18n="sdlc.s4.r.l3" x="426" y="244" class="m lr">✗ api   空标签参数 → 500 · 期望 200</text><text data-i18n="sdlc.s4.r.l5" x="426" y="284" class="m lb">预算 attempts 2 / 5 · 连续失败 1 / 3 · 未熔断</text></svg></div><div class="sdlc-evidence shots" style="--n:3" data-proto-id="home-sdlc-slide-4-evidence"><figure class="sdlc-shot" data-proto-id="home-sdlc-slide-4-shot"><div class="imgwrap"><img src="assets/dash-spec-detail.png" loading="lazy" data-lb="sdlc.s4.shot" alt="Dashboard SPEC 详情页截图，任务与质量门进度"></div><figcaption class="cap" data-i18n="sdlc.s4.shot">FIG · SPEC 详情 · Quality gates 6 / 6 · Dashboard 截图</figcaption></figure><figure class="sdlc-shot" data-proto-id="home-sdlc-slide-4-shot-2"><div class="imgwrap"><img src="assets/dash-spec-scenarios.png" loading="lazy" data-lb="sdlc.s4.shot2" alt="SPEC 详情页 Scenario results 页签，逐场景逐断言的通过/失败结果"></div><figcaption class="cap" data-i18n="sdlc.s4.shot2">FIG · SPEC 详情 · Scenario results 页签</figcaption></figure><figure class="sdlc-shot" data-proto-id="home-sdlc-slide-4-shot-3"><div class="imgwrap"><img src="assets/dash-spec-bugs.png" loading="lazy" data-lb="sdlc.s4.shot3" alt="SPEC 详情页 Bug list 页签，缺陷记录含关联场景、断言类型与证据截图"></div><figcaption class="cap" data-i18n="sdlc.s4.shot3">FIG · SPEC 详情 · Bug list 页签</figcaption></figure></div></div></div><div class="sdlc-slide step" role="group" aria-roledescription="slide" aria-hidden="true" data-proto-id="home-sdlc-slide-5"><div class="sdlc-rail" data-proto-id="home-sdlc-slide-5-rail"><div data-i18n="sdlc.s5.rk" class="sdlc-k">STEP 05 / 05</div><h3 data-i18n-html="sdlc.s5.title">验证通过<span class="arr">→</span>软件制品</h3><p data-i18n="sdlc.s5.lede">验证全绿的 SPEC 停在 done，等你用 /fenix-approve 审阅改动并推送，这是全流程唯一的人工门禁；推送后合并入主干，交给你现有的发布流水线上线。验收断言与架构决策同时回沉为仓库知识，供下一个 SPEC 直接继承。</p><div data-i18n="sdlc.s5.artk" class="sdlc-lbl first">产物 · ARTIFACTS</div><div class="sdlc-chips"><span data-i18n="sdlc.s5.art0" class="sdlc-chip">push</span><span data-i18n="sdlc.s5.art1" class="sdlc-chip">main</span><span data-i18n="sdlc.s5.art2" class="sdlc-chip">Knowledge Atlas</span></div><div data-i18n="sdlc.s5.actk" class="sdlc-lbl">参与者 · ACTORS</div><div class="sdlc-chips"><span data-i18n="sdlc.s5.act0" class="sdlc-chip blue">你 · /fenix-approve</span><span data-i18n="sdlc.s5.act1" class="sdlc-chip blue">CI / CD</span><span data-i18n="sdlc.s5.act2" class="sdlc-chip blue">知识蒸馏</span></div><div data-i18n="sdlc.s5.stk" class="sdlc-lbl">状态 · STATES</div><div class="sdlc-chips"><span data-i18n="sdlc.s5.st0" class="sdlc-chip st">verified</span><span data-i18n="sdlc.s5.st1" class="sdlc-chip st">done</span><span data-i18n="sdlc.s5.st2" class="sdlc-chip st">pushed</span><span data-i18n="sdlc.s5.st3" class="sdlc-chip st">archived</span></div></div><div class="sdlc-main"><div class="sdlc-states" aria-hidden="true"><span class="sdlc-state">drafted</span><span class="sep">→</span><span class="sdlc-state">reviewing</span><span class="sep">→</span><span class="sdlc-state">ready</span><span class="sep">→</span><span class="sdlc-state">implementing</span><span class="sep">→</span><span class="sdlc-state">implemented</span><span class="sep">→</span><span class="sdlc-state">testing</span><span class="sep">→</span><span class="sdlc-state on">verified</span><span class="sep">→</span><span class="sdlc-state on">done</span><span class="sep">→</span><span class="sdlc-state on end">pushed</span></div><div class="sdlc-diagram" data-proto-id="home-sdlc-slide-5-diagram"><svg class="sdlc-svg" viewBox="0 0 800 350" role="img" aria-labelledby="sdlc.s5.aria-t" preserveAspectRatio="xMidYMid meet" ><title id="sdlc.s5.aria-t" data-i18n="sdlc.s5.aria">步骤 05 子图：验证通过的 SPEC 经 /fenix-approve 唯一人工门推送入主干并发布为软件制品，验收断言与决策回沉为仓库知识</title><text data-i18n="sdlc.s5.k" x="0" y="12" class="k">VERIFIED → ARTIFACT · /fenix-approve</text><circle class="dot" r="3.4"><animateMotion begin="indefinite" dur="6s" repeatCount="indefinite" path="M70,66 H620 V140"/></circle><text data-i18n="sdlc.s5.k1" x="70" y="26" class="k" text-anchor="middle">STATE</text><text data-i18n="sdlc.s5.k2" x="300" y="26" class="k" text-anchor="middle">HUMAN GATE</text><text data-i18n="sdlc.s5.k3" x="620" y="26" class="k" text-anchor="middle">TERMINAL</text><rect class="node" x="0" y="30" width="140" height="72" rx="2" /><rect class="pn" x="9" y="39" width="8" height="8" style="--nd:0.0s"/><text data-i18n="sdlc.s5.n1.t" x="70.0" y="63.0" class="n" text-anchor="middle">done</text><text data-i18n="sdlc.s5.n1.s0" x="70.0" y="77.0" class="s" text-anchor="middle">待审批 · 验证全绿</text><path class="e ink" d="M140,66 L195.5,66.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(200,66) rotate(0.0)"/><text data-i18n="sdlc.s5.a1" x="170" y="58" class="s" text-anchor="middle">审阅改动</text><rect class="node agent" x="200" y="30" width="200" height="72" rx="2" /><rect class="pn" x="209" y="39" width="8" height="8" style="--nd:1.1s"/><text data-i18n="sdlc.s5.n2.t" x="300.0" y="63.0" class="n" text-anchor="middle">/fenix-approve</text><text data-i18n="sdlc.s5.n2.s0" x="300.0" y="77.0" class="s" text-anchor="middle">唯一人工门禁 · 你来拍板</text><path class="e ink" d="M400,66 L435.5,66.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(440,66) rotate(0.0)"/><text data-i18n="sdlc.s5.a2" x="420" y="58" class="s" text-anchor="middle">push</text><rect class="node dark" x="440" y="30" width="360" height="72" rx="2" /><text data-i18n="sdlc.s5.n3.t" x="620.0" y="63.0" class="n w" text-anchor="middle">pushed</text><text data-i18n="sdlc.s5.n3.s0" x="620.0" y="77.0" class="m w" text-anchor="middle">推送远端 · 合并入主干</text><path class="e" d="M470,102 L470,118 L190,118 L190.0,133.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(190,138) rotate(90.0)"/><path class="e" d="M620,102 L620.0,133.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(620,138) rotate(90.0)"/><rect class="node" x="0" y="138" width="380" height="204" rx="2" /><text data-i18n="sdlc.s5.relk" x="12" y="162" class="k">发布链路 · RELEASE</text><rect class="node" x="16" y="176" width="96" height="56" rx="2" /><text data-i18n="sdlc.s5.b1.t" x="64.0" y="201.0" class="n" text-anchor="middle">git push</text><text data-i18n="sdlc.s5.b1.s0" x="64.0" y="215.0" class="s" text-anchor="middle">远端分支</text><rect class="node" x="142" y="176" width="96" height="56" rx="2" /><text data-i18n="sdlc.s5.b2.t" x="190.0" y="201.0" class="n" text-anchor="middle">CI 流水线</text><text data-i18n="sdlc.s5.b2.s0" x="190.0" y="215.0" class="s" text-anchor="middle">你现有的</text><rect class="node dark" x="268" y="176" width="96" height="56" rx="2" /><text data-i18n="sdlc.s5.b3.t" x="316.0" y="201.0" class="n w" text-anchor="middle">生产发布</text><text data-i18n="sdlc.s5.b3.s0" x="316.0" y="215.0" class="m w" text-anchor="middle">工业产品</text><path class="e ink" d="M112,204 L137.5,204.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(142,204) rotate(0.0)"/><path class="e ink" d="M238,204 L263.5,204.0"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(268,204) rotate(0.0)"/><text data-i18n="sdlc.s5.wk" x="12" y="260" class="k">收尾 · WRAP-UP</text><rect class="node paper" x="12" y="270" width="176" height="26" rx="2" /><text data-i18n="sdlc.s5.w1" x="100.0" y="286.5" class="s" text-anchor="middle">archived · /fenix-archive</text><rect class="node paper" x="196" y="270" width="172" height="26" rx="2" /><text data-i18n="sdlc.s5.w2" x="282.0" y="286.5" class="s" text-anchor="middle">reflow 回炉 · 任务未勾选</text><text data-i18n="sdlc.s5.w3" x="12" y="326" class="s">冻结 / 取消保持 / 告警处置：随时人工介入</text><rect class="node paper" x="410" y="138" width="390" height="204" rx="2" /><text data-i18n="sdlc.s5.dk" x="426" y="162" class="k">知识蒸馏 · DISTILL</text><rect class="node paper" x="426" y="172" width="114" height="24" rx="2" /><text data-i18n="sdlc.s5.i0" x="483.0" y="187.5" class="s" text-anchor="middle">验收断言</text><path class="e" d="M483,196 V208"/><rect class="node paper" x="548" y="172" width="114" height="24" rx="2" /><text data-i18n="sdlc.s5.i1" x="605.0" y="187.5" class="s" text-anchor="middle">架构决策</text><path class="e" d="M605,196 V208"/><rect class="node paper" x="670" y="172" width="114" height="24" rx="2" /><text data-i18n="sdlc.s5.i2" x="727.0" y="187.5" class="s" text-anchor="middle">评审意见</text><path class="e" d="M727,196 V208"/><path class="e" d="M483,208 H727"/><path class="e ink" d="M605,208 L605.0,219.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(605,224) rotate(90.0)"/><rect class="node" x="446" y="224" width="320" height="40" rx="2" /><text data-i18n="sdlc.s5.at.t" x="606" y="242" class="n" text-anchor="middle">Knowledge Atlas</text><text data-i18n="sdlc.s5.at.s" x="606" y="256" class="s" text-anchor="middle">仓库知识 · 规则库随迭代增强</text><path class="e" d="M606,264 L606.0,279.5"/><path class="ah ink" d="M-6,-4 L4,0 L-6,4 Z" transform="translate(606,284) rotate(90.0)"/><text data-i18n="sdlc.s5.next" x="606" y="304" class="s b" text-anchor="middle">下一个 SPEC 直接继承 → 越用越懂你的项目</text></svg></div><div class="sdlc-evidence" data-proto-id="home-sdlc-slide-5-evidence"><figure class="sdlc-shot" data-proto-id="home-sdlc-slide-5-shot"><div class="imgwrap"><img src="assets/dash-knowledge.png" loading="lazy" data-lb="sdlc.s5.shot" alt="Dashboard 知识库页面截图"></div><figcaption class="cap" data-i18n="sdlc.s5.shot">FIG · Knowledge Atlas 知识库 · Dashboard 截图</figcaption></figure><ul class="sdlc-points" data-proto-id="home-sdlc-slide-5-points"><li data-i18n-html="sdlc.s5.p0"><b>/fenix-approve</b> 全流程唯一人工门禁：审阅改动、一键推送，或设 gates.approve_mode = auto</li><li data-i18n-html="sdlc.s5.p1"><b>合并入主干、交给现有流水线</b>发布，Fenix 不接管你的部署</li><li data-i18n-html="sdlc.s5.p2"><b>知识回沉</b>：验收断言与架构决策进入 Knowledge Atlas，下一个 SPEC 越用越懂项目</li></ul></div></div></div></div></div></div><div class="sdlc-ctrl" data-proto-id="home-sdlc-carousel-controls"><div class="sdlc-tabs" role="tablist"><button class="sdlc-tab on" type="button" role="tab" aria-selected="true" data-sdlc-go="0"><span class="num">00</span><span data-i18n="sdlc.tab0">总图</span></button><button class="sdlc-tab" type="button" role="tab" aria-selected="false" data-sdlc-go="1"><span class="num">01</span><span data-i18n="sdlc.tab1">意图→需求</span></button><button class="sdlc-tab" type="button" role="tab" aria-selected="false" data-sdlc-go="2"><span class="num">02</span><span data-i18n="sdlc.tab2">需求→设计</span></button><button class="sdlc-tab" type="button" role="tab" aria-selected="false" data-sdlc-go="3"><span class="num">03</span><span data-i18n="sdlc.tab3">设计→实现</span></button><button class="sdlc-tab" type="button" role="tab" aria-selected="false" data-sdlc-go="4"><span class="num">04</span><span data-i18n="sdlc.tab4">实现→验证</span></button><button class="sdlc-tab" type="button" role="tab" aria-selected="false" data-sdlc-go="5"><span class="num">05</span><span data-i18n="sdlc.tab5">验证→制品</span></button></div><div class="sdlc-arrows"><span class="sdlc-cap" aria-hidden="true">总图</span><span class="sdlc-count">01 / 06</span><button class="sdlc-btn" type="button" data-sdlc-play data-sdlc-k="sdlc.ctrl.play" aria-pressed="false"><span class="ic-pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></span><span class="ic-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg></span></button><button class="sdlc-btn" type="button" data-sdlc-prev data-sdlc-k="sdlc.ctrl.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button><button class="sdlc-btn" type="button" data-sdlc-next data-sdlc-k="sdlc.ctrl.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button></div></div></figure>
       <div class="grid-cells rv" data-proto-id="home-mechanisms-grid">
         <a class="cell linked" href="help/02-concepts.html">
           <span class="deco" data-deco="hex"></span>
@@ -1053,6 +1223,310 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
 /* ============ i18n ============ */
 window.PROTO_I18N = {
   "zh": {
+    "sdlc.o.hk": "OVERVIEW · 五步闭环",
+    "sdlc.o.title": "从用户意图到可上线生产的软件制品",
+    "sdlc.o.lede": "Fenix 是一套 AI 软件工厂，把软件开发建模为一条可回放的闭环：需求、设计、实现、测试、验收五步均由 AI 自动推进。质量门禁在任何一步发现缺陷，都沿打回环回到实现重做，最终产生稳定的生产制品。",
+    "sdlc.o.aria": "Fenix 闭环五步总图",
+    "sdlc.o.k1": "FENIX 闭环五步 · FIVE-STEP LOOP",
+    "sdlc.o.k2": "INTENT → ARTIFACT",
+    "sdlc.o.e0": "一句想法",
+    "sdlc.o.e1": "一份 SPEC",
+    "sdlc.o.e2": "一个 worktree",
+    "sdlc.o.e3": "一份报告",
+    "sdlc.o.e4": "一个软件制品",
+    "sdlc.o.e5": "知识文档",
+    "sdlc.o.n0.t": "需求",
+    "sdlc.o.n0.s0": "说清楚要做什么",
+    "sdlc.o.n1.t": "设计",
+    "sdlc.o.n1.s0": "写 SPEC 与计划",
+    "sdlc.o.n2.t": "实现",
+    "sdlc.o.n2.s0": "在 worktree 改代码",
+    "sdlc.o.n3.t": "测试",
+    "sdlc.o.n3.s0": "跑场景收证据",
+    "sdlc.o.n4.t": "验收",
+    "sdlc.o.n4.s0": "门禁裁决 · 出软件制品",
+    "sdlc.o.n5.t": "推送",
+    "sdlc.o.n5.s0": "合并入主干",
+    "sdlc.o.fb": "测试发现缺陷，打回修改",
+    "sdlc.o.band": "产物 · ARTIFACTS",
+    "sdlc.o.a0": "proposal / design / tasks",
+    "sdlc.o.a1": "实现分支",
+    "sdlc.o.a2": "验证报告",
+    "sdlc.o.a3": "软件制品",
+    "sdlc.o.a4": "知识文档",
+    "sdlc.o.st00": "drafted",
+    "sdlc.o.g0": "需求",
+    "sdlc.o.st10": "reviewing",
+    "sdlc.o.st11": "ready",
+    "sdlc.o.g1": "设计",
+    "sdlc.o.st20": "implementing",
+    "sdlc.o.st21": "implemented",
+    "sdlc.o.g2": "实现",
+    "sdlc.o.st30": "testing",
+    "sdlc.o.st31": "verified",
+    "sdlc.o.g3": "测试",
+    "sdlc.o.st40": "done",
+    "sdlc.o.g4": "验收",
+    "sdlc.o.st50": "pushed",
+    "sdlc.o.g5": "推送",
+    "sdlc.s1.aria": "步骤 01 子图：一句意图经 /fenix-new 与 planner-plan 澄清，沉淀为 SPEC 三件套",
+    "sdlc.s1.k": "INTENT → SPEC · /fenix-new",
+    "sdlc.s1.k1": "INPUT",
+    "sdlc.s1.k2": "AGENT",
+    "sdlc.s1.k3": "OUTPUT",
+    "sdlc.s1.n1.t": "一句想法",
+    "sdlc.s1.n1.s0": "用户意图 · 自然语言",
+    "sdlc.s1.n2.t": "planner-plan",
+    "sdlc.s1.n2.s0": "追问 · 边界 · 验收口径",
+    "sdlc.s1.n3.t": "SPEC 三件套",
+    "sdlc.s1.n3.s0": "proposal.md · design.md · tasks.md",
+    "sdlc.s1.n3.s1": "spec/changes/<name>/",
+    "sdlc.s1.tb": "FENIX · /FENIX-NEW · 澄清对话",
+    "sdlc.s1.t.l0": "$ /fenix-new 给书签墙加按标签筛选",
+    "sdlc.s1.t.l1": "> Q1 标签筛选是单选还是多选？   用户：单选",
+    "sdlc.s1.t.l2": "> Q2 没有结果时怎么展示？       用户：空态",
+    "sdlc.s1.t.l3": "✓ SPEC 已生成 · proposal / design / tasks",
+    "sdlc.s1.t.l4": "✓ 建议执行模式 full · 14 tasks · 6 验收场景",
+    "sdlc.s1.t.l5": "STATE  drafted → reviewing",
+    "sdlc.s1.pk": "产物 · ARTIFACTS",
+    "sdlc.s1.f.l0": "spec/changes/bookmark-tag-filter/",
+    "sdlc.s1.f.l1": "├─ proposal.md    为什么做 · 验收口径",
+    "sdlc.s1.f.l2": "├─ design.md      怎么做 · 接口 · 数据",
+    "sdlc.s1.f.l3": "├─ specs/         验收场景与断言",
+    "sdlc.s1.f.l4": "└─ tasks.md       分步任务清单",
+    "sdlc.s1.f.l5": ".fenix/STATE.md  drafted → reviewing",
+    "sdlc.s1.rk": "STEP 01 / 05",
+    "sdlc.s1.title": "意图<span class=\"arr\">→</span>需求文档",
+    "sdlc.s1.lede": "用 /fenix-new 说出一句话需求，planner-plan 追问澄清边界与验收口径，把口头意图沉淀为 proposal、design、tasks 三份文档。架构决策第一次被写下来，而不是漂在聊天记录里。",
+    "sdlc.s1.artk": "产物 · ARTIFACTS",
+    "sdlc.s1.art0": "proposal.md",
+    "sdlc.s1.art1": "design.md",
+    "sdlc.s1.art2": "tasks.md",
+    "sdlc.s1.actk": "参与者 · ACTORS",
+    "sdlc.s1.act0": "planner-plan",
+    "sdlc.s1.act1": "PM Engine",
+    "sdlc.s1.stk": "状态 · STATES",
+    "sdlc.s1.st0": "drafted",
+    "sdlc.s1.st1": "reviewing",
+    "sdlc.s1.st2": "ready",
+    "sdlc.s1.shot": "FIG · SPEC 账本 · Dashboard 截图",
+    "sdlc.s1.shot.alt": "Dashboard 项目 SPEC 列表截图",
+    "sdlc.s1.shot2": "FIG · SPEC 详情 · Document 弹窗 · Proposal",
+    "sdlc.s1.shot2.alt": "SPEC 详情页点开 Document 后的 Proposal 文档弹窗截图",
+    "sdlc.s2.aria": "步骤 02 子图：SPEC 经设计落成 design.md 与 verify.yaml，spec-review 评审后晋升 ready",
+    "sdlc.s2.k": "SPEC → DESIGN · spec-review",
+    "sdlc.s2.k1": "INPUT",
+    "sdlc.s2.k2": "DESIGN",
+    "sdlc.s2.k3": "AGENT",
+    "sdlc.s2.n1.t": "SPEC 三件套",
+    "sdlc.s2.n1.s0": "drafted · 待评审",
+    "sdlc.s2.n2.t": "design.md",
+    "sdlc.s2.n2.s0": "接口契约 · 数据模型",
+    "sdlc.s2.n2.s1": "验收场景 verify.yaml",
+    "sdlc.s2.n3.t": "spec-review",
+    "sdlc.s2.n3.s0": "独立评审 · 只读 · 单轮",
+    "sdlc.s2.v1": "approved / repaired",
+    "sdlc.s2.v2": "rejected",
+    "sdlc.s2.c1": "ready · 就绪",
+    "sdlc.s2.c2": "blocked · 等人工",
+    "sdlc.s2.n1t": "晋升后进入 PM Engine 调度池",
+    "sdlc.s2.n2t": "gates.promote_mode = manual 时",
+    "sdlc.s2.n3t": "由你在 Dashboard 点「晋升 ready」",
+    "sdlc.s2.pk": "设计产物 · DESIGN OUTPUTS",
+    "sdlc.s2.d.l0": "design.md",
+    "sdlc.s2.d.l1": "├─ 架构决策与取舍",
+    "sdlc.s2.d.l2": "├─ 接口契约 API / 事件",
+    "sdlc.s2.d.l3": "├─ 数据模型与迁移",
+    "sdlc.s2.d.l4": "└─ 非功能目标",
+    "sdlc.s2.d.l5": "verify.yaml · 场景 web / api / cli",
+    "sdlc.s2.pq": "涉及界面？先出原型",
+    "sdlc.s2.pr1": "fenix-prototype 原型",
+    "sdlc.s2.pr2": "浏览器批注 · 迭代",
+    "sdlc.s2.pr3": "认可 → 回填 SPEC",
+    "sdlc.s2.pn": "原型入库 = UI 真相源",
+    "sdlc.s2.rk": "STEP 02 / 05",
+    "sdlc.s2.title": "需求<span class=\"arr\">→</span>详细设计",
+    "sdlc.s2.lede": "设计阶段把需求落成可执行的方案：接口契约、数据模型、验收场景一次写清；涉及界面时先出高保真原型，经浏览器批注确认后回填 SPEC。spec-review 独立评审方案的目的适配、漏洞与回归风险，通过即晋升 ready。",
+    "sdlc.s2.artk": "产物 · ARTIFACTS",
+    "sdlc.s2.art0": "design.md",
+    "sdlc.s2.art1": "verify.yaml",
+    "sdlc.s2.art2": "原型 HTML",
+    "sdlc.s2.actk": "参与者 · ACTORS",
+    "sdlc.s2.act0": "spec-review",
+    "sdlc.s2.act1": "fenix-prototype",
+    "sdlc.s2.act2": "你 · 晋升 ready",
+    "sdlc.s2.stk": "状态 · STATES",
+    "sdlc.s2.st0": "reviewing",
+    "sdlc.s2.st1": "ready",
+    "sdlc.s2.st2": "blocked",
+    "sdlc.s2.shot1": "FIG · Document 弹窗 · design.md",
+    "sdlc.s2.shot1.alt": "SPEC 文档弹窗中选中 design.md 的截图",
+    "sdlc.s2.shot2": "FIG · Run timeline · Spec review 输出",
+    "sdlc.s2.shot2.alt": "运行时间轴中 Spec review Agent 节点及其评审输出",
+    "sdlc.s2.shot3": "FIG · 原型页面 · 浏览器批注",
+    "sdlc.s2.shot3.alt": "高保真原型页面与批注面板截图",
+    "sdlc.s3.aria": "步骤 03 子图：ready 的 SPEC 被 PM Engine 派发到独立 worktree，implementer 逐任务实现并合并回主干",
+    "sdlc.s3.k": "DESIGN → CODE · implementer · worktree",
+    "sdlc.s3.k1": "STATE",
+    "sdlc.s3.k2": "ISOLATION",
+    "sdlc.s3.k3": "AGENT",
+    "sdlc.s3.n1.t": "ready",
+    "sdlc.s3.n1.s0": "就绪 · 调度池",
+    "sdlc.s3.a1": "调度派发",
+    "sdlc.s3.n2.t": "git worktree",
+    "sdlc.s3.n2.s0": "spec/<name> · 独立工作区",
+    "sdlc.s3.n3.t": "implementer",
+    "sdlc.s3.n3.s0": "逐任务实现 · 逐项勾选 tasks.md",
+    "sdlc.s3.n3.s1": "commit → merge-back 主干",
+    "sdlc.s3.pk": "WORKTREE 隔离 · 并行 SPEC 互不污染",
+    "sdlc.s3.main": "main · 主干",
+    "sdlc.s3.l0": "spec-a",
+    "sdlc.s3.m0": "merge-back",
+    "sdlc.s3.l1": "spec-b",
+    "sdlc.s3.m1": "merge-back",
+    "sdlc.s3.l2": "spec-c",
+    "sdlc.s3.m2": "merge-back",
+    "sdlc.s3.tk": "tasks.md · 进度 11 / 14",
+    "sdlc.s3.t.l0": "[x] 1.1 数据模型 Bookmark.tag",
+    "sdlc.s3.t.l1": "[x] 1.2 GET /api/bookmarks?tag=",
+    "sdlc.s3.t.l2": "[x] 1.3 前端标签 chips 与筛选",
+    "sdlc.s3.t.l3": "[ ] 1.4 空态与错误态",
+    "sdlc.s3.t.l4": "[ ] 1.5 回归场景补进 verify.yaml",
+    "sdlc.s3.t.l5": "→ commit  feat(bookmark): tag filter",
+    "sdlc.s3.rk": "STEP 03 / 05",
+    "sdlc.s3.title": "设计<span class=\"arr\">→</span>代码实现",
+    "sdlc.s3.lede": "daemon 按文件变化唤醒，通常几秒内由 PM Engine 派发；implementer 在独立 git worktree 里逐任务实现、逐项勾选 tasks.md。并行的 SPEC 各改各的工作区互不污染，完成后 merge-back 合并回主树，run 结束 worktree 自动清理。",
+    "sdlc.s3.artk": "产物 · ARTIFACTS",
+    "sdlc.s3.art0": "实现分支",
+    "sdlc.s3.art1": "commits",
+    "sdlc.s3.art2": "tasks.md ✓",
+    "sdlc.s3.actk": "参与者 · ACTORS",
+    "sdlc.s3.act0": "implementer",
+    "sdlc.s3.act1": "code-review",
+    "sdlc.s3.act2": "repair",
+    "sdlc.s3.stk": "状态 · STATES",
+    "sdlc.s3.st0": "ready",
+    "sdlc.s3.st1": "implementing",
+    "sdlc.s3.st2": "implemented",
+    "sdlc.s3.shot": "FIG · Operations 活动列表 · Dashboard 截图",
+    "sdlc.s3.shot.alt": "Dashboard Operations 活动列表截图",
+    "sdlc.s3.shot2": "FIG · SPEC 详情 · Task list 任务进度",
+    "sdlc.s3.shot2.alt": "SPEC 详情页 Task list 任务进度区：完成率、进度条与分组勾选的任务清单（add-english-titles-for-active-specs）",
+    "sdlc.s3.shot3": "FIG · Run timeline · Dev Agent 输出",
+    "sdlc.s3.shot3.alt": "运行时间轴中 Dev Agent 节点及其交付摘要",
+    "sdlc.s4.aria": "步骤 04 子图：verifier 启动实例执行 web/api/cli 场景产出验证报告，planner-judge 门禁裁决，通过 verified、缺陷打回",
+    "sdlc.s4.k": "CODE → VERIFY · verifier · planner-judge",
+    "sdlc.s4.k1": "STATE",
+    "sdlc.s4.k2": "AGENT",
+    "sdlc.s4.k3": "OUTPUT",
+    "sdlc.s4.n1.t": "implemented",
+    "sdlc.s4.n1.s0": "已实现 · 启动验证",
+    "sdlc.s4.a1": "启动实例",
+    "sdlc.s4.n2.t": "verifier",
+    "sdlc.s4.n2.s0": "web · api · cli 场景逐条执行",
+    "sdlc.s4.n2.s1": "证据落盘 · BASE_URL",
+    "sdlc.s4.n3.t": "验证报告",
+    "sdlc.s4.n3.s0": "场景结果 · 截图 · 日志",
+    "sdlc.s4.n3.s1": "report.md + evidence/",
+    "sdlc.s4.gk": "PLANNER-JUDGE · 零 LLM 门禁",
+    "sdlc.s4.g.t": "planner-judge",
+    "sdlc.s4.g.s": "只认证据 · 二元裁决",
+    "sdlc.s4.c1": "✓ verified · 门禁通过",
+    "sdlc.s4.c2": "✗ bug-found · 打回修复",
+    "sdlc.s4.fb": "修复重派 · 计入预算与熔断",
+    "sdlc.s4.rp": "report.md · bookmark-tag-filter",
+    "sdlc.s4.r.l0": "✓ web   列表按标签筛选生效 · s3-page-filtered.png",
+    "sdlc.s4.r.l1": "✓ api   GET /api/bookmarks?tag=x → 200 · 3 items",
+    "sdlc.s4.r.l2": "✓ cli   重复链接拒绝 · exit 1",
+    "sdlc.s4.r.l3": "✗ api   空标签参数 → 500 · 期望 200",
+    "sdlc.s4.r.l5": "预算 attempts 2 / 5 · 连续失败 1 / 3 · 未熔断",
+    "sdlc.s4.rk": "STEP 04 / 05",
+    "sdlc.s4.title": "实现<span class=\"arr\">→</span>验证报告",
+    "sdlc.s4.lede": "verifier 启动被测实例，按 verify.yaml 逐条执行 web / api / cli 场景并留存证据，产出验证报告；planner-judge 只读报告给出二元裁决，零 LLM 门禁不依赖模型自觉。通过进入 verified，发现缺陷则 bug-found 打回实现，预算与熔断约束轮次。",
+    "sdlc.s4.artk": "产物 · ARTIFACTS",
+    "sdlc.s4.art0": "验证报告",
+    "sdlc.s4.art1": "evidence/",
+    "sdlc.s4.art2": "verdict",
+    "sdlc.s4.actk": "参与者 · ACTORS",
+    "sdlc.s4.act0": "verifier",
+    "sdlc.s4.act1": "planner-judge",
+    "sdlc.s4.act2": "code-fix",
+    "sdlc.s4.stk": "状态 · STATES",
+    "sdlc.s4.st0": "implemented",
+    "sdlc.s4.st1": "testing",
+    "sdlc.s4.st2": "verified",
+    "sdlc.s4.st3": "bug-found",
+    "sdlc.s4.shot": "FIG · SPEC 详情 · Quality gates 6 / 6 · Dashboard 截图",
+    "sdlc.s4.shot.alt": "Dashboard SPEC 详情页截图，任务与质量门进度",
+    "sdlc.s4.shot2": "FIG · SPEC 详情 · Scenario results 页签",
+    "sdlc.s4.shot2.alt": "SPEC 详情页 Scenario results 页签，逐场景逐断言的通过/失败结果",
+    "sdlc.s4.shot3": "FIG · SPEC 详情 · Bug list 页签",
+    "sdlc.s4.shot3.alt": "SPEC 详情页 Bug list 页签，缺陷记录含关联场景、断言类型与证据截图",
+    "sdlc.s5.aria": "步骤 05 子图：验证通过的 SPEC 经 /fenix-approve 唯一人工门推送入主干并发布为软件制品，验收断言与决策回沉为仓库知识",
+    "sdlc.s5.k": "VERIFIED → ARTIFACT · /fenix-approve",
+    "sdlc.s5.k1": "STATE",
+    "sdlc.s5.k2": "HUMAN GATE",
+    "sdlc.s5.k3": "TERMINAL",
+    "sdlc.s5.n1.t": "done",
+    "sdlc.s5.n1.s0": "待审批 · 验证全绿",
+    "sdlc.s5.a1": "审阅改动",
+    "sdlc.s5.n2.t": "/fenix-approve",
+    "sdlc.s5.n2.s0": "唯一人工门禁 · 你来拍板",
+    "sdlc.s5.a2": "push",
+    "sdlc.s5.n3.t": "pushed",
+    "sdlc.s5.n3.s0": "推送远端 · 合并入主干",
+    "sdlc.s5.relk": "发布链路 · RELEASE",
+    "sdlc.s5.b1.t": "git push",
+    "sdlc.s5.b1.s0": "远端分支",
+    "sdlc.s5.b2.t": "CI 流水线",
+    "sdlc.s5.b2.s0": "你现有的",
+    "sdlc.s5.b3.t": "生产发布",
+    "sdlc.s5.b3.s0": "工业产品",
+    "sdlc.s5.wk": "收尾 · WRAP-UP",
+    "sdlc.s5.w1": "archived · /fenix-archive",
+    "sdlc.s5.w2": "reflow 回炉 · 任务未勾选",
+    "sdlc.s5.w3": "冻结 / 取消保持 / 告警处置：随时人工介入",
+    "sdlc.s5.dk": "知识蒸馏 · DISTILL",
+    "sdlc.s5.i0": "验收断言",
+    "sdlc.s5.i1": "架构决策",
+    "sdlc.s5.i2": "评审意见",
+    "sdlc.s5.at.t": "Knowledge Atlas",
+    "sdlc.s5.at.s": "仓库知识 · 规则库随迭代增强",
+    "sdlc.s5.next": "下一个 SPEC 直接继承 → 越用越懂你的项目",
+    "sdlc.s5.rk": "STEP 05 / 05",
+    "sdlc.s5.title": "验证通过<span class=\"arr\">→</span>软件制品",
+    "sdlc.s5.lede": "验证全绿的 SPEC 停在 done，等你用 /fenix-approve 审阅改动并推送，这是全流程唯一的人工门禁；推送后合并入主干，交给你现有的发布流水线上线。验收断言与架构决策同时回沉为仓库知识，供下一个 SPEC 直接继承。",
+    "sdlc.s5.artk": "产物 · ARTIFACTS",
+    "sdlc.s5.art0": "push",
+    "sdlc.s5.art1": "main",
+    "sdlc.s5.art2": "Knowledge Atlas",
+    "sdlc.s5.actk": "参与者 · ACTORS",
+    "sdlc.s5.act0": "你 · /fenix-approve",
+    "sdlc.s5.act1": "CI / CD",
+    "sdlc.s5.act2": "知识蒸馏",
+    "sdlc.s5.stk": "状态 · STATES",
+    "sdlc.s5.st0": "verified",
+    "sdlc.s5.st1": "done",
+    "sdlc.s5.st2": "pushed",
+    "sdlc.s5.st3": "archived",
+    "sdlc.s5.shot": "FIG · Knowledge Atlas 知识库 · Dashboard 截图",
+    "sdlc.s5.shot.alt": "Dashboard 知识库页面截图",
+    "sdlc.s5.p0": "<b>/fenix-approve</b> 全流程唯一人工门禁：审阅改动、一键推送，或设 gates.approve_mode = auto",
+    "sdlc.s5.p1": "<b>合并入主干、交给现有流水线</b>发布，Fenix 不接管你的部署",
+    "sdlc.s5.p2": "<b>知识回沉</b>：验收断言与架构决策进入 Knowledge Atlas，下一个 SPEC 越用越懂项目",
+    "sdlc.tab0": "总图",
+    "sdlc.tab1": "意图→需求",
+    "sdlc.tab2": "需求→设计",
+    "sdlc.tab3": "设计→实现",
+    "sdlc.tab4": "实现→验证",
+    "sdlc.tab5": "验证→制品",
+    "sdlc.top.k": "FENIX SDLC LOOP · 五步闭环 · 从意图到软件制品",
+    "sdlc.a11y.region": "Fenix 工作原理：SDLC 闭环轮播",
+    "sdlc.a11y.slide": "第 {n} 页，共 {t} 页",
+    "sdlc.ctrl.prev": "上一页",
+    "sdlc.ctrl.next": "下一页",
+    "sdlc.ctrl.play": "暂停 / 继续自动播放",
+    "sdlc.ctrl.fs": "全屏播放（← → 或滚轮翻页，Esc 退出）",
     "a11y.skip": "跳到主内容",
     "nav.home": "首页",
     "nav.why": "使用场景",
@@ -1101,7 +1575,7 @@ window.PROTO_I18N = {
     "p1.figsub": "每一次流转都可回放",
     "p1.figcap": "FIG. 2 / 跨项目实时总览 · SPEC 总量、任务进度与 Agent 水位",
     "p2.lbl": "02 · 机制",
-    "p2.stmt": "四类机制，把约束固化为可被机器验证的门禁",
+    "p2.stmt": "AI 软件工厂把软件开发建模为一条全自动、可回放、24 小时运转的闭环",
     "p2.lede": "不依赖模型的聪明自觉。SPEC 驱动开发流程运转，机械验证给出二元裁决，质量门禁把架构违规挡在合并之前，知识蒸馏让框架越用越懂你的项目。",
     "p2.m1k": "机制 01",
     "p2.m1t": "SPEC 驱动",
@@ -1295,6 +1769,310 @@ window.PROTO_I18N = {
     "p4.c3.link": "阅读文档 →"
   },
   "en": {
+    "sdlc.o.hk": "OVERVIEW · FIVE-STEP LOOP",
+    "sdlc.o.title": "From user intent to a production-ready software artifact",
+    "sdlc.o.lede": "Fenix is an AI software factory that models development as a replayable loop: specify, design, implement, test and accept, all five steps driven by AI. Whenever a quality gate finds a defect it is sent back to implementation, and what comes out is a stable production artifact.",
+    "sdlc.o.aria": "Overview of the Fenix five-step loop",
+    "sdlc.o.k1": "FENIX LOOP · FIVE STEPS",
+    "sdlc.o.k2": "INTENT → ARTIFACT",
+    "sdlc.o.e0": "An idea",
+    "sdlc.o.e1": "A SPEC",
+    "sdlc.o.e2": "A worktree",
+    "sdlc.o.e3": "A report",
+    "sdlc.o.e4": "A software artifact",
+    "sdlc.o.e5": "Knowledge docs",
+    "sdlc.o.n0.t": "Specify",
+    "sdlc.o.n0.s0": "what to build",
+    "sdlc.o.n1.t": "Design",
+    "sdlc.o.n1.s0": "SPEC & plan",
+    "sdlc.o.n2.t": "Implement",
+    "sdlc.o.n2.s0": "code in a worktree",
+    "sdlc.o.n3.t": "Test",
+    "sdlc.o.n3.s0": "scenarios + evidence",
+    "sdlc.o.n4.t": "Accept",
+    "sdlc.o.n4.s0": "gate verdict · artifact out",
+    "sdlc.o.n5.t": "Push",
+    "sdlc.o.n5.s0": "merge into main",
+    "sdlc.o.fb": "test finds a defect → send back",
+    "sdlc.o.band": "ARTIFACTS",
+    "sdlc.o.a0": "proposal / design / tasks",
+    "sdlc.o.a1": "implementation branch",
+    "sdlc.o.a2": "verification report",
+    "sdlc.o.a3": "software artifact",
+    "sdlc.o.a4": "knowledge docs",
+    "sdlc.o.st00": "drafted",
+    "sdlc.o.g0": "Specify",
+    "sdlc.o.st10": "reviewing",
+    "sdlc.o.st11": "ready",
+    "sdlc.o.g1": "Design",
+    "sdlc.o.st20": "implementing",
+    "sdlc.o.st21": "implemented",
+    "sdlc.o.g2": "Implement",
+    "sdlc.o.st30": "testing",
+    "sdlc.o.st31": "verified",
+    "sdlc.o.g3": "Test",
+    "sdlc.o.st40": "done",
+    "sdlc.o.g4": "Accept",
+    "sdlc.o.st50": "pushed",
+    "sdlc.o.g5": "Push",
+    "sdlc.s1.aria": "Step 1: an intent becomes a SPEC via /fenix-new and planner-plan",
+    "sdlc.s1.k": "INTENT → SPEC · /fenix-new",
+    "sdlc.s1.k1": "INPUT",
+    "sdlc.s1.k2": "AGENT",
+    "sdlc.s1.k3": "OUTPUT",
+    "sdlc.s1.n1.t": "An idea",
+    "sdlc.s1.n1.s0": "plain-language intent",
+    "sdlc.s1.n2.t": "planner-plan",
+    "sdlc.s1.n2.s0": "asks: scope, edges, acceptance",
+    "sdlc.s1.n3.t": "SPEC, three files",
+    "sdlc.s1.n3.s0": "proposal.md · design.md · tasks.md",
+    "sdlc.s1.n3.s1": "spec/changes/<name>/",
+    "sdlc.s1.tb": "FENIX · /FENIX-NEW · clarification",
+    "sdlc.s1.t.l0": "$ /fenix-new add tag filter to the bookmark wall",
+    "sdlc.s1.t.l1": "> Q1 single or multi tag?   user: single",
+    "sdlc.s1.t.l2": "> Q2 empty result?          user: empty state",
+    "sdlc.s1.t.l3": "✓ SPEC written · proposal / design / tasks",
+    "sdlc.s1.t.l4": "✓ suggests mode full · 14 tasks · 6 scenarios",
+    "sdlc.s1.t.l5": "STATE  drafted → reviewing",
+    "sdlc.s1.pk": "ARTIFACTS",
+    "sdlc.s1.f.l0": "spec/changes/bookmark-tag-filter/",
+    "sdlc.s1.f.l1": "├─ proposal.md    why · acceptance",
+    "sdlc.s1.f.l2": "├─ design.md      how · API · data",
+    "sdlc.s1.f.l3": "├─ specs/         scenarios & assertions",
+    "sdlc.s1.f.l4": "└─ tasks.md       step-by-step tasks",
+    "sdlc.s1.f.l5": ".fenix/STATE.md  drafted → reviewing",
+    "sdlc.s1.rk": "STEP 01 / 05",
+    "sdlc.s1.title": "Intent<span class=\"arr\">→</span>SPEC",
+    "sdlc.s1.lede": "Say it in one sentence with /fenix-new. planner-plan asks back about scope, edges and acceptance, then writes the intent down as proposal, design and tasks. Architecture decisions get recorded instead of drifting through chat logs.",
+    "sdlc.s1.artk": "ARTIFACTS",
+    "sdlc.s1.art0": "proposal.md",
+    "sdlc.s1.art1": "design.md",
+    "sdlc.s1.art2": "tasks.md",
+    "sdlc.s1.actk": "ACTORS",
+    "sdlc.s1.act0": "planner-plan",
+    "sdlc.s1.act1": "PM Engine",
+    "sdlc.s1.stk": "STATES",
+    "sdlc.s1.st0": "drafted",
+    "sdlc.s1.st1": "reviewing",
+    "sdlc.s1.st2": "ready",
+    "sdlc.s1.shot": "FIG · SPEC ledger · Dashboard shot",
+    "sdlc.s1.shot.alt": "Dashboard project SPEC list screenshot",
+    "sdlc.s1.shot2": "FIG · SPEC detail · Document modal · Proposal",
+    "sdlc.s1.shot2.alt": "SPEC detail page, Document modal showing the proposal",
+    "sdlc.s2.aria": "Step 2: SPEC becomes design.md and verify.yaml; spec-review approves it to ready",
+    "sdlc.s2.k": "SPEC → DESIGN · spec-review",
+    "sdlc.s2.k1": "INPUT",
+    "sdlc.s2.k2": "DESIGN",
+    "sdlc.s2.k3": "AGENT",
+    "sdlc.s2.n1.t": "SPEC, three files",
+    "sdlc.s2.n1.s0": "drafted · awaiting review",
+    "sdlc.s2.n2.t": "design.md",
+    "sdlc.s2.n2.s0": "API contracts · data model",
+    "sdlc.s2.n2.s1": "scenarios in verify.yaml",
+    "sdlc.s2.n3.t": "spec-review",
+    "sdlc.s2.n3.s0": "independent · read-only · one pass",
+    "sdlc.s2.v1": "approved / repaired",
+    "sdlc.s2.v2": "rejected",
+    "sdlc.s2.c1": "ready · queued",
+    "sdlc.s2.c2": "blocked · needs you",
+    "sdlc.s2.n1t": "queued for the PM Engine",
+    "sdlc.s2.n2t": "when gates.promote_mode = manual",
+    "sdlc.s2.n3t": "you click “Promote to ready” in the Dashboard",
+    "sdlc.s2.pk": "DESIGN OUTPUTS",
+    "sdlc.s2.d.l0": "design.md",
+    "sdlc.s2.d.l1": "├─ decisions & trade-offs",
+    "sdlc.s2.d.l2": "├─ API / event contracts",
+    "sdlc.s2.d.l3": "├─ data model & migration",
+    "sdlc.s2.d.l4": "└─ non-functional goals",
+    "sdlc.s2.d.l5": "verify.yaml · web / api / cli",
+    "sdlc.s2.pq": "UI involved? prototype first",
+    "sdlc.s2.pr1": "fenix-prototype",
+    "sdlc.s2.pr2": "annotate · iterate",
+    "sdlc.s2.pr3": "approved → back into SPEC",
+    "sdlc.s2.pn": "the prototype becomes the UI source of truth",
+    "sdlc.s2.rk": "STEP 02 / 05",
+    "sdlc.s2.title": "SPEC<span class=\"arr\">→</span>Design",
+    "sdlc.s2.lede": "Design turns the request into an executable plan: API contracts, data model and acceptance scenarios in one pass. If a UI is involved, a high-fidelity prototype is confirmed by browser annotation first. spec-review then checks goal-fit, holes and regression risk; approved means ready.",
+    "sdlc.s2.artk": "ARTIFACTS",
+    "sdlc.s2.art0": "design.md",
+    "sdlc.s2.art1": "verify.yaml",
+    "sdlc.s2.art2": "prototype HTML",
+    "sdlc.s2.actk": "ACTORS",
+    "sdlc.s2.act0": "spec-review",
+    "sdlc.s2.act1": "fenix-prototype",
+    "sdlc.s2.act2": "you · promote to ready",
+    "sdlc.s2.stk": "STATES",
+    "sdlc.s2.st0": "reviewing",
+    "sdlc.s2.st1": "ready",
+    "sdlc.s2.st2": "blocked",
+    "sdlc.s2.shot1": "FIG · Document modal · design.md",
+    "sdlc.s2.shot1.alt": "SPEC document modal with design.md selected",
+    "sdlc.s2.shot2": "FIG · Run timeline · spec-review output",
+    "sdlc.s2.shot2.alt": "Run timeline: the Spec review Agent node and its output",
+    "sdlc.s2.shot3": "FIG · prototype page · browser annotation",
+    "sdlc.s2.shot3.alt": "High-fidelity prototype page with the annotation panel",
+    "sdlc.s3.aria": "Step 3: a ready SPEC is dispatched into an isolated worktree; the implementer lands tasks and merges back",
+    "sdlc.s3.k": "DESIGN → CODE · implementer · worktree",
+    "sdlc.s3.k1": "STATE",
+    "sdlc.s3.k2": "ISOLATION",
+    "sdlc.s3.k3": "AGENT",
+    "sdlc.s3.n1.t": "ready",
+    "sdlc.s3.n1.s0": "queued for dispatch",
+    "sdlc.s3.a1": "dispatch",
+    "sdlc.s3.n2.t": "git worktree",
+    "sdlc.s3.n2.s0": "spec/<name> · isolated",
+    "sdlc.s3.n3.t": "implementer",
+    "sdlc.s3.n3.s0": "lands tasks · ticks tasks.md",
+    "sdlc.s3.n3.s1": "commit → merge-back to main",
+    "sdlc.s3.pk": "WORKTREE ISOLATION · parallel SPECs never touch",
+    "sdlc.s3.main": "main",
+    "sdlc.s3.l0": "spec-a",
+    "sdlc.s3.m0": "merge-back",
+    "sdlc.s3.l1": "spec-b",
+    "sdlc.s3.m1": "merge-back",
+    "sdlc.s3.l2": "spec-c",
+    "sdlc.s3.m2": "merge-back",
+    "sdlc.s3.tk": "tasks.md · progress 11 / 14",
+    "sdlc.s3.t.l0": "[x] 1.1 data model Bookmark.tag",
+    "sdlc.s3.t.l1": "[x] 1.2 GET /api/bookmarks?tag=",
+    "sdlc.s3.t.l2": "[x] 1.3 tag chips & filter UI",
+    "sdlc.s3.t.l3": "[ ] 1.4 empty & error states",
+    "sdlc.s3.t.l4": "[ ] 1.5 add regression scenarios",
+    "sdlc.s3.t.l5": "→ commit  feat(bookmark): tag filter",
+    "sdlc.s3.rk": "STEP 03 / 05",
+    "sdlc.s3.title": "Design<span class=\"arr\">→</span>Code",
+    "sdlc.s3.lede": "The daemon wakes on file changes and the PM Engine dispatches within seconds. The implementer lands tasks one by one inside an isolated git worktree, ticking tasks.md as it goes. Parallel SPECs never touch each other; merge-back lands on the main tree and the worktree cleans itself up.",
+    "sdlc.s3.artk": "ARTIFACTS",
+    "sdlc.s3.art0": "implementation branch",
+    "sdlc.s3.art1": "commits",
+    "sdlc.s3.art2": "tasks.md ✓",
+    "sdlc.s3.actk": "ACTORS",
+    "sdlc.s3.act0": "implementer",
+    "sdlc.s3.act1": "code-review",
+    "sdlc.s3.act2": "repair",
+    "sdlc.s3.stk": "STATES",
+    "sdlc.s3.st0": "ready",
+    "sdlc.s3.st1": "implementing",
+    "sdlc.s3.st2": "implemented",
+    "sdlc.s3.shot": "FIG · Operations activity list · Dashboard shot",
+    "sdlc.s3.shot.alt": "Dashboard Operations activity list screenshot",
+    "sdlc.s3.shot2": "FIG · SPEC detail · Task list progress",
+    "sdlc.s3.shot2.alt": "SPEC detail Task list: completion, progress bar and grouped ticked tasks (add-english-titles-for-active-specs)",
+    "sdlc.s3.shot3": "FIG · Run timeline · Dev Agent output",
+    "sdlc.s3.shot3.alt": "Run timeline: the Dev Agent node and its delivery summary",
+    "sdlc.s4.aria": "Step 4: the verifier runs web/api/cli scenarios into a report; planner-judge gates it: verified, or bug-found and sent back",
+    "sdlc.s4.k": "CODE → VERIFY · verifier · planner-judge",
+    "sdlc.s4.k1": "STATE",
+    "sdlc.s4.k2": "AGENT",
+    "sdlc.s4.k3": "OUTPUT",
+    "sdlc.s4.n1.t": "implemented",
+    "sdlc.s4.n1.s0": "built · verify next",
+    "sdlc.s4.a1": "boot",
+    "sdlc.s4.n2.t": "verifier",
+    "sdlc.s4.n2.s0": "web · api · cli scenarios",
+    "sdlc.s4.n2.s1": "evidence saved · BASE_URL",
+    "sdlc.s4.n3.t": "verification report",
+    "sdlc.s4.n3.s0": "scenario results · shots · logs",
+    "sdlc.s4.n3.s1": "report.md + evidence/",
+    "sdlc.s4.gk": "PLANNER-JUDGE · 0-LLM gate",
+    "sdlc.s4.g.t": "planner-judge",
+    "sdlc.s4.g.s": "evidence only · binary",
+    "sdlc.s4.c1": "✓ verified · passed",
+    "sdlc.s4.c2": "✗ bug-found · back",
+    "sdlc.s4.fb": "re-dispatch · budget & breaker",
+    "sdlc.s4.rp": "report.md · bookmark-tag-filter",
+    "sdlc.s4.r.l0": "✓ web   list filters by tag · s3-page-filtered.png",
+    "sdlc.s4.r.l1": "✓ api   GET /api/bookmarks?tag=x → 200 · 3 items",
+    "sdlc.s4.r.l2": "✓ cli   duplicate link rejected · exit 1",
+    "sdlc.s4.r.l3": "✗ api   empty tag → 500 · expected 200",
+    "sdlc.s4.r.l5": "budget attempts 2 / 5 · streak 1 / 3 · breaker closed",
+    "sdlc.s4.rk": "STEP 04 / 05",
+    "sdlc.s4.title": "Code<span class=\"arr\">→</span>Verify",
+    "sdlc.s4.lede": "The verifier boots the instance under test, runs every web / api / cli scenario from verify.yaml and keeps the evidence in a report. planner-judge reads only the report and returns a binary verdict: a 0-LLM gate that does not trust the model. Pass means verified; a defect means bug-found and a trip back to implementation, bounded by budget and the circuit breaker.",
+    "sdlc.s4.artk": "ARTIFACTS",
+    "sdlc.s4.art0": "verification report",
+    "sdlc.s4.art1": "evidence/",
+    "sdlc.s4.art2": "verdict",
+    "sdlc.s4.actk": "ACTORS",
+    "sdlc.s4.act0": "verifier",
+    "sdlc.s4.act1": "planner-judge",
+    "sdlc.s4.act2": "code-fix",
+    "sdlc.s4.stk": "STATES",
+    "sdlc.s4.st0": "implemented",
+    "sdlc.s4.st1": "testing",
+    "sdlc.s4.st2": "verified",
+    "sdlc.s4.st3": "bug-found",
+    "sdlc.s4.shot": "FIG · SPEC detail · quality gates 6 / 6 · Dashboard shot",
+    "sdlc.s4.shot.alt": "Dashboard SPEC detail screenshot with task and gate progress",
+    "sdlc.s4.shot2": "FIG · SPEC detail · Scenario results tab",
+    "sdlc.s4.shot2.alt": "SPEC detail, Scenario results tab: pass/fail per scenario and assertion",
+    "sdlc.s4.shot3": "FIG · SPEC detail · Bug list tab",
+    "sdlc.s4.shot3.alt": "SPEC detail, Bug list tab: defects with related scenario, assertion type and evidence",
+    "sdlc.s5.aria": "Step 5: a done SPEC passes the only human gate /fenix-approve, is pushed and released; assertions and decisions distil into knowledge",
+    "sdlc.s5.k": "VERIFIED → ARTIFACT · /fenix-approve",
+    "sdlc.s5.k1": "STATE",
+    "sdlc.s5.k2": "HUMAN GATE",
+    "sdlc.s5.k3": "TERMINAL",
+    "sdlc.s5.n1.t": "done",
+    "sdlc.s5.n1.s0": "all green · awaits you",
+    "sdlc.s5.a1": "review",
+    "sdlc.s5.n2.t": "/fenix-approve",
+    "sdlc.s5.n2.s0": "only human gate · your call",
+    "sdlc.s5.a2": "push",
+    "sdlc.s5.n3.t": "pushed",
+    "sdlc.s5.n3.s0": "pushed to remote · merged into main",
+    "sdlc.s5.relk": "RELEASE",
+    "sdlc.s5.b1.t": "git push",
+    "sdlc.s5.b1.s0": "remote branch",
+    "sdlc.s5.b2.t": "CI pipeline",
+    "sdlc.s5.b2.s0": "yours, as-is",
+    "sdlc.s5.b3.t": "production",
+    "sdlc.s5.b3.s0": "production-ready",
+    "sdlc.s5.wk": "WRAP-UP",
+    "sdlc.s5.w1": "archived · /fenix-archive",
+    "sdlc.s5.w2": "reflow · unticked tasks",
+    "sdlc.s5.w3": "freeze / cancel-hold / alerts: step in any time",
+    "sdlc.s5.dk": "DISTILL",
+    "sdlc.s5.i0": "assertions",
+    "sdlc.s5.i1": "decisions",
+    "sdlc.s5.i2": "review notes",
+    "sdlc.s5.at.t": "Knowledge Atlas",
+    "sdlc.s5.at.s": "repo knowledge · rules grow per iteration",
+    "sdlc.s5.next": "the next SPEC inherits it → learns your project",
+    "sdlc.s5.rk": "STEP 05 / 05",
+    "sdlc.s5.title": "Verified<span class=\"arr\">→</span>Artifact",
+    "sdlc.s5.lede": "An all-green SPEC parks in done until you run /fenix-approve, review the diff and push: the only human gate in the whole loop. From there it merges into main and your existing release pipeline ships it. Acceptance assertions and architecture decisions distil into repo knowledge for the next SPEC to inherit.",
+    "sdlc.s5.artk": "ARTIFACTS",
+    "sdlc.s5.art0": "push",
+    "sdlc.s5.art1": "main",
+    "sdlc.s5.art2": "Knowledge Atlas",
+    "sdlc.s5.actk": "ACTORS",
+    "sdlc.s5.act0": "you · /fenix-approve",
+    "sdlc.s5.act1": "CI / CD",
+    "sdlc.s5.act2": "knowledge distillation",
+    "sdlc.s5.stk": "STATES",
+    "sdlc.s5.st0": "verified",
+    "sdlc.s5.st1": "done",
+    "sdlc.s5.st2": "pushed",
+    "sdlc.s5.st3": "archived",
+    "sdlc.s5.shot": "FIG · Knowledge Atlas · Dashboard shot",
+    "sdlc.s5.shot.alt": "Dashboard knowledge atlas screenshot",
+    "sdlc.s5.p0": "<b>/fenix-approve</b> is the only human gate: review the diff and push, or set gates.approve_mode = auto",
+    "sdlc.s5.p1": "<b>Merged into main, shipped by your own pipeline</b>; Fenix never takes over deployment",
+    "sdlc.s5.p2": "<b>Knowledge distil</b>led into the Knowledge Atlas, so each SPEC starts smarter",
+    "sdlc.tab0": "Overview",
+    "sdlc.tab1": "Intent→SPEC",
+    "sdlc.tab2": "SPEC→Design",
+    "sdlc.tab3": "Design→Code",
+    "sdlc.tab4": "Code→Verify",
+    "sdlc.tab5": "Verified→Artifact",
+    "sdlc.top.k": "FENIX SDLC LOOP · FIVE STEPS · INTENT TO ARTIFACT",
+    "sdlc.a11y.region": "How Fenix works: SDLC loop carousel",
+    "sdlc.a11y.slide": "Slide {n} of {t}",
+    "sdlc.ctrl.prev": "Previous slide",
+    "sdlc.ctrl.next": "Next slide",
+    "sdlc.ctrl.play": "Pause / resume autoplay",
+    "sdlc.ctrl.fs": "Play fullscreen (← → or wheel to flip, Esc to exit)",
     "a11y.skip": "Skip to main content",
     "nav.home": "Home",
     "nav.why": "Why Fenix",
@@ -1343,7 +2121,7 @@ window.PROTO_I18N = {
     "p1.figsub": "Every transition replayable",
     "p1.figcap": "FIG. 2 / CROSS-PROJECT OVERVIEW · SPEC VOLUME, TASK PROGRESS, AGENT WATER MARKS",
     "p2.lbl": "02 · The mechanisms",
-    "p2.stmt": "Four mechanisms that harden constraints into machine-verifiable gates",
+    "p2.stmt": "An AI software factory that models development as a fully automatic, replayable, 24/7 loop",
     "p2.lede": "No reliance on a model's cleverness or self-discipline. SPECs drive the development process, mechanical verification returns binary verdicts, quality gates stop architecture violations before merge, and knowledge distillation makes the framework understand your project better the more you use it.",
     "p2.m1k": "Mechanism 01",
     "p2.m1t": "SPEC-driven",
@@ -1914,6 +2692,115 @@ window.PROTO_I18N = {
     if (sp !== 'orchid-aurora') setPal(sp, false);
     dots.forEach(function (d) { d.addEventListener('click', function () { setPal(d.getAttribute('data-pal'), true); }); });
   }
+</script>
+<script id="sdlc-js">
+/* ============ SDLC loop carousel ============ */
+(function(){
+  var root=document.getElementById('sdlc'); if(!root) return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var slides=[].slice.call(root.querySelectorAll('.sdlc-slide'));
+  var tabs=[].slice.call(root.querySelectorAll('.sdlc-tab'));
+  var fills=[].slice.call(root.querySelectorAll('.sdlc-seg i'));
+  var track=root.querySelector('.sdlc-track');
+  var prev=root.querySelector('[data-sdlc-prev]'), next=root.querySelector('[data-sdlc-next]'), pp=root.querySelector('[data-sdlc-play]');
+  var count=root.querySelector('.sdlc-count'), cap=root.querySelector('.sdlc-cap');
+  var DUR=7000, i=0, elapsed=0, hovering=false, focused=false, inView=false, userPaused=false;
+  var auto=!reduced;
+  if(reduced){ root.querySelectorAll('animateMotion').forEach(function(a){a.parentNode&&a.parentNode.removeChild(a);}); }
+  function dict(){ return (window.PROTO_I18N||{})[window.__lang||'zh']||{}; }
+  function motion(slide,on){ if(reduced) return; slide.querySelectorAll('animateMotion').forEach(function(a){ try{ on?a.beginElement():a.endElement(); }catch(e){} }); if(on) slide.classList.add('motion'); }
+  function live(on){ if(reduced) return; slides[i].querySelectorAll('animateMotion').forEach(function(a){ try{ on?a.beginElement():a.endElement(); }catch(e){} }); slides[i].classList.toggle('motion',!!on); }
+  function active(){ return auto && inView && !hovering && !focused && !userPaused && !document.hidden; }
+  function resume(){
+    var f=fills[i]; if(!f) return;
+    if(!active()){ if(!auto){ f.style.transition='none'; f.style.width='100%'; } return; }
+    if(elapsed>=99.5) elapsed=0;
+    var rem=Math.max(400, DUR*(1-elapsed/100));
+    f.style.transition='none'; f.style.width=elapsed+'%'; void f.offsetWidth;
+    f.style.transition='width '+rem+'ms linear'; f.style.width='100%';
+    live(true);
+  }
+  function pause(reset){
+    var f=fills[i]; if(!f) return;
+    if(!auto){ f.style.transition='none'; f.style.width='100%'; return; }
+    if(reset){ elapsed=0; }
+    else { try{ var w=f.getBoundingClientRect().width, pw=f.parentElement.getBoundingClientRect().width; if(pw>0) elapsed=Math.min(99, w/pw*100); }catch(e){} }
+    f.style.transition='none'; f.style.width=(reset?0:elapsed)+'%';
+    live(false);
+  }
+  function a11y(){
+    var d=dict(), n=i+1, t=slides.length;
+    root.setAttribute('aria-label', d['sdlc.a11y.region']||'Fenix SDLC loop');
+    slides.forEach(function(s,k){ s.setAttribute('aria-label', (d['sdlc.a11y.slide']||'Slide {n} of {t}').replace('{n}',k+1).replace('{t}',t)); });
+    [prev,next,pp,root.querySelector('[data-sdlc-fs]')].forEach(function(b){ if(!b) return; var k=b.getAttribute('data-sdlk')||b.getAttribute('data-sdlc-k'); if(k&&d[k]){ b.setAttribute('aria-label',d[k]); b.title=d[k]; } });
+    if(pp) pp.setAttribute('aria-pressed', userPaused?'true':'false');
+    if(cap) cap.textContent=tabs[i]?tabs[i].textContent.trim():'';
+  }
+  function paint(){
+    track.style.transform='translateX(-'+(i*100)+'%)';
+    slides.forEach(function(s,k){ var on=k===i; s.classList.toggle('on',on); s.setAttribute('aria-hidden',on?'false':'true'); if(!on){ motion(s,false); s.classList.remove('motion'); } });
+    tabs.forEach(function(t,k){ var on=k===i; t.classList.toggle('on',on); t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; if(on){ var tc=t.parentElement; try{ var tr=t.getBoundingClientRect(), tcr=tc.getBoundingClientRect(); tc.scrollTo({left:tr.left-tcr.left+tc.scrollLeft-(tc.clientWidth-tr.width)/2, behavior:reduced?'auto':'smooth'}); }catch(e){} } });
+    fills.forEach(function(f,k){ f.style.transition='none'; f.style.width='0%'; f.parentElement.classList.toggle('on',k===i); });
+    if(count) count.textContent=(i+1<10?'0':'')+(i+1)+' / '+(slides.length<10?'0':'')+slides.length;
+    a11y(); resume();
+  }
+  function go(n,user){ pause(true); i=((n%slides.length)+slides.length)%slides.length; paint(); }
+  fills.forEach(function(f){ f.addEventListener('transitionend',function(e){ if(e.propertyName!=='width'||f!==fills[i]) return; if(active()) go(i+1); }); });
+  if(next) next.addEventListener('click',function(){ go(i+1,true); });
+  if(prev) prev.addEventListener('click',function(){ go(i-1,true); });
+  tabs.forEach(function(t,k){ t.addEventListener('click',function(){ go(k,true); }); t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ go(i+1,true); tabs[i].focus(); } else if(e.key==='ArrowLeft'){ go(i-1,true); tabs[i].focus(); } else if(e.key==='Home'){ go(0,true); tabs[i].focus(); } else if(e.key==='End'){ go(slides.length-1,true); tabs[i].focus(); } e.stopPropagation(); }); });
+  if(pp) pp.addEventListener('click',function(){ userPaused=!userPaused; a11y(); if(userPaused) pause(false); else resume(); });
+  root.addEventListener('mouseenter',function(){ hovering=true; pause(false); });
+  root.addEventListener('mouseleave',function(){ hovering=false; resume(); });
+  root.addEventListener('focusin',function(){ focused=true; pause(false); });
+  root.addEventListener('focusout',function(){ focused=false; setTimeout(function(){ if(!root.contains(document.activeElement)) resume(); },0); });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) pause(false); else resume(); });
+  /* keyboard: inside the carousel normally; anywhere while in PPT (fullscreen) mode */
+  document.addEventListener('keydown',function(e){
+    if(!fsOn() && !root.contains(e.target)) return;
+    if(e.key==='ArrowRight'||(fsOn()&&(e.key==='PageDown'||e.key===' '))){ go(i+1,true); e.preventDefault(); }
+    else if(e.key==='ArrowLeft'||(fsOn()&&e.key==='PageUp')){ go(i-1,true); e.preventDefault(); }
+    else if(e.key==='Escape'&&root.classList.contains('fs')){ fsExit(); }
+  });
+  /* PPT (fullscreen) mode: proportional scaling from the 1280x720 design box; wheel flips pages */
+  var fsBtn=root.querySelector('[data-sdlc-fs]');
+  function fsOn(){ return document.fullscreenElement===root || root.classList.contains('fs'); }
+  function fsFit(){ if(!fsOn()) return; var z=Math.min(window.innerWidth/1280, window.innerHeight/720); root.style.setProperty('--fsz',z); root.style.setProperty('--fsw',(1280*z)+'px'); root.style.setProperty('--fsh',(720*z)+'px'); }
+  function fsExit(){ if(document.fullscreenElement===root){ if(document.exitFullscreen) document.exitFullscreen(); } else { root.classList.remove('fs'); document.body.classList.remove('sdlc-fs'); document.documentElement.style.overflow=''; } fsSync(); }
+  function fsEnterFallback(){ root.classList.add('fs'); document.body.classList.add('sdlc-fs'); document.documentElement.style.overflow='hidden'; fsFit(); fsSync(); }
+  function fsSync(){ if(fsBtn) fsBtn.setAttribute('aria-pressed', fsOn()?'true':'false'); }
+  if(fsBtn) fsBtn.addEventListener('click',function(){ if(fsOn()){ fsExit(); return; } if(root.requestFullscreen){ var pr=root.requestFullscreen(); if(pr&&pr.catch) pr.catch(function(){ fsEnterFallback(); }); } else fsEnterFallback(); });
+  document.addEventListener('fullscreenchange',function(){ fsFit(); fsSync(); });
+  window.addEventListener('resize',fsFit);
+  /* image lightbox while in PPT mode: hand the fullscreen layer to the lightbox, take it back when it closes */
+  var lb=document.getElementById('lb'), lbOwnsFs=false;
+  if(lb){
+    new MutationObserver(function(){
+      var on=lb.classList.contains('on');
+      if(on && !lbOwnsFs && (fsOn() || root.classList.contains('fs'))){
+        lbOwnsFs=true;
+        if(document.fullscreenElement===root && lb.requestFullscreen){ var pr=lb.requestFullscreen(); if(pr&&pr.catch) pr.catch(function(){ lbOwnsFs=false; }); }
+      } else if(!on && lbOwnsFs){
+        lbOwnsFs=false;
+        if(document.fullscreenElement===lb){
+          if(root.requestFullscreen){ var pr2=root.requestFullscreen(); if(pr2&&pr2.catch) pr2.catch(function(){ if(document.exitFullscreen) document.exitFullscreen(); }); }
+          else if(document.exitFullscreen){ document.exitFullscreen(); }
+        }
+        fsFit(); fsSync();
+      }
+    }).observe(lb,{attributes:true,attributeFilter:['class']});
+  }
+  var wl=0; root.addEventListener('wheel',function(e){ if(!fsOn()) return; e.preventDefault(); var now=Date.now(); if(now-wl<500||Math.abs(e.deltaY)<12) return; wl=now; go(i+(e.deltaY>0?1:-1),true); },{passive:false});
+  var sx=null; root.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch') sx=e.clientX; },{passive:true});
+  root.addEventListener('pointerup',function(e){ if(sx===null) return; var dx=e.clientX-sx; sx=null; if(Math.abs(dx)>40) go(i+(dx<0?1:-1),true); },{passive:true});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting; root.classList.toggle('is-live',root.classList.contains('is-live')||inView); if(inView) resume(); else pause(false); }); },{threshold:.15}).observe(root);
+  } else { inView=true; root.classList.add('is-live'); }
+  /* language switch → refresh a11y strings & caption */
+  var mo=new MutationObserver(function(){ a11y(); });
+  tabs.forEach(function(t){ mo.observe(t,{childList:true,subtree:true,characterData:true}); });
+  paint();
+})();
 </script>
 <script src="annotator.js" defer></script>
 </body>

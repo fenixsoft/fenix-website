@@ -49,3 +49,14 @@
 ## Open Questions
 
 - 无（自定义域名、监控等留待后续 SPEC）
+
+## 修订 2026-12-27 · 首页「02 · 机制」SDLC 闭环轮播（原型确认环 9 轮）
+
+界面原型（UI 真相源）：`specs/website-home-primary-pages/prototype/index.html`（§6 入库，本轮冻结）。
+区块锚点 `home-mechanisms`：在 `.shead` 与机制 01–04 卡片网格之间插入 `<figure id="sdlc" class="sdlc rv">` 六页轮播
+（00 总图 + 01–05 分步子图），架构图全部为内联 SVG，证据行为 Dashboard 真实截图；控件含页签议程、翻页、
+播放/暂停、全屏 PPT 模式（← → / 滚轮翻页，Esc 退出，灯箱接管全屏层）；中英双语 `sdlc.*` i18n 键成对覆盖。
+**界面以 prototype/ 为准**：轮播的 HTML / CSS / JS 原样进入构建，`build_site.py` 仅在 `EXPECTED_ASSETS` 增补证据行截图。
+区块大标题与首页其余部分均未改动（线上站 = 真相源经 `build_site.py` 构建，区块级哈希核对一致）。
+生成器：`prototype/generator/sdlc-carousel/build_carousel.py`（以真相源为基座注入轮播，可重跑）；渲染凭证：`prototype/shots/s0–s5.png`、
+`fullscreen-overview.png`、`fullscreen-lightbox.png`。帮助文档图-1 同步改为五步版（Fenix Harness 仓库 `docs/help/diagrams/loop-four-steps.svg`，另行提交）。

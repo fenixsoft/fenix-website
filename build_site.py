@@ -76,6 +76,10 @@ EXPECTED_ASSETS = [
     # BMAD 风格重绘新增截图（产物区三图 / 观测区）：
     # 项目首页（文件即状态）、项目知识（按能力域累积）、代码审查已修复问题台账
     "dash-project-home.png", "dash-project-knowledge.png", "dash-codereview-resolved.png",
+    # 02 · 机制 SDLC 闭环轮播（home-sdlc-loop-carousel）证据行截图：
+    "dash-spec-doc-proposal.png", "dash-spec-doc-design.png", "dash-spec-timeline-review.png",
+    "dash-spec-timeline-dev.png", "dash-spec-tasks.png", "dash-spec-scenarios.png",
+    "dash-spec-bugs.png", "proto-annotate.png",
 ]
 
 # i18n 字典中文档卡键形如 d01-quick-start.t / d15.d / dreadme.t；分组标签键 grp.<key>.t
