@@ -14,6 +14,11 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
@@ -33,6 +38,10 @@ jobs:
       # 上游不可达时自动回退到仓库内副本并告警，不会阻塞部署。
       - name: Build site
         run: python3 build_site.py
+        env:
+          # 公共仓库元数据（stars / Releases）走认证通道：匿名请求在共享运行器 IP 上常撞
+          # 60 次/小时速率上限（403 rate limit exceeded），GITHUB_TOKEN 为 5000 次/小时
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

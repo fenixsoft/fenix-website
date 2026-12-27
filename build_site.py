@@ -57,6 +57,18 @@ SYNC_TOOL = ROOT / "tools" / "sync_upstream.py"
 HELP_TEMPLATE_TOOL = ROOT / "tools" / "help_template.py"
 SRC_REPO_URL = os.environ.get("FENIX_HARNESS_SRC_URL", "https://github.com/fenixsoft/fenix-harness")
 GH_API_URL = "https://api.github.com/repos/fenixsoft/fenix-harness"
+# Actions 运行器共享出口 IP，匿名请求常撞 60 次/小时的速率上限（2026-12-27 实测 403 rate limit exceeded）；
+# 工作流注入 GITHUB_TOKEN 后走认证通道（5000 次/小时）。本地无 token 时沿用匿名请求。
+GH_TOKEN = (os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or "").strip()
+
+
+def _gh_headers() -> dict:
+    h = {"Accept": "application/vnd.github+json",
+         "X-GitHub-Api-Version": "2022-11-28",
+         "User-Agent": "fenix-website-build"}
+    if GH_TOKEN:
+        h["Authorization"] = "Bearer " + GH_TOKEN
+    return h
 # Agent 系统提示词来源：上游 Fenix Harness 仓库 agents/*.md（首页 03 段卡片 + 点击弹窗）。
 # 渲染逻辑单源在 website 仓库的 agents_data / inject_agents 模块（见 AGENT_TOOLS_DIR）。
 AGENT_TOOLS_DIR = ROOT / "tools" / "agents"
@@ -1063,11 +1075,7 @@ def fmt_num(v: int) -> str:
 
 
 def fetch_gh_counts() -> tuple[list[str], str | None]:
-    req = urllib.request.Request(GH_API_URL, headers={
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "fenix-website-build",
-    })
+    req = urllib.request.Request(GH_API_URL, headers=_gh_headers())
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             data = json.loads(resp.read().decode("utf-8"))
@@ -1204,9 +1212,7 @@ def fetch_gh_releases() -> tuple[list[dict] | None, str | None]:
     for key, slug, label in GH_RELEASE_REPOS:
         req = urllib.request.Request(
             f"https://api.github.com/repos/{slug}/releases?per_page={GH_RELEASES_PER_REPO}",
-            headers={"Accept": "application/vnd.github+json",
-                     "X-GitHub-Api-Version": "2022-11-28",
-                     "User-Agent": "fenix-website-build"})
+            headers=_gh_headers())
         try:
             with urllib.request.urlopen(req, timeout=20) as resp:
                 data = json.loads(resp.read().decode("utf-8"))

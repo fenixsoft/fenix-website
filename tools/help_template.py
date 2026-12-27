@@ -229,7 +229,7 @@ pre.mermaid.mm-err{background:var(--paper);border:1px solid var(--line);padding:
   nav.side.open{display:block;position:static;max-height:none;border:1px solid var(--line);background:var(--paper);padding:.75rem .9rem;margin-bottom:.5rem}
   nav.side ul{display:none}
   nav.side.open ul{display:block}
-  nav.side .top{display:none}
+  nav.side.open .top{display:block}
   /* 与主页面移动端页头统一：bar 高度与品牌标各缩 20%，左右边距 12px，动作区贴右 */
   header.site .bar{height:51.2px;gap:1rem;width:calc(100% - 24px)}
   header.site .brand .logo-mark{width:26px;height:26px}
