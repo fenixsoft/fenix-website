@@ -249,6 +249,18 @@ pre.mermaid.mm-err{background:var(--paper);border:1px solid var(--line);padding:
 
 JS = r"""
 (function(){
+  /* _blank fallback：内嵌 webview 拦截 window.open 时，target=_blank 的外链退化为同页跳转 */
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[target="_blank"]'):null;
+    if(!a||a.target!=='_blank'||!a.href) return;
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    e.preventDefault();
+    var w=null; try{ w=window.open(a.href,'_blank',a.rel.indexOf('noopener')>=0?'noopener':''); }catch(x){}
+    if(w) return;
+    try{ window.location.href=a.href; }catch(x){ a.removeAttribute('target'); a.click(); }
+  });
+})();
+(function(){
   // 左侧导航分组折叠（窄屏默认收起）
   document.querySelectorAll('nav.side .grp>button').forEach(function(b){
     b.addEventListener('click',function(){ b.parentElement.classList.toggle('closed'); });

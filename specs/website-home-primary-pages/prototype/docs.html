@@ -1307,6 +1307,21 @@ window.PROTO_I18N = {
   });
 })();
 
+/* ============ _blank fallback（内嵌 webview 拦截弹窗时同页跳转） ============ */
+/* target="_blank" 在内嵌 webview（拦截 window.open）里点了没反应：先按原意尝试新标签，
+   被拦（返回 null）则退化为当前页跳转，保证任何环境下链接都能到达。 */
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[target="_blank"]'):null;
+    if(!a||a.target!=='_blank'||!a.href) return;
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    e.preventDefault();
+    var w=null; try{ w=window.open(a.href,'_blank',a.rel.indexOf('noopener')>=0?'noopener':''); }catch(x){}
+    if(w) return;
+    try{ window.location.href=a.href; }catch(x){ a.removeAttribute('target'); a.click(); }
+  });
+})();
+
 /* ============ lightbox ============ */
 (function(){
   // 灯箱 = 原图查看器：始终加载原图（无 srcset 缩放）；默认「适配视口」；滚轮缩放（0.1×–8×，以指针为中心）；
