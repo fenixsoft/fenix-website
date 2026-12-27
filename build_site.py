@@ -616,7 +616,8 @@ def md_to_html(src: Path, fname: str, ctx: dict, *, docs: list[dict],
             if buf:
                 head = "".join(f"<th>{_md_inline(c, ctx)}</th>" for c in buf[0])
                 body = "".join("<tr>" + "".join(f"<td>{_md_inline(c, ctx)}</td>" for c in r) + "</tr>" for r in buf[1:])
-                out.append(f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>")
+                # 表格外包 .tbl 滚动容器：<table> 本体 width:100%（窄屏仍可横向滚动），帮助页表格恒满正文宽
+                out.append(f"<div class=\"tbl\"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>")
             continue
         if re.match(r"^\s*([-*]|\d+\.)\s+", t):
             items, ol = [], bool(re.match(r"^\s*\d+\.", t))

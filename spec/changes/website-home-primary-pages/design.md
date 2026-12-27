@@ -60,3 +60,15 @@
 区块大标题与首页其余部分均未改动（线上站 = 真相源经 `build_site.py` 构建，区块级哈希核对一致）。
 生成器：`prototype/generator/sdlc-carousel/build_carousel.py`（以真相源为基座注入轮播，可重跑）；渲染凭证：`prototype/shots/s0–s5.png`、
 `fullscreen-overview.png`、`fullscreen-lightbox.png`。帮助文档图-1 同步改为五步版（Fenix Harness 仓库 `docs/help/diagrams/loop-four-steps.svg`，另行提交）。
+
+## 修订 2026-12-27 · 帮助中心页壳全站改版（原型确认环 8 轮，help/README 为批注载体）
+
+界面原型（UI 真相源）：`specs/website-home-primary-pages/prototype/`，本批载体为帮助页模板 `tools/help_template.py`
+（渲染凭证与生成器归档于 `prototype/shots/help-readme/`、`prototype/generator/help-readme-page/`）。
+**界面以模板为准**：帮助页由 `build_site.md_to_html` + `help_template.render_page` + 上游 `docs/help/*.md` 渲染，模板改动作用于全部帮助页。
+- 版心：页头 bar 与 `.shell` 铺满窗口、左右固定 28px；主内容上下固定 20px（移动端沿用原 12px / 单列规则）
+- 左侧导航：节标题与文章链接 16px，节标题无衬线粗体；分组计数「X 篇」右对齐（英文「N docs」）
+- 右侧「本页目录」：恢复 h2/h3 粘性目录栏（200px 第三列，原 `15d5189` 移除），项 `margin:8px 0`、15px，滚动高亮当前小节，禁止横向滚动条；≤1180px 隐藏
+- 标题行：最后更新 / 适用版本与 H1 顶端对齐
+- 表格：`.tbl` 滚动容器包裹，`<table>` 恒 100% 正文宽（包裹逻辑在 `build_site.md_to_html`）
+- SVG 门面图按自带 width/height 原比例居中，不强撑容器；连续截图图库 2–4 张并排恒占正文宽 90%
