@@ -220,7 +220,7 @@ def svg_overview():
         ("sdlc.o.n1", L("设计", "Design"), [L("写 SPEC 与计划", "SPEC & plan")], "node agent"),
         ("sdlc.o.n2", L("实现", "Implement"), [L("在 worktree 改代码", "code in a worktree")], "node agent"),
         ("sdlc.o.n3", L("测试", "Test"), [L("跑场景收证据", "scenarios + evidence")], "node agent"),
-        ("sdlc.o.n4", L("验收", "Accept"), [L("门禁裁决 · 出软件制品", "gate verdict · artifact out")], "node dash"),
+        ("sdlc.o.n4", L("验收", "Accept"), [L("门禁裁决 · 出软件制品", "verdict · artifact")], "node dash"),
         ("sdlc.o.n5", L("推送", "Push"), [L("合并入主干", "merge into main")], "node dark"),
     ]
     for i, (kp, t, subs, cls) in enumerate(nodes):
