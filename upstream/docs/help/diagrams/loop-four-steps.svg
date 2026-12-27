@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" width="1120" height="420" class="fenix-diagram" role="img" aria-labelledby="loop-title loop-desc">
-  <title id="loop-title">Fenix 闭环四步与人工审批门</title>
-  <desc id="loop-desc">这张图展示 Fenix 从想法到推送的完整闭环。主流程横向排列：需求、设计、实现、验证四个步骤，随后经过 /fenix-approve 这个唯一的人工审批门，最后到达推送节点。四个步骤上方各有一个入口标记：一句想法进入需求，一份 SPEC 进入设计，一个 worktree 进入实现，一份报告进入验证。验证发现问题时，一条反馈箭头从验证回指实现，表示打回修改。底部产物带标出各阶段留下的产物：proposal、design 与 tasks 文档，实现分支，以及验证报告。</desc>
+  <title id="loop-title">Fenix 闭环五步与人工审批门</title>
+  <desc id="loop-desc">这张图展示 Fenix 从想法到可上线制品的完整闭环。主流程横向排列：需求、设计、实现、测试、验收五个步骤，随后到达推送节点，推送经 /fenix-approve 人工审批后合并入主干。上方「一句想法」是进入需求的入口，其余标签是各步骤的产物：一份 SPEC 出自设计，一个 worktree 出自实现，一份报告出自测试，一个软件制品出自验收，知识文档出自推送后的蒸馏。测试发现问题时，一条反馈箭头从测试回指实现，表示打回修改。底部产物带标出各阶段留下的产物：proposal、design 与 tasks 文档，实现分支，验证报告，软件制品，以及知识文档。</desc>
   <defs>
     <marker id="fd-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0,0 L9,4 L0,8" class="fd-edge"/>
@@ -10,62 +10,71 @@
     </marker>
   </defs>
 
-  <text x="30" y="28" class="fd-head">Fenix 闭环四步</text>
-  <text x="1090" y="28" text-anchor="end" class="fd-k">四步闭环 · FOUR-STEP LOOP</text>
+  <text x="30" y="28" class="fd-head">Fenix 闭环五步</text>
+  <text x="1090" y="28" text-anchor="end" class="fd-k">五步闭环 · FIVE-STEP LOOP</text>
 
-  <rect x="35" y="46" width="140" height="36" rx="10" class="fd-chip"/>
-  <text x="105" y="69" text-anchor="middle" class="fd-n">一句想法</text>
-  <rect x="230" y="46" width="140" height="36" rx="10" class="fd-chip"/>
-  <text x="300" y="69" text-anchor="middle" class="fd-n">一份 SPEC</text>
-  <rect x="425" y="46" width="140" height="36" rx="10" class="fd-chip"/>
-  <text x="495" y="69" text-anchor="middle" class="fd-n">一个 worktree</text>
-  <rect x="620" y="46" width="140" height="36" rx="10" class="fd-chip"/>
-  <text x="690" y="69" text-anchor="middle" class="fd-n">一份报告</text>
+  <rect x="32.5" y="46" width="150" height="36" rx="10" class="fd-chip"/>
+  <text x="107.5" y="69" text-anchor="middle" class="fd-n">一句想法</text>
+  <rect x="213.5" y="46" width="150" height="36" rx="10" class="fd-chip"/>
+  <text x="288.5" y="69" text-anchor="middle" class="fd-n">一份 SPEC</text>
+  <rect x="394.5" y="46" width="150" height="36" rx="10" class="fd-chip"/>
+  <text x="469.5" y="69" text-anchor="middle" class="fd-n">一个 worktree</text>
+  <rect x="575.5" y="46" width="150" height="36" rx="10" class="fd-chip"/>
+  <text x="650.5" y="69" text-anchor="middle" class="fd-n">一份报告</text>
+  <rect x="756.5" y="46" width="150" height="36" rx="10" class="fd-chip"/>
+  <text x="831.5" y="69" text-anchor="middle" class="fd-n">一个软件制品</text>
+  <rect x="937.5" y="46" width="150" height="36" rx="10" class="fd-chip"/>
+  <text x="1012.5" y="69" text-anchor="middle" class="fd-n">知识文档</text>
 
-  <path d="M105 82 V146" class="fd-edge entry" marker-end="url(#fd-arrow-entry)"/>
-  <path d="M300 82 V146" class="fd-edge entry" marker-end="url(#fd-arrow-entry)"/>
-  <path d="M495 82 V146" class="fd-edge entry" marker-end="url(#fd-arrow-entry)"/>
-  <path d="M690 82 V146" class="fd-edge entry" marker-end="url(#fd-arrow-entry)"/>
+  <path d="M107.5 82 V146" class="fd-edge entry" marker-end="url(#fd-arrow-entry)"/>
+  <path d="M288.5 146 V82" class="fd-edge" marker-end="url(#fd-arrow)"/>
+  <path d="M469.5 146 V82" class="fd-edge" marker-end="url(#fd-arrow)"/>
+  <path d="M650.5 146 V82" class="fd-edge" marker-end="url(#fd-arrow)"/>
+  <path d="M831.5 146 V82" class="fd-edge" marker-end="url(#fd-arrow)"/>
+  <path d="M1012.5 146 V82" class="fd-edge" marker-end="url(#fd-arrow)"/>
 
-  <rect x="30" y="150" width="150" height="84" rx="12" class="fd-node"/>
-  <text x="105" y="186" text-anchor="middle" class="fd-n">需求</text>
-  <text x="105" y="210" text-anchor="middle" class="fd-sub">说清楚要做什么</text>
+  <rect x="30" y="150" width="155" height="84" rx="12" class="fd-node"/>
+  <text x="107.5" y="186" text-anchor="middle" class="fd-n">需求</text>
+  <text x="107.5" y="210" text-anchor="middle" class="fd-sub">说清楚要做什么</text>
 
-  <rect x="225" y="150" width="150" height="84" rx="12" class="fd-node"/>
-  <text x="300" y="186" text-anchor="middle" class="fd-n">设计</text>
-  <text x="300" y="210" text-anchor="middle" class="fd-sub">写 SPEC 与计划</text>
+  <rect x="211" y="150" width="155" height="84" rx="12" class="fd-node"/>
+  <text x="288.5" y="186" text-anchor="middle" class="fd-n">设计</text>
+  <text x="288.5" y="210" text-anchor="middle" class="fd-sub">写 SPEC 与计划</text>
 
-  <rect x="420" y="150" width="150" height="84" rx="12" class="fd-node"/>
-  <text x="495" y="186" text-anchor="middle" class="fd-n">实现</text>
-  <text x="495" y="210" text-anchor="middle" class="fd-sub">在 worktree 改代码</text>
+  <rect x="392" y="150" width="155" height="84" rx="12" class="fd-node"/>
+  <text x="469.5" y="186" text-anchor="middle" class="fd-n">实现</text>
+  <text x="469.5" y="210" text-anchor="middle" class="fd-sub">在 worktree 改代码</text>
 
-  <rect x="615" y="150" width="150" height="84" rx="12" class="fd-node"/>
-  <text x="690" y="186" text-anchor="middle" class="fd-n">验证</text>
-  <text x="690" y="210" text-anchor="middle" class="fd-sub">跑场景收证据</text>
+  <rect x="573" y="150" width="155" height="84" rx="12" class="fd-node"/>
+  <text x="650.5" y="186" text-anchor="middle" class="fd-n">测试</text>
+  <text x="650.5" y="210" text-anchor="middle" class="fd-sub">跑场景收证据</text>
 
-  <rect x="810" y="150" width="140" height="84" rx="12" class="fd-node hot"/>
-  <text x="880" y="186" text-anchor="middle" class="fd-n">/fenix-approve</text>
-  <text x="880" y="210" text-anchor="middle" class="fd-sub">唯一人工门</text>
+  <rect x="754" y="150" width="155" height="84" rx="12" class="fd-node"/>
+  <text x="831.5" y="186" text-anchor="middle" class="fd-n">验收</text>
+  <text x="831.5" y="210" text-anchor="middle" class="fd-sub">门禁裁决 · 出软件制品</text>
 
-  <rect x="990" y="150" width="100" height="84" rx="12" class="fd-node"/>
-  <text x="1040" y="186" text-anchor="middle" class="fd-n">推送</text>
-  <text x="1040" y="210" text-anchor="middle" class="fd-sub">合并入主干</text>
+  <rect x="935" y="150" width="155" height="84" rx="12" class="fd-node hot"/>
+  <text x="1012.5" y="186" text-anchor="middle" class="fd-n">推送</text>
+  <text x="1012.5" y="210" text-anchor="middle" class="fd-sub">唯一人工门 · 合并入主干</text>
+  <path d="M185 192 H209" class="fd-edge" marker-end="url(#fd-arrow)"/>
+  <path d="M366 192 H390" class="fd-edge" marker-end="url(#fd-arrow)"/>
+  <path d="M547 192 H571" class="fd-edge" marker-end="url(#fd-arrow)"/>
+  <path d="M728 192 H752" class="fd-edge" marker-end="url(#fd-arrow)"/>
+  <path d="M909 192 H933" class="fd-edge" marker-end="url(#fd-arrow)"/>
 
-  <path d="M180 192 H223" class="fd-edge" marker-end="url(#fd-arrow)"/>
-  <path d="M375 192 H418" class="fd-edge" marker-end="url(#fd-arrow)"/>
-  <path d="M570 192 H613" class="fd-edge" marker-end="url(#fd-arrow)"/>
-  <path d="M765 192 H808" class="fd-edge" marker-end="url(#fd-arrow)"/>
-  <path d="M950 192 H988" class="fd-edge" marker-end="url(#fd-arrow)"/>
-
-  <path d="M690 234 V288 H495 V236" class="fd-edge" marker-end="url(#fd-arrow)"/>
-  <text x="592" y="281" text-anchor="middle" class="fd-sub">验证发现缺陷，打回修改</text>
+  <path d="M650.5 234 V288 H469.5 V236" class="fd-edge" marker-end="url(#fd-arrow)"/>
+  <text x="560" y="281" text-anchor="middle" class="fd-sub">测试发现缺陷，打回修改</text>
 
   <rect x="30" y="318" width="1060" height="84" rx="12" class="fd-band"/>
   <text x="48" y="342" class="fd-k">产物 · ARTIFACTS</text>
-  <rect x="48" y="352" width="300" height="36" rx="8" class="fd-chip"/>
-  <text x="198" y="375" text-anchor="middle" class="fd-sub">proposal / design / tasks</text>
-  <rect x="400" y="352" width="200" height="36" rx="8" class="fd-chip"/>
-  <text x="500" y="375" text-anchor="middle" class="fd-n">实现分支</text>
-  <rect x="650" y="352" width="230" height="36" rx="8" class="fd-chip"/>
-  <text x="765" y="375" text-anchor="middle" class="fd-n">验证报告</text>
+  <rect x="48" y="352" width="190" height="36" rx="8" class="fd-chip"/>
+  <text x="143" y="375" text-anchor="middle" class="fd-sub">proposal / design / tasks</text>
+  <rect x="254" y="352" width="190" height="36" rx="8" class="fd-chip"/>
+  <text x="349" y="375" text-anchor="middle" class="fd-n">实现分支</text>
+  <rect x="460" y="352" width="190" height="36" rx="8" class="fd-chip"/>
+  <text x="555" y="375" text-anchor="middle" class="fd-n">验证报告</text>
+  <rect x="666" y="352" width="190" height="36" rx="8" class="fd-chip"/>
+  <text x="761" y="375" text-anchor="middle" class="fd-n">软件制品</text>
+  <rect x="872" y="352" width="190" height="36" rx="8" class="fd-chip"/>
+  <text x="967" y="375" text-anchor="middle" class="fd-n">知识文档</text>
 </svg>

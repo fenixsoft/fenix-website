@@ -46,7 +46,7 @@ When in doubt, compare against [Walk through three routes](scenarios/34-walk-thr
 | # | Document | One-line summary |
 |---|------|-----------|
 | 01 | [Quick overview](getting-started/01-quick-start.md) | Run the end-to-end flow from initialization to delivery in 5 minutes |
-| 02 | [How it works](getting-started/02-concepts.md) | The four-step loop, mode selection, the decisions you make, the four Agent groups at a glance, and the glossary |
+| 02 | [How it works](getting-started/02-concepts.md) | The five-step loop, mode selection, the decisions you make, the four Agent groups at a glance, and the glossary |
 | 03 | [Lifecycle and state machine](getting-started/03-lifecycle.md) | What each of the 11 states means, legal transitions, freeze, and cancel hold |
 | 22 | [Quick install](getting-started/22-install-quick.md) | Two quick install paths, Linux and Windows, and the verification gate |
 | 23 | [First SPEC tutorial](getting-started/23-first-spec-tutorial.md) | The complete tutorial for your first SPEC with Team Bookmark Wall |

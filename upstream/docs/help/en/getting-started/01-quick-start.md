@@ -1,6 +1,6 @@
 # Quick overview
 
-> Last updated: 2026-12-16 ｜ Applies to: ≥ v0.2.31
+> Last updated: 2026-12-27 ｜ Applies to: ≥ v0.2.31
 
 This page walks through Fenix's complete loop, from submitting a requirement to pushing, in about 5 minutes. Day to day you only need `/fenix-new` to create requirements and `/fenix-approve` to approve pushes; the design, implementation, and verification in between are all handled automatically by the daemon. This page also tells you where to confirm progress at each stage.
 
@@ -48,7 +48,7 @@ The command shows the implementation diff for you to review; once you confirm, i
 
 ## Flow overview
 
-![The Fenix loop and send-back loop: four entry tags across the top, an idea, a SPEC, a worktree, and a report, each pointing to one of the requirement, design, implementation, and verification stages; when verification finds a defect, the send-back loop returns to implementation, and once verification passes the flow reaches the push node, which highlights the only human gate, /fenix-approve; the artifact strip along the bottom lists proposal/design/tasks from the requirement stage, the branch from the implementation stage, and the report from the verification stage.](../../diagrams/en/loop-four-steps.svg)
+![The Fenix loop and send-back loop: across the top, an idea is the entry tag into the specify stage, and a SPEC, a worktree, a report, a software artifact, and knowledge docs are what each step produces; the main flow runs specify, design, implement, test, and accept; when test finds a defect, the send-back loop returns to implementation, and once acceptance passes the flow reaches the push node, which highlights the only human gate, /fenix-approve; the artifact strip along the bottom lists proposal/design/tasks, the implementation branch, the verification report, the software artifact, and the knowledge docs.](../../diagrams/en/loop-four-steps.svg)
 
 ![What an in-progress SPEC looks like in the project ledger: status tag, fast-track mode, task progress bar, and elapsed time](../../images/01-ledger-running.png)
 

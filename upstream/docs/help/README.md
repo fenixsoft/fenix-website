@@ -46,7 +46,7 @@
 | # | 文档 | 一句话简介 |
 |---|------|-----------|
 | 01 | [快速上手](getting-started/01-quick-start.md) | 用 5 分钟跑通从初始化到交付的端到端流程 |
-| 02 | [工作原理](getting-started/02-concepts.md) | 闭环四步、模式选择、你做的决定、Agent 四组概览与术语表 |
+| 02 | [工作原理](getting-started/02-concepts.md) | 闭环五步、模式选择、你做的决定、Agent 四组概览与术语表 |
 | 03 | [生命周期与状态机](getting-started/03-lifecycle.md) | 11 个状态各自意味着什么、合法转移、冻结与取消保持 |
 | 22 | [快速安装](getting-started/22-install-quick.md) | Linux 与 Windows 两条快速安装路径与验证门 |
 | 23 | [第一个真实 SPEC](getting-started/23-first-spec-tutorial.md) | 用团队书签墙走完第一个 SPEC 的完整教程 |
