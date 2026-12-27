@@ -22,7 +22,7 @@ import re
 HERE = pathlib.Path(__file__).resolve()
 ROOT = HERE.parents[4]
 BASE = ROOT / "specs/website-home-primary-pages/prototype/index.html"
-OUT_DIR = ROOT / ".fenix/prototypes/home-sdlc-loop-carousel"
+OUT_DIR = ROOT / ".fenix/prototypes/home-sdlc-fix-loop"
 OUT = OUT_DIR / "index.html"
 
 # ------------------------------------------------------------------ i18n registry
@@ -68,11 +68,15 @@ def E(tag, key, bi, cls="", attrs="", as_html=False):
 
 # ------------------------------------------------------------------ svg helpers
 def head(x, y, angle, cls=""):
-    return (f'<path class="ah {cls}" d="M-6,-4 L4,0 L-6,4 Z" '
+    # 10px long, 8px wide; tip at the anchor point (x,y), base 10px back along the shaft
+    return (f'<path class="ah {cls}" d="M-10,-4 L0,0 L-10,4 Z" '
             f'transform="translate({x},{y}) rotate({angle})"/>')
 
 
-def _short(x1, y1, x2, y2, b=4.5):
+def _short(x1, y1, x2, y2, b=10):
+    """Pull the endpoint back along the segment by b (= head length, 10px by default):
+    the tip stays at (x2,y2) on the box border, the shaft stops at the head's base, so
+    nothing is drawn inside the box."""
     d = math.hypot(x2 - x1, y2 - y1) or 1
     return x2 - (x2 - x1) / d * b, y2 - (y2 - y1) / d * b
 
@@ -199,7 +203,7 @@ def svg_overview():
     # one 8.4s cycle: the dot reaches node i at i*1.2s; node pulse, artifact-box glow and
     # state-chip glow all share --cyc / --nd so they fire in sync.
     CYC, STEP = 8.4, 1.2
-    s = SVG(1136, 458, "sdlc.o.aria", L("Fenix 闭环五步总图", "Overview of the Fenix five-step loop"), nd_step=STEP, vb_y=-4)
+    s = SVG(1136, 466, "sdlc.o.aria", L("Fenix 闭环五步总图", "Overview of the Fenix five-step loop"), nd_step=STEP, vb_y=-4)
     s.kicker("sdlc.o.k1", L("FENIX 闭环五步 · FIVE-STEP LOOP", "FENIX LOOP · FIVE STEPS"), 0, 12)
     s.kicker("sdlc.o.k2", L("INTENT → ARTIFACT", "INTENT → ARTIFACT"), 1136, 12, "end")
     s.dot("M79,148 H1049", CYC, key_points="0;0.2;0.4;0.6;0.8;1;1", key_times="0;0.143;0.286;0.429;0.571;0.714;1")
@@ -227,22 +231,20 @@ def svg_overview():
         s.node(kp, xs[i], Y, W, Hh, t, subs, cls, marker=(i < 5))
         if i < 5:
             s.add(arrow(xs[i] + W, 148, xs[i + 1], 148, "e ink"))
-    s.add(poly([(661, 184), (661, 220), (467, 220), (467, 184)], "e fb"))
-    s.text("sdlc.o.fb", L("测试发现缺陷，打回修改", "test finds a defect → send back"), 564, 213, "s b", "middle")
     # artifact band
-    s.rect(0, 250, 1136, 90, "node paper")
-    s.kicker("sdlc.o.band", L("产物 · ARTIFACTS", "ARTIFACTS"), 16, 272)
+    s.rect(0, 214, 1136, 98, "node paper")
+    s.kicker("sdlc.o.band", L("产物 · ARTIFACTS", "ARTIFACTS"), 16, 236)
     arts = [L("proposal / design / tasks", "proposal / design / tasks"), L("实现分支", "implementation branch"),
             L("验证报告", "verification report"), L("软件制品", "software artifact"), L("知识文档", "knowledge docs")]
     for i, a in enumerate(arts):
-        s.chip(f"sdlc.o.a{i}", a, 16 + i * 224, 282, 200, 36, tcls="m")
+        s.chip(f"sdlc.o.a{i}", a, 16 + i * 224, 254, 200, 36, tcls="m")
     # state axis: six dashed phase frames (label on top, chips below) on one row,
     # sized by content, with equal-length connectors between frames.
     groups = [([("drafted", "drafted")], "需求", "Specify"), ([("reviewing", "reviewing"), ("ready", "ready")], "设计", "Design"),
               ([("implementing", "implementing"), ("implemented", "implemented")], "实现", "Implement"),
               ([("testing", "testing"), ("verified", "verified")], "测试", "Test"),
               ([("done", "done")], "验收", "Accept"), ([("pushed", "pushed")], "推送", "Push")]
-    FY, FH, SY, SH = 386, 64, 414, 26
+    FY, FH, SY, SH = 350, 64, 378, 26
     cw = lambda t: len(t) * 6.6 + 20          # chip width at 11px mono
     frames = []
     for chips, zh, en in groups:
@@ -276,6 +278,13 @@ def svg_overview():
     for g in range(len(frames) - 1):
         gx0 = edges[g][1] + (gap - AL) / 2
         s.add(arrow(gx0, SY + SH / 2, gx0 + AL, SY + SH / 2, "e", hcls=""))
+    # two send-back arcs under the axis (hero-style dashed blue): reviewing ✗ → drafted, testing ✗ → implementing
+    BY = FY + FH + 30                                  # both arcs share this baseline (the former taller one)
+    cx_of = lambda g: edges[g][0] + (edges[g][1] - edges[g][0]) / 2
+    s.add(poly([(cx_of(1), FY + FH), (cx_of(1), BY), (cx_of(0), BY), (cx_of(0), FY + FH)], "e fb"))
+    s.text("sdlc.o.rb1", L("评审否决，打回草稿", "review rejected → back to draft"), (cx_of(0) + cx_of(1)) / 2, BY + 13, "s b", "middle")
+    s.add(poly([(cx_of(3), FY + FH), (cx_of(3), BY), (cx_of(2), BY), (cx_of(2), FY + FH)], "e fb"))
+    s.text("sdlc.o.rb2", L("测试发现缺陷，打回修改", "test finds a defect → send back"), (cx_of(2) + cx_of(3)) / 2, BY + 13, "s b", "middle")
     return s.render(extra='style="--cyc:8.4s"')
 
 # ================================================================== STEP 01
@@ -452,50 +461,108 @@ def svg_s4():
 
 # ================================================================== STEP 05
 def svg_s5():
-    s = SVG(VB_W, VB_H, "sdlc.s5.aria", L("步骤 05 子图：验证通过的 SPEC 经 /fenix-approve 唯一人工门推送入主干并发布为软件制品，验收断言与决策回沉为仓库知识", "Step 5: a done SPEC passes the only human gate /fenix-approve, is pushed and released; assertions and decisions distil into knowledge"))
-    s.kicker("sdlc.s5.k", L("VERIFIED → ARTIFACT · /fenix-approve", "VERIFIED → ARTIFACT · /fenix-approve"), 0, 12)
+    s = SVG(VB_W, VB_H, "sdlc.s6.aria", L("步骤 06 子图：验证通过的 SPEC 经 /fenix-approve 唯一人工门推送入主干并发布为软件制品，验收断言与决策回沉为仓库知识", "Step 6: a done SPEC passes the only human gate /fenix-approve, is pushed and released; assertions and decisions distil into knowledge"))
+    s.kicker("sdlc.s6.k", L("VERIFIED → ARTIFACT · /fenix-approve", "VERIFIED → ARTIFACT · /fenix-approve"), 0, 12)
     s.dot(f"M70,66 H620 V{R2+2}", 6)
     for key, bi, x in [("k1", L("STATE", "STATE"), 70), ("k2", L("HUMAN GATE", "HUMAN GATE"), 300), ("k3", L("TERMINAL", "TERMINAL"), 620)]:
-        s.kicker(f"sdlc.s5.{key}", bi, x, 26, "middle")
-    s.node("sdlc.s5.n1", 0, 30, 140, 72, L("done", "done"), [L("待审批 · 验证全绿", "all green · awaits you")])
+        s.kicker(f"sdlc.s6.{key}", bi, x, 26, "middle")
+    s.node("sdlc.s6.n1", 0, 30, 140, 72, L("done", "done"), [L("待审批 · 验证全绿", "all green · awaits you")])
     s.add(arrow(140, 66, 200, 66, "e ink"))
-    s.text("sdlc.s5.a1", L("审阅改动", "review"), 170, 58, "s", "middle")
-    s.node("sdlc.s5.n2", 200, 30, 200, 72, L("/fenix-approve", "/fenix-approve"),
+    s.text("sdlc.s6.a1", L("审阅改动", "review"), 170, 58, "s", "middle")
+    s.node("sdlc.s6.n2", 200, 30, 200, 72, L("/fenix-approve", "/fenix-approve"),
            [L("唯一人工门禁 · 你来拍板", "only human gate · your call")], "node agent")
     s.add(arrow(400, 66, 440, 66, "e ink"))
-    s.text("sdlc.s5.a2", L("push", "push"), 420, 58, "s", "middle")
-    s.node("sdlc.s5.n3", 440, 30, 360, 72, L("pushed", "pushed"),
+    s.text("sdlc.s6.a2", L("push", "push"), 420, 58, "s", "middle")
+    s.node("sdlc.s6.n3", 440, 30, 360, 72, L("pushed", "pushed"),
            [L("推送远端 · 合并入主干", "pushed to remote · merged into main")], "node dark", marker=False)
     s.add(poly([(470, 102), (470, 118), (190, 118), (190, R2)], "e"))
     s.add(arrow(620, 102, 620, R2, "e"))
     # release chain
     s.panel(0, R2, 380, R2H, "node")
-    s.kicker("sdlc.s5.relk", L("发布链路 · RELEASE", "RELEASE"), 12, R2 + 24)
+    s.kicker("sdlc.s6.relk", L("发布链路 · RELEASE", "RELEASE"), 12, R2 + 24)
     by = R2 + 38
-    s.node("sdlc.s5.b1", 16, by, 96, 56, L("git push", "git push"), [L("远端分支", "remote branch")], marker=False)
-    s.node("sdlc.s5.b2", 142, by, 96, 56, L("CI 流水线", "CI pipeline"), [L("你现有的", "yours, as-is")], marker=False)
-    s.node("sdlc.s5.b3", 268, by, 96, 56, L("生产发布", "production"), [L("工业产品", "production-ready")], "node dark", marker=False)
+    s.node("sdlc.s6.b1", 16, by, 96, 56, L("git push", "git push"), [L("远端分支", "remote branch")], marker=False)
+    s.node("sdlc.s6.b2", 142, by, 96, 56, L("CI 流水线", "CI pipeline"), [L("你现有的", "yours, as-is")], marker=False)
+    s.node("sdlc.s6.b3", 268, by, 96, 56, L("生产发布", "production"), [L("工业产品", "production-ready")], "node dark", marker=False)
     s.add(arrow(112, by + 28, 142, by + 28, "e ink"))
     s.add(arrow(238, by + 28, 268, by + 28, "e ink"))
-    s.kicker("sdlc.s5.wk", L("收尾 · WRAP-UP", "WRAP-UP"), 12, R2 + 122)
-    s.chip("sdlc.s5.w1", L("archived · /fenix-archive", "archived · /fenix-archive"), 12, R2 + 132, 176, 26)
-    s.chip("sdlc.s5.w2", L("reflow 回炉 · 任务未勾选", "reflow · unticked tasks"), 196, R2 + 132, 172, 26)
-    s.text("sdlc.s5.w3", L("冻结 / 取消保持 / 告警处置：随时人工介入", "freeze / cancel-hold / alerts: step in any time"), 12, R2 + R2H - 16, "s")
+    s.kicker("sdlc.s6.wk", L("收尾 · WRAP-UP", "WRAP-UP"), 12, R2 + 122)
+    s.chip("sdlc.s6.w1", L("archived · /fenix-archive", "archived · /fenix-archive"), 12, R2 + 132, 176, 26)
+    s.chip("sdlc.s6.w2", L("reflow 回炉 · 任务未勾选", "reflow · unticked tasks"), 196, R2 + 132, 172, 26)
+    s.text("sdlc.s6.w3", L("冻结 / 取消保持 / 告警处置：随时人工介入", "freeze / cancel-hold / alerts: step in any time"), 12, R2 + R2H - 16, "s")
     # knowledge distillation
     s.panel(410, R2, 390, R2H)
-    s.kicker("sdlc.s5.dk", L("知识蒸馏 · DISTILL", "DISTILL"), 426, R2 + 24)
+    s.kicker("sdlc.s6.dk", L("知识蒸馏 · DISTILL", "DISTILL"), 426, R2 + 24)
     inputs = [L("验收断言", "assertions"), L("架构决策", "decisions"), L("评审意见", "review notes")]
     xs = [426, 548, 670]
     for i, (x, lab) in enumerate(zip(xs, inputs)):
-        s.chip(f"sdlc.s5.i{i}", lab, x, R2 + 34, 114, 24)
+        s.chip(f"sdlc.s6.i{i}", lab, x, R2 + 34, 114, 24)
         s.add(f'<path class="e" d="M{x+57},{R2+58} V{R2+70}"/>')
     s.add(f'<path class="e" d="M483,{R2+70} H727"/>')
     s.add(arrow(605, R2 + 70, 605, R2 + 86, "e ink"))
     s.rect(446, R2 + 86, 320, 40, "node")
-    s.text("sdlc.s5.at.t", L("Knowledge Atlas", "Knowledge Atlas"), 606, R2 + 104, "n", "middle")
-    s.text("sdlc.s5.at.s", L("仓库知识 · 规则库随迭代增强", "repo knowledge · rules grow per iteration"), 606, R2 + 118, "s", "middle")
+    s.text("sdlc.s6.at.t", L("Knowledge Atlas", "Knowledge Atlas"), 606, R2 + 104, "n", "middle")
+    s.text("sdlc.s6.at.s", L("仓库知识 · 规则库随迭代增强", "repo knowledge · rules grow per iteration"), 606, R2 + 118, "s", "middle")
     s.add(arrow(606, R2 + 126, 606, R2 + 146, "e"))
-    s.text("sdlc.s5.next", L("下一个 SPEC 直接继承 → 越用越懂你的项目", "the next SPEC inherits it → learns your project"), 606, R2 + 166, "s b", "middle")
+    s.text("sdlc.s6.next", L("下一个 SPEC 直接继承 → 越用越懂你的项目", "the next SPEC inherits it → learns your project"), 606, R2 + 166, "s b", "middle")
+    return s.render()
+
+# ================================================================== STEP 05 · FIX LOOP (bug-found)
+def svg_s5fix():
+    R2, R2H = 186, 204   # local: cards sit 48px lower; the taller return arc + caption own the band above them
+    s = SVG(VB_W, VB_H + 48, "sdlc.s5.aria", L("步骤 05 子图：门禁判定缺陷后 SPEC 进入 bug-found，派发 fix-<name> 修复分支给 implementer 原地修复，修完回到 implemented 重新验证；修复轮次、fix 族谱深度宽度与实现尝试预算三道护栏防止无限派生，越界转 blocked 交人工",
+                                          "Step 5: when the gate finds a defect the SPEC enters bug-found; a fix-<name> branch is dispatched to the implementer for an in-place fix, then the SPEC returns to implemented for re-verification. Three guardrails, the fix-round budget, fix-family depth and width, and the implementation attempt budget, stop endless derivation; breaching them parks the SPEC in blocked for a human"))
+    s.kicker("sdlc.s5.k", L("FAIL → FIX · bug-found · fix-<name>", "FAIL → FIX · bug-found · fix-<name>"), 0, 12)
+    s.dot("M95,66 H705", 5)
+    for key, bi, x in [("k1", L("STATE", "STATE"), 95), ("k2", L("SIGNAL", "SIGNAL"), 400), ("k3", L("AGENT", "AGENT"), 705)]:
+        s.kicker(f"sdlc.s5.{key}", bi, x, 26, "middle")
+    # main row: testing (gate) → bug-found (signal) → fix branch (agent); the return to implemented is the loop below
+    s.node("sdlc.s5.n1", 0, 30, 190, 72, L("testing", "testing"), [L("门禁：fail + 报告完整", "gate: fail + full report")], "node agent")
+    s.add(arrow(190, 66, 285, 66, "e ink"))
+    s.text("sdlc.s5.a1", L("判缺陷", "defect"), 237, 56, "s", "middle")
+    s.node("sdlc.s5.n2", 285, 30, 230, 72, L("bug-found", "bug-found"), [L("发现缺陷 · 进入修复循环", "defect found · fix loop")], "node sig")
+    s.add(arrow(515, 66, 610, 66, "e ink"))
+    s.text("sdlc.s5.a2", L("派发 fix 分支", "dispatch fix"), 562, 56, "s", "middle")
+    s.node("sdlc.s5.n3", 610, 30, 190, 72, L("fix-<name>", "fix-<name>"), [L("implementer 原地修复", "implementer, in place")], "node agent")
+    # loop home: fix branch → implemented → testing (hero-style dashed blue), drawn under the row
+    # return path: fix branch → implemented → testing; the "implemented" node sits ON the return line,
+    # the caption sits under the testing→bug-found gap (clear of the two drop arrows at x=250 / x=550)
+    RY = 134                                               # return baseline (arc is now 32px tall)
+    s.add(poly([(705, 102), (705, RY), (456, RY)], "e fb", head_on=False))
+    s.add(poly([(344, RY), (95, RY), (95, 102)], "e fb"))
+    s.chip("sdlc.s5.lc", L("implemented · 重验", "implemented · retest"), 344, RY - 12, 112, 24, "node paper", "s b")
+    s.text("sdlc.s5.fb", L("通过 → verified · 再发现缺陷 → 再入 bug-found", "pass → verified · defect again → bug-found"), 400, RY + 28, "s b", "middle")
+    # lead-ins into the two cards: they start at the return baseline (a visible origin), not mid-air
+    s.add(arrow(190, RY, 190, R2, "e"))
+    s.add(arrow(610, RY, 610, R2, "e"))
+    # left panel: the verdict table — what counts as bug-found and what does not
+    s.panel(0, R2, 380, R2H, "node")
+    s.kicker("sdlc.s5.vk", L("门禁裁决 · 只认证据", "GATE VERDICT · EVIDENCE ONLY"), 12, R2 + 24)
+    rows = [
+        ("pass", "场景全部通过", "all scenarios pass", "→ verified", "g"),
+        ("fail", "场景失败 + 报告有证据", "fail + full report", "→ bug-found", "b"),
+        ("blocked-env", "环境不可达 / 构建失败", "env down / build failed", "≠ bug-found", "d"),
+    ]
+    for i, (tag, zh, en, dest, col) in enumerate(rows):
+        y = R2 + 38 + i * 30
+        s.chip(f"sdlc.s5.v{i}", L(tag, tag), 12, y, 104, 22, "node", "s")
+        s.text(f"sdlc.s5.vt{i}", L(zh, en), 126, y + 15, "s")
+        s.text(f"sdlc.s5.vd{i}", L(dest, dest), 368, y + 15, "s " + col, "end")
+    s.text("sdlc.s5.vn", L("验证没发生 ≠ 发现了缺陷：不派生伪 fix", "no verification ≠ no defect: never a fake fix"), 12, R2 + R2H - 14, "s r")
+    # right panel: three guardrails (title on one line, sub on the next)
+    s.panel(410, R2, 390, R2H)
+    s.kicker("sdlc.s5.gk", L("收敛护栏 · 修不好就停下交人", "GUARDRAILS · stop and escalate"), 426, R2 + 24)
+    guards = [
+        ("修复轮次预算", "同一失败链最多 2 轮，超限回落常规重派", "fix-round budget", "max 2 rounds per failure chain"),
+        ("fix 族谱深度 × 宽度", "fix-x → fix-fix-x … 深度 ≤ 3 · 宽度 ≤ 2", "fix family", "fix-x → fix-fix-x … depth ≤ 3 · width ≤ 2"),
+        ("实现尝试预算", "agents.impl_run_budget 耗尽 → blocked", "impl attempt budget", "agents.impl_run_budget → blocked"),
+    ]
+    for i, (zh_t, zh_s, en_t, en_s) in enumerate(guards):
+        y = R2 + 36 + i * 44
+        s.rect(426, y, 358, 38, "node")
+        s.text(f"sdlc.s5.gt{i}", L(zh_t, en_t), 438, y + 16, "n sm")
+        s.text(f"sdlc.s5.gs{i}", L(zh_s, en_s), 438, y + 31, "s")
+    s.text("sdlc.s5.gn", L("越界 → family_explosion → administrator 处置 → 失败则告警转人工", "breach → family_explosion → admin → else alert you"), 426, R2 + R2H - 14, "s b")
     return s.render()
 
 # ================================================================== HTML assembly
@@ -505,7 +572,8 @@ ACTIVE = {
     2: {"reviewing", "ready"},
     3: {"ready", "implementing", "implemented"},
     4: {"implemented", "testing", "verified"},
-    5: {"verified", "done", "pushed"},
+    5: {"testing", "bug-found", "implementing", "implemented"},
+    6: {"verified", "done", "pushed"},
 }
 
 TABS = [
@@ -514,7 +582,8 @@ TABS = [
     L("需求→设计", "SPEC→Design"),
     L("设计→实现", "Design→Code"),
     L("实现→验证", "Code→Verify"),
-    L("验证→制品", "Verified→Artifact"),
+    L("失败→修复", "Fail→Fix"),
+    L("通过→制品", "Pass→Artifact"),
 ]
 
 
@@ -601,7 +670,7 @@ def build_html():
         + o_head + f'<div class="sdlc-diagram" data-proto-id="home-sdlc-slide-0-diagram">{svg_overview()}</div></div>')
     # ---- 01
     slides.append(step_slide(1, svg_s1(),
-        rail(1, L("STEP 01 / 05", "STEP 01 / 05"),
+        rail(1, L("STEP 01 / 06", "STEP 01 / 06"),
              L("意图→需求文档", "Intent→SPEC"),
              L("用 /fenix-new 说出一句话需求，planner-plan 追问澄清边界与验收口径，把口头意图沉淀为 proposal、design、tasks 三份文档。架构决策第一次被写下来，而不是漂在聊天记录里。",
                "Say it in one sentence with /fenix-new. planner-plan asks back about scope, edges and acceptance, then writes the intent down as proposal, design and tasks. Architecture decisions get recorded instead of drifting through chat logs."),
@@ -618,7 +687,7 @@ def build_html():
         ])))
     # ---- 02
     slides.append(step_slide(2, svg_s2(),
-        rail(2, L("STEP 02 / 05", "STEP 02 / 05"),
+        rail(2, L("STEP 02 / 06", "STEP 02 / 06"),
              L("需求→详细设计", "SPEC→Design"),
              L("设计阶段把需求落成可执行的方案：接口契约、数据模型、验收场景一次写清；涉及界面时先出高保真原型，经浏览器批注确认后回填 SPEC。spec-review 独立评审方案的目的适配、漏洞与回归风险，通过即晋升 ready。",
                "Design turns the request into an executable plan: API contracts, data model and acceptance scenarios in one pass. If a UI is involved, a high-fidelity prototype is confirmed by browser annotation first. spec-review then checks goal-fit, holes and regression risk; approved means ready."),
@@ -638,7 +707,7 @@ def build_html():
         ])))
     # ---- 03
     slides.append(step_slide(3, svg_s3(),
-        rail(3, L("STEP 03 / 05", "STEP 03 / 05"),
+        rail(3, L("STEP 03 / 06", "STEP 03 / 06"),
              L("设计→代码实现", "Design→Code"),
              L("daemon 按文件变化唤醒，通常几秒内由 PM Engine 派发；implementer 在独立 git worktree 里逐任务实现、逐项勾选 tasks.md。并行的 SPEC 各改各的工作区互不污染，完成后 merge-back 合并回主树，run 结束 worktree 自动清理。",
                "The daemon wakes on file changes and the PM Engine dispatches within seconds. The implementer lands tasks one by one inside an isolated git worktree, ticking tasks.md as it goes. Parallel SPECs never touch each other; merge-back lands on the main tree and the worktree cleans itself up."),
@@ -658,7 +727,7 @@ def build_html():
         ])))
     # ---- 04
     slides.append(step_slide(4, svg_s4(),
-        rail(4, L("STEP 04 / 05", "STEP 04 / 05"),
+        rail(4, L("STEP 04 / 06", "STEP 04 / 06"),
              L("实现→验证报告", "Code→Verify"),
              L("verifier 启动被测实例，按 verify.yaml 逐条执行 web / api / cli 场景并留存证据，产出验证报告；planner-judge 只读报告给出二元裁决，零 LLM 门禁不依赖模型自觉。通过进入 verified，发现缺陷则 bug-found 打回实现，预算与熔断约束轮次。",
                "The verifier boots the instance under test, runs every web / api / cli scenario from verify.yaml and keeps the evidence in a report. planner-judge reads only the report and returns a binary verdict: a 0-LLM gate that does not trust the model. Pass means verified; a defect means bug-found and a trip back to implementation, bounded by budget and the circuit breaker."),
@@ -676,20 +745,33 @@ def build_html():
              L("FIG · SPEC 详情 · Bug list 页签", "FIG · SPEC detail · Bug list tab"),
              L("SPEC 详情页 Bug list 页签，缺陷记录含关联场景、断言类型与证据截图", "SPEC detail, Bug list tab: defects with related scenario, assertion type and evidence")),
         ])))
-    # ---- 05
-    slides.append(step_slide(5, svg_s5(),
-        rail(5, L("STEP 05 / 05", "STEP 05 / 05"),
-             L("验证通过→软件制品", "Verified→Artifact"),
+    # ---- 05 · fix loop (bug-found)
+    slides.append(step_slide(5, svg_s5fix(),
+        rail(5, L("STEP 05 / 06", "STEP 05 / 06"),
+             L("失败→修复", "Fail→Fix"),
+             L("门禁判定 fail 且报告有证据时，SPEC 进入 bug-found，开始修复循环：派发 fix-<name> 修复分支给 implementer 原地修复，修完回到 implemented 重新走验证流水线；通过转 verified，再发现缺陷则再入 bug-found。修复轮次预算、fix 族谱深度宽度与实现尝试预算三道护栏防止无限派生，越界转 blocked 等你处理。",
+               "When the gate rules fail with evidence the SPEC enters bug-found and the fix loop starts: a fix-<name> branch goes to the implementer for an in-place fix, then the SPEC returns to implemented and re-runs verification. A pass moves it to verified; another defect sends it back. Three guardrails, fix-round budget, fix-family depth and width, and the attempt budget, stop endless derivation and park it in blocked for you."),
+             [L("验证报告", "verification report"), L("fix-<name> 分支", "fix-<name> branch"), L("修复提交", "fix commit")],
+             [L("planner-judge", "planner-judge"), L("implementer", "implementer"), L("administrator", "administrator")],
+             [L("testing", "testing"), L("bug-found", "bug-found"), L("implementing", "implementing"), L("implemented", "implemented"), L("blocked", "blocked")]),
+        evidence(5, [
+            L("<b>自动维护测试环境</b>：环境构建、编译、部署运行全部由 AI 自动处理。当环境不可达、构建失败或证据不足不判 bug-found，由 administrator 自动处置后重验或升级停车。", "<b>Test environment, maintained by AI</b>: environment build, compile, deploy and run are all handled automatically. An unreachable environment, a failed build or thin evidence never counts as bug-found; administrator disposes it, then the SPEC re-verifies or parks."),
+            L("<b>人工裁决通道</b>：在轮次、预算、命中 AI 无法处理的缺陷族谱，则自动转为 blocked 并发出告警，通知人类进行裁决。人类可通过裁决选项，决定下一步修复方向。", "<b>Human arbitration channel</b>: when rounds, budget or a defect family the AI cannot handle are hit, the SPEC turns blocked and raises an alert for a human ruling, who picks the next repair direction."),
+        ])))
+    # ---- 06
+    slides.append(step_slide(6, svg_s5(),
+        rail(6, L("STEP 06 / 06", "STEP 06 / 06"),
+             L("通过→软件制品", "Pass→Artifact"),
              L("验证全绿的 SPEC 停在 done，等你用 /fenix-approve 审阅改动并推送，这是全流程唯一的人工门禁；推送后合并入主干，交给你现有的发布流水线上线。验收断言与架构决策同时回沉为仓库知识，供下一个 SPEC 直接继承。",
                "An all-green SPEC parks in done until you run /fenix-approve, review the diff and push: the only human gate in the whole loop. From there it merges into main and your existing release pipeline ships it. Acceptance assertions and architecture decisions distil into repo knowledge for the next SPEC to inherit."),
              [L("push", "push"), L("main", "main"), L("Knowledge Atlas", "Knowledge Atlas")],
              [L("你 · /fenix-approve", "you · /fenix-approve"), L("CI / CD", "CI / CD"), L("知识蒸馏", "knowledge distillation")],
              [L("verified", "verified"), L("done", "done"), L("pushed", "pushed"), L("archived", "archived")]),
-        evidence(5, [
+        evidence(6, [
             L("<b>/fenix-approve</b> 全流程唯一人工门禁：审阅改动、一键推送，或设 gates.approve_mode = auto", "<b>/fenix-approve</b> is the only human gate: review the diff and push, or set gates.approve_mode = auto"),
             L("<b>合并入主干、交给现有流水线</b>发布，Fenix 不接管你的部署", "<b>Merged into main, shipped by your own pipeline</b>; Fenix never takes over deployment"),
             L("<b>知识回沉</b>：验收断言与架构决策进入 Knowledge Atlas，下一个 SPEC 越用越懂项目", "<b>Knowledge distil</b>led into the Knowledge Atlas, so each SPEC starts smarter"),
-        ], images=[("assets/dash-knowledge.png", "sdlc.s5.shot",
+        ], images=[("assets/dash-knowledge.png", "sdlc.s6.shot",
                   L("FIG · Knowledge Atlas 知识库 · Dashboard 截图", "FIG · Knowledge Atlas · Dashboard shot"),
                   L("Dashboard 知识库页面截图", "Dashboard knowledge atlas screenshot"))])))
 
@@ -765,18 +847,23 @@ CSS = r"""
 .sdlc-chip.blue{color:var(--color-blue);border-color:#b8c4f0;background:#eef1fb}
 .sdlc-chip.st{background:#fff}
 .sdlc-main{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
-.sdlc-states{display:flex;align-items:center;gap:.3rem;flex-wrap:nowrap;overflow:hidden}
+.sdlc-states{display:flex;align-items:center;gap:.3rem;flex-wrap:nowrap;overflow:hidden;flex:0 0 auto}
 .sdlc-state{font-family:var(--font-mono);font-size:11px;line-height:1.5;padding:.08rem .42rem;border:1px solid var(--color-line);color:var(--color-muted-ink-2);background:#fff;border-radius:var(--radius);white-space:nowrap}
 .sdlc-state.on{color:var(--color-blue);border-color:var(--color-blue);background:#eef1fb}
 .sdlc-state.end{color:#fff;background:var(--color-ink);border-color:var(--color-ink)}
 .sdlc-states .sep{color:var(--color-line-2);font-size:10px}
 .sdlc-diagram{flex:1;min-height:0;border:0;background:#fff;border-radius:0;padding:4px 6px;display:flex;align-items:center;justify-content:center}
+/* slide 5's diagram carries taller cards; pin its SVG to the viewBox aspect so `meet` is width-limited and the drawn panels span the full inner width */
+/* slide 5: the diagram owns a fixed aspect band (800:398) and is never height-clamped, so `meet` is
+   width-limited and the drawn panels span the full inner width; the takeaway cards then mirror them exactly. */
+.sdlc-slide[data-proto-id="home-sdlc-slide-5"] .sdlc-diagram{flex:0 0 auto;aspect-ratio:800/398;width:100%}
+.sdlc-slide[data-proto-id="home-sdlc-slide-5"] .sdlc-diagram svg{width:100%;height:100%;max-height:none}
 .sdlc-diagram svg{width:100%;height:100%;display:block}
 .sdlc-evidence{display:grid;grid-template-columns:284px minmax(0,1fr);gap:16px;height:180px}
 .sdlc-evidence.shots{grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:12px}
-.sdlc-evidence.noimg{display:flex;gap:12px}
+.sdlc-evidence.noimg{display:grid;grid-template-columns:calc(100% * 380 / 800) calc(100% * 390 / 800);column-gap:calc(100% * 30 / 800);align-items:stretch;width:calc(100% - 12px);margin:0 6px;box-sizing:border-box}   /* mirrors the SVG box (diagram minus its 6px padding) */   /* mirrors the SVG panels (0–380, 410–800 of the 800-wide viewBox) inside the diagram's 6px padding */
 .sdlc-evidence.noimg .sdlc-points{display:contents}
-.sdlc-evidence.noimg .sdlc-points li{flex:1 1 0;min-width:0;border:1px solid var(--color-line);background:var(--color-paper);padding:.85rem 1rem .85rem 2rem;font-size:13.5px}
+.sdlc-evidence.noimg .sdlc-points li{min-width:0;border:1px solid var(--color-line);background:var(--color-paper);padding:.85rem 1rem calc(.85rem + 2.6em) 2rem;font-size:13.5px}
 .sdlc-evidence.noimg .sdlc-points li::before{top:1rem;left:.95rem}
 .sdlc-shot{margin:0;border:0;background:#fff;border-radius:0;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .sdlc-shot .imgwrap{flex:1;min-height:0;overflow:hidden;cursor:zoom-in;position:relative}
@@ -787,10 +874,14 @@ CSS = r"""
 .sdlc-points li{position:relative;padding-left:1.15rem;font-size:13.5px;line-height:1.55;color:var(--color-ink-2);letter-spacing:0}
 .sdlc-points li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;background:var(--color-blue)}
 .sdlc-points li b{font-weight:600;color:var(--color-ink)}
-.sdlc-ctrl{display:flex;align-items:center;gap:.75rem;border-top:1px solid var(--color-line);padding:.5rem .6rem .5rem .9rem;background:var(--color-paper)}
-.sdlc-tabs{display:flex;gap:.2rem;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.sdlc-ctrl{display:flex;align-items:center;gap:.75rem;border-top:1px solid var(--color-line);padding:.5rem .6rem .5rem .9rem;background:var(--color-paper);min-width:0}
+.sdlc-tabs{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.sdlc-arrows{flex:none;flex-shrink:0}
+html[lang="en"] .sdlc-tab{font-size:10.5px;padding:.35rem .45rem;gap:.3rem}
+html[lang="en"] .sdlc-cap{display:none}
+.sdlc-tabs{display:flex;gap:.2rem;align-items:center}
 .sdlc-tabs::-webkit-scrollbar{display:none}
-.sdlc-tab{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--font-mono);font-size:12px;line-height:1.5;padding:.4rem .7rem;border:1px solid transparent;border-radius:var(--radius);color:var(--color-muted-ink);background:transparent;white-space:nowrap;cursor:pointer;transition:color .18s var(--ease),border-color .18s var(--ease),background-color .18s var(--ease)}
+.sdlc-tab{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-mono);font-size:11px;line-height:1.5;padding:.4rem .55rem;border:1px solid transparent;border-radius:var(--radius);color:var(--color-muted-ink);background:transparent;white-space:nowrap;cursor:pointer;transition:color .18s var(--ease),border-color .18s var(--ease),background-color .18s var(--ease)}
 .sdlc-tab .num{color:var(--color-blue)}
 .sdlc-tab:hover{color:var(--color-ink);border-color:var(--color-line-2)}
 .sdlc-tab.on{color:var(--color-ink);background:#fff;border-color:var(--color-ink)}
@@ -1025,62 +1116,70 @@ A11Y = {
 
 
 def main():
+    """Regenerate the carousel inside the truth source: the base already carries a frozen
+    carousel (style#sdlc-css / figure#sdlc / script#sdlc-js / sdlc.* i18n keys); replace those
+    blocks in place so the rest of the page is never touched."""
     base = BASE.read_text(encoding="utf-8")
     figure = build_html()
     for k, v in A11Y.items():
         reg(k, v)
-    # button aria keys
-    js_attrs = ' data-sdlc-k="sdlc.ctrl.play"'
-    figure = figure.replace('data-sdlc-play aria-pressed', 'data-sdlc-play' + js_attrs + ' aria-pressed')
+    figure = figure.replace('data-sdlc-play aria-pressed', 'data-sdlc-play data-sdlc-k="sdlc.ctrl.play" aria-pressed')
     figure = figure.replace('data-sdlc-prev>', 'data-sdlc-prev data-sdlc-k="sdlc.ctrl.prev">')
     figure = figure.replace('data-sdlc-next>', 'data-sdlc-next data-sdlc-k="sdlc.ctrl.next">')
+    out = base
 
-    # 1) CSS before </head>
-    css = "<style id=\"sdlc-css\">" + CSS + "</style>\n</head>"
-    assert base.count("</head>") == 1
-    out = base.replace("</head>", css, 1)
-    # 2) HTML: insert before the mechanisms grid
-    anchor = '<div class="grid-cells rv" data-proto-id="home-mechanisms-grid">'
-    assert out.count(anchor) == 1, "mechanism grid anchor not found"
-    out = out.replace(anchor, "      <!-- ================= SDLC LOOP CAROUSEL (prototype) ================= -->\n      " + figure + "\n      " + anchor, 1)
-    # 3) i18n keys into both dictionaries
+    # 1) CSS block
+    m = re.search(r'<style id="sdlc-css">.*?</style>\n', out, re.S); assert m, "sdlc css block not found"
+    out = out[:m.start()] + "<style id=\"sdlc-css\">" + CSS + "</style>\n" + out[m.end():]
+    # 2) HTML figure
+    fstart = out.index('<figure class="sdlc rv" id="sdlc"')
+    # balanced <figure>…</figure> scan (the carousel contains nested <figure class="sdlc-shot">)
+    depth, pos = 0, fstart
+    for mm in re.finditer(r'<(/?)figure\b[^>]*>', out[fstart:]):
+        depth += -1 if mm.group(1) else 1
+        if depth == 0:
+            fend = fstart + mm.end(); break
+    else:
+        raise SystemExit("sdlc figure end not found")
+    out = out[:fstart] + figure + out[fend:]
+    # 3) i18n: drop old sdlc.* keys, insert the regenerated set
     for lang in ("zh", "en"):
-        keys = "".join("    " + json.dumps(k, ensure_ascii=False) + ": " + json.dumps(v, ensure_ascii=False) + ",\n" for k, v in I18N[lang].items())
+        i = out.index(f'  "{lang}": {{\n'); j = out.index('\n  }', i); blk = out[i:j]
+        blk = re.sub(r'    "sdlc\.[^"]*": (?:[^"\n]|"(?:[^"\\]|\\.)*")*,\n(?=    "sdlc\.|    "[^s])', '', blk)  # no-op guard
+        lines = [ln for ln in blk.split('\n') if not ln.startswith('    "sdlc.')]
+        blk = '\n'.join(lines)
+        keys = "".join("    " + json.dumps(k, ensure_ascii=False) + ": " + json.dumps(v, ensure_ascii=False) + ",\n" for k, v in I18N[lang].items() if k.startswith("sdlc."))
         marker = f'  "{lang}": {{\n'
-        assert out.count(marker) == 1, f"i18n marker for {lang} not found"
-        out = out.replace(marker, marker + keys, 1)
-    # 4) JS before annotator
-    js = "<script id=\"sdlc-js\">" + JS + "</script>\n"
-    marker = '<script src="annotator.js" defer></script>'
-    assert out.count(marker) == 1
-    out = out.replace(marker, js + marker, 1)
-    # 4b) annotation round 1 · home-mechanisms: section statement (HTML fallback + zh/en dict)
-    for old, new in [
-        ('<span data-i18n-html="p2.stmt">四类机制，把约束升级为机器执行的闸门。</span>',
-         '<span data-i18n-html="p2.stmt">AI 软件工厂把软件开发建模为一条全自动、可回放、24 小时运转的闭环</span>'),
-        ('"p2.stmt": "四类机制，把约束固化为可被机器验证的门禁",',
-         '"p2.stmt": "AI 软件工厂把软件开发建模为一条全自动、可回放、24 小时运转的闭环",'),
-        ('"p2.stmt": "Four mechanisms that harden constraints into machine-verifiable gates",',
-         '"p2.stmt": "An AI software factory that models development as a fully automatic, replayable, 24/7 loop",'),
-    ]:
-        assert out.count(old) == 1, f"statement override target not found once: {old[:40]}"
-        out = out.replace(old, new, 1)
-    # 5) plain-level banner after <body>
+        blk = blk.replace(marker, marker + keys, 1)
+        out = out[:i] + blk + out[j:]
+    # 4) JS block
+    m = re.search(r'<script id="sdlc-js">.*?</script>\n', out, re.S); assert m, "sdlc js block not found"
+    out = out[:m.start()] + "<script id=\"sdlc-js\">" + JS + "</script>\n" + out[m.end():]
+    # 4c) annotation round 1 · home-problem-body: the "read more" link goes to the 使用场景 page, not dev.to
+    for lang, new_txt in (("zh", "阅读：Fenix 的使用场景"), ("en", "Read: Why Fenix")):
+        old_line = json.dumps("p1.link", ensure_ascii=False) + ": " + json.dumps({"zh": "阅读完整复盘：The Software Entropy in the AI Era", "en": "Read: The Software Entropy in the AI Era"}[lang], ensure_ascii=False)
+        assert out.count(old_line) == 1, ("p1.link dict", lang)
+        out = out.replace(old_line, json.dumps("p1.link", ensure_ascii=False) + ": " + json.dumps(new_txt, ensure_ascii=False))
+    old_a = '<a class="more" href="https://dev.to/luistak/the-software-entropy-in-the-ai-era-1ok7" target="_blank" rel="noopener" style="margin-top:1.1rem"><span data-i18n="p1.link">阅读完整复盘：The Software Entropy in the AI Era</span>'
+    new_a = '<a class="more" href="why.html" style="margin-top:1.1rem"><span data-i18n="p1.link">阅读：Fenix 的使用场景</span>'
+    assert out.count(old_a) == 1, "p1 link anchor"
+    out = out.replace(old_a, new_a)
+    # 5) plain-level banner (draft only; stripped again at §6 入库)
+    assert out.count("<body>") == 1
     banner = ('<div class="proto-plain-banner" role="note" data-proto-id="proto-plain-banner">仿样原型 · 视觉参照、无约束力'
               '<span>纯 HTML/CSS 仿样 · 不进入 UI 真相源绑定</span></div>\n')
-    assert out.count("<body>") == 1
     out = out.replace("<body>", "<body>\n" + banner, 1)
+    css_banner = "\n/* plain-level banner (prototype only) */\n.proto-plain-banner{position:relative;z-index:101;background:var(--color-ink);color:#fff;font-family:var(--font-mono);font-size:12px;line-height:1.5;letter-spacing:.04em;padding:.42rem 1rem;text-align:center}\n.proto-plain-banner span{color:var(--color-dark-muted);margin-left:.75rem}\n"
+    out = out.replace('<style id="sdlc-css">', '<style id="sdlc-css">' + css_banner, 1)
 
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
     OUT.write_text(out, encoding="utf-8")
     print(f"wrote {OUT} ({len(out):,} bytes); i18n keys zh={len(I18N['zh'])} en={len(I18N['en'])}")
     missing = set(I18N["zh"]) ^ set(I18N["en"])
     if missing:
         print("I18N KEY DRIFT:", sorted(missing))
-    # anchors report
     ids = re.findall(r'data-proto-id="([^"]+)"', out)
     new = sorted({a for a in ids if a.startswith("home-sdlc")})
-    print(f"new anchors ({len(new)}):", ", ".join(new))
+    print(f"sdlc anchors ({len(new)}):", ", ".join(new))
 
 
 if __name__ == "__main__":
