@@ -414,7 +414,7 @@ def svg_dots() -> str:
     c0, c1 = cnt[0], cnt[1]
     o.append(T(1030, 60, labels[0], f"完整 {c0['full']} · 部分 {c0['part']} · 未覆盖 {c0['none']} · 不适用 {c0['na']}", "m"))
     o.append(T(1030, 110, labels[1], f"完整 {c1['full']} · 部分 {c1['part']} · 未覆盖 {c1['none']} · 不适用 {c1['na']}", "m"))
-    return diag("why2-fig-dots", "1340 130", "".join(o), "dot.cap",
+    return diag("why2-fig-dots", "1400 130", "".join(o), "dot.cap",
                 "FIG. 7 / 十五个问题在两个层级上的覆盖：氛围编程 0 完整，软件工厂 8 完整、7 部分")
 
 # ------------------------------------------------------------ 区块生成
