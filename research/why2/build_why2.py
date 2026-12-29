@@ -286,12 +286,11 @@ def svg_afternoon() -> str:
             (40, "B", ""), (40, "G", ""), (85, "R", "审查"), (60, "P", ""), (40, "B", ""), (45, "G", ""), (50, "R", "")]
     o = [_marker("mkA")]
     o.append(T(40, 36, "aft.sum", "示意：真正让 AI 写代码的时间，只是程序员工作的一小部分", "lab"))
-    leg = [("blue", "生成 / 指令"), ("gray", "等待"), ("negfill", "人的审查"), ("paper", "联调 / 排查")]
-    lx = 700
-    for i, (k, lab) in enumerate(leg):
+    # 图例固定槽位（中英文字长差异大，按任一语言推算都会在另一语言下重叠）
+    leg = [("blue", "生成 / 指令", 700), ("gray", "等待", 820), ("negfill", "人的审查", 930), ("paper", "联调 / 排查", 1050)]
+    for i, (k, lab, lx) in enumerate(leg):
         o.append(f'<rect x="{lx}" y="22" width="14" height="14" class="{k}" rx="2"/>')
         o.append(T(lx + 20, 34, f"aft.lg{i}", lab, "m"))
-        lx += 20 + len(lab) * 13 + 28
     x = 40
     for i, (w, k, lab) in enumerate(segs):
         cls = {"B": "blue", "G": "gray", "R": "negfill", "P": "paper"}[k]
@@ -350,10 +349,15 @@ def svg_layers() -> str:
     o.append('<rect x="640" y="30" width="520" height="130" class="box" rx="2"/>')
     o.append(T(660, 62, "lay.d.r.t", "软件工厂 · 全自动推进研发", "lab"))
     o.append(T(660, 88, "lay.d.r.s", "11 态状态机 · implementer / verifier / judge · 门禁与熔断 · 知识蒸馏", "s"))
-    chips2 = [("daemon", 660, 76), ("独立验证", 744, 84), ("零 LLM 门禁", 836, 108), ("熔断", 952, 56), ("知识真相源", 1016, 96)]
-    for i, (c, x, w) in enumerate(chips2):
-        o.append(f'<rect x="{x}" y="102" width="{w}" height="22" class="chipbox" rx="11"/>')
-        o.append(T(x + w / 2, 117, f"lay.d.r.c{i}", c, "m", "middle"))
+    # 胶囊宽度取中英两版渲染宽度的较大者（中文约 12px/字，英文等宽约 7.2px/字符），避免英文溢出互相重叠
+    chips2 = ["daemon", "独立验证", "零 LLM 门禁", "熔断", "知识真相源"]
+    cx = 660
+    for i, c in enumerate(chips2):
+        en = EN_ALL.get(f"lay.d.r.c{i}", c)
+        w = max(12 * len(c), 7.3 * len(en)) + 20
+        o.append(f'<rect x="{cx:.0f}" y="102" width="{w:.0f}" height="22" class="chipbox" rx="11"/>')
+        o.append(T(round(cx + w / 2), 117, f"lay.d.r.c{i}", c, "m", "middle"))
+        cx += w + 6
     o.append(T(660, 150, "lay.d.r.r", "解决 V1 V2 V3 P1", "m"))
     o.append('<path d="M300 160 V233" class="arrow" marker-end="url(#mkL)"/>')
     o.append(T(312, 202, "lay.d.a1", "写入：一句话澄清成 SPEC", "m"))
@@ -485,7 +489,7 @@ def sec_premise() -> str:
                    f'{t(f"prem.c{i}.t", tt, tag="h3", htm=True)}{t(f"prem.c{i}.d", dd, tag="p")}</div>')
     out.append('</div>')
     out.append(svg_premise())
-    out.append(t("prem.src", f"归纳自 {L('Anthropic《The AI-native SDLC playbook》', 'anth')}，2026-08。", tag="p", cls="agents-note rv", htm=True))
+    out.append(t("prem.src", f"归纳自 {L('Anthropic《The AI-native SDLC playbook》', 'anth')}，2026-08。", tag="p", cls="agents-note right rv", htm=True))
     out.append('</div></section>')
     return "".join(out)
 
@@ -767,8 +771,9 @@ EXTRA_CSS = """
 .ans-row{display:flex;justify-content:flex-end;margin-top:1.6rem}
 .more-row{display:flex;justify-content:flex-end;margin-top:1.3rem}  /* 第 6 轮批注：复盘链接留在左栏原位置，靠右、上方空一行 */
 .diag.stick{margin-bottom:-1px}  /* 第 6 轮批注：图下边缘与下方 6 张卡上边缘贴到一起 */
-.ans-toggle{background:none;border:0;padding:0;margin:0;font:inherit;font-size:.98rem;color:var(--color-muted-ink);text-decoration:none;cursor:pointer;transition:color .15s}
-.ans-toggle:hover{color:var(--color-ink);text-decoration:underline;text-underline-offset:3px}
+.ans-toggle{background:none;border:0;padding:0;margin:0;font-family:var(--font-mono);font-size:.75rem;letter-spacing:normal;text-transform:uppercase;color:var(--color-muted-ink-2);text-decoration:none;cursor:pointer;transition:color .15s}  /* 样式同 .agents-note */
+.ans-toggle:hover{color:var(--color-ink)}
+.agents-note.right{justify-content:flex-end}
 .ans-toggle:focus-visible{outline:2px solid var(--color-blue);outline-offset:3px}
 #why2-answer[hidden]{display:none}
 .statgrid.mt{margin-top:1.6rem}
