@@ -1,0 +1,33 @@
+{
+  "round": 4,
+  "feedback": [
+    {
+      "anchor": "why2-fig-metr",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > figure",
+      "text": "这张图片去掉边框，向上移动25px",
+      "timestamp": "2026-12-28T14:31:34.828Z",
+      "round": 4,
+      "element": {
+        "tag": "figure",
+        "text": "开始前的预期提速+24%做完之后自认的提速+20%计时显示的实际结果−19%感知与现实的落差：39 个百分点FIG. 2 / METR 2025：预期、自认与计"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=4",
+      "id": "fb-1798468294827-a07e0a"
+    },
+    {
+      "anchor": "why2-fig-layers",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(7) > div > figure",
+      "text": "\"这是「为什么需要 daemon」的全部理由。\"删掉",
+      "timestamp": "2026-12-28T14:32:25.447Z",
+      "round": 4,
+      "element": {
+        "tag": "figure",
+        "text": "氛围编程 · 人发起，agent 执行交互会话：Claude Code、DSH 等任一 Harness/fenix-new/fenix-prototype/fe"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=4",
+      "id": "fb-1798468345493-0122c5"
+    }
+  ]
+}

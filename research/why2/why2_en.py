@@ -94,7 +94,7 @@ EN_ALL = {
     "path.C.d": "Artifacts, roles, governance and metrics are still designed for human-speed output, so individual gains never reach the organization.",
     "path.C.s0": "Hidden efficiency", "path.C.s1": "Vanity metrics", "path.C.s2": "Roles undefined", "path.C.s3": "Governance gate mismatch",
     # ---- afternoon figure ----
-    "aft.sum": "Illustration: writing code with AI is only a small part of the work",
+    "aft.sum": "Writing code with AI is only a small part of engineering work",
     "aft.lg0": "Prompts", "aft.lg1": "Waiting", "aft.lg2": "Review", "aft.lg3": "Integration",
     "aft.s2": "Review", "aft.s5": "Review", "aft.s6": "Integration", "aft.s9": "Review", "aft.s10": "Integration", "aft.s13": "Review",
     "aft.note": "The time saved on writing code turned into waiting and review",
@@ -188,7 +188,7 @@ EN_ALL = {
     "lay.agent.n": "This layer cannot solve the three verification problems: in a single session the agent checking itself is V3 itself; nobody pays the verification tax for you, and no gate stops a bypassed review.",
     "lay.fleet.t": "Software factory · fully automated development",
     "lay.fleet.d": "At this layer Fenix moves verification off people. The independent verifier never receives the implementer's result files and must gather evidence scenario by scenario in a real runtime; scenario execution and gates are zero-LLM and read only data structures; three consecutive failures on the same defect stop automatically and hand over to a person; fixes may not delete assertions. People review only the SPEC and the final approval.",
-    "lay.fleet.y": "V1, V2 and V3 are only answered on the software-factory layer. That is the whole reason a daemon is needed.",
+    "lay.fleet.y": "V1, V2 and V3 are only answered on the software-factory layer. That is the main reason Fenix is needed.",
     "lay.d.l.t": "Vibe coding · human-initiated, agent-executed",
     "lay.d.l.s": "Interactive session: any harness such as Claude Code or DSH",
     "lay.d.l.r": "Solves D1 D2 B1 B2 B3 · cannot solve V1 V2 V3",
@@ -249,7 +249,7 @@ EN_ALL = {
     "mech.6.b1": "A daily self-review identifies waste, mistakes and improvements from run data; every item must carry a quantified impact and traceable evidence.",
     "mech.6.b2": "The evolution agent independently re-checks and drafts a SPEC only after four gates: the problem and suggestion hold, there is quantified loss, it recurred at least twice, and it does not duplicate existing work. In the self-hosted repo, this is how Fenix improves Fenix.",
     # ---- answer map ----
-    "map.title": "Fifteen problems: how far Fenix covers them",
+    "map.title": "Fifteen problems: which of them Fenix solves",
     "map.lede": "No framework can claim to solve all fifteen. This table marks vibe coding and the software factory separately: covered, partial, not covered, with the right-hand column stating what is still missing.",
     "map.h1": "Problem", "map.h2": "Vibe coding", "map.h3": "Software factory", "map.h4": "Main mechanisms", "map.h5": "Gaps",
     "map.note": "The basis for each verdict is in the help docs Design rationale, Verification system and Governance and safeguards. Partial and uncovered items are Fenix's own to-do list.",

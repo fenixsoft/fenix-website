@@ -1,0 +1,61 @@
+{
+  "round": 7,
+  "feedback": [
+    {
+      "anchor": "why2-premise-grid",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(3) > div > div:nth-of-type(2)",
+      "text": "这部分底色改为白色",
+      "timestamp": "2026-12-28T15:36:33.467Z",
+      "round": 7,
+      "element": {
+        "tag": "div",
+        "text": "01瓶颈移到构建两侧。规划、审查、测试、部署，仍以人类速度运转。构建不再是约束，它周围的人类速度步骤才是。02控制与现实脱节。逐行审查跟不上 agent 写出的"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=7",
+      "id": "fb-1798472193362-313772"
+    },
+    {
+      "anchor": "why2-stats",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(2) > div > div:nth-of-type(3)",
+      "text": "这部分上下间距调整为一致，现在上间距显然比下间距小",
+      "timestamp": "2026-12-28T15:37:01.956Z",
+      "round": 7,
+      "element": {
+        "tag": "div",
+        "text": "−7.2%交付稳定性，AI 采用率每提升 25%（DORA 2024，39,000+ 受访者）32.7% vs 84.5%30 天内合并率，AI 辅助 PR 对"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=7",
+      "id": "fb-1798472221855-fd6da6"
+    },
+    {
+      "anchor": "why2-fig-metr",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > figure",
+      "text": "这张图片的百分比数值（+24%这些）调小一号",
+      "timestamp": "2026-12-28T15:37:39.756Z",
+      "round": 7,
+      "element": {
+        "tag": "figure",
+        "text": "开始前的预期提速+24%做完之后自认的提速+20%计时显示的实际结果−19%感知与现实的落差：39 个百分点FIG. 2 / METR 2025：预期、自认与计"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=7",
+      "id": "fb-1798472259705-a55f17"
+    },
+    {
+      "anchor": "why2-answer-toggle",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(5) > div > div:nth-of-type(13) > button",
+      "text": "这个改为灰色字体，取消下划线",
+      "timestamp": "2026-12-28T15:38:45.185Z",
+      "round": 7,
+      "element": {
+        "tag": "button",
+        "text": "Fenix 能够解决上述哪些问题？"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=7",
+      "id": "fb-1798472325123-32baf4"
+    }
+  ]
+}

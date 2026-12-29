@@ -1,0 +1,33 @@
+{
+  "round": 8,
+  "feedback": [
+    {
+      "anchor": "why2-stats",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(2) > div > div:nth-of-type(3)",
+      "text": "这里的应用来源，不要放括号里，统一放在卡片的右下角",
+      "timestamp": "2026-12-28T15:42:55.554Z",
+      "round": 8,
+      "element": {
+        "tag": "div",
+        "text": "−7.2%交付稳定性，AI 采用率每提升 25%（DORA 2024，39,000+ 受访者）32.7% vs 84.5%30 天内合并率，AI 辅助 PR 对"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=8",
+      "id": "fb-1798472575440-6f3717"
+    },
+    {
+      "anchor": "why2-problems",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(5)",
+      "text": "同样，这里的应用来源也不要放括号，放右下角，但是保持在问题和分隔线的上面。",
+      "timestamp": "2026-12-28T15:45:14.066Z",
+      "round": 8,
+      "element": {
+        "tag": "section",
+        "text": "FIFTEEN SCENARIOSAI 编码成熟度的自检卡片每张卡片四件事：场景、传统假设如何被打破、一条证据、一条自检信号。如果你的团队对多数自检答「是」，你"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=8",
+      "id": "fb-1798472713932-ccf983"
+    }
+  ]
+}

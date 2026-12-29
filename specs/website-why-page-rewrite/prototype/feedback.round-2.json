@@ -1,0 +1,187 @@
+{
+  "round": 2,
+  "feedback": [
+    {
+      "anchor": "why2-stats",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(2) > div > div:nth-of-type(3)",
+      "text": "“32.7% vs 84.5%”中的vs用黑色字体",
+      "timestamp": "2026-12-28T14:08:16.916Z",
+      "round": 2,
+      "element": {
+        "tag": "div",
+        "text": "−7.2%交付稳定性，AI 采用率每提升 25%（DORA 2024，39,000+ 受访者）32.7% vs 84.5%30 天内合并率，AI 辅助 PR 对"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=2",
+      "id": "fb-1798466895911-f85bf9"
+    },
+    {
+      "anchor": "why2-method",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(2) > div",
+      "text": "这块删除掉",
+      "timestamp": "2026-12-28T14:09:04.870Z",
+      "round": 2,
+      "element": {
+        "tag": "div",
+        "text": "实验设置对象16 位资深开源开发者，维护各自仓库 5 年以上任务246 个真实 issue，平均 2 小时，来自他们自己的仓库分配每个任务随机决定允许或不允许使"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=2",
+      "id": "fb-1798466943849-fdeb2e"
+    },
+    {
+      "anchor": "why2-experiment",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(2)",
+      "text": "“审查一旦开始，反而更快：194 分钟对 252 分钟（LinearB 2026）。不是审查者更强了，是他们不再逐行读了。问题不是审查慢了，是审查被绕过了。”这行删除掉。",
+      "timestamp": "2026-12-28T14:09:31.486Z",
+      "round": 2,
+      "element": {
+        "tag": "section",
+        "text": "A TRUE STORY先看一个真实的故事2025 年，一位巴西工程师做了一个实验：把开发完全交给 AI 代理。一个月里他写下约 40 万行代码、发布 150 "
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=2",
+      "id": "fb-1798466970419-fc3aef"
+    },
+    {
+      "anchor": "why2-experiment",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(2)",
+      "text": "“传统的开发流程，是按写代码是最耗时、最昂贵的环节而设计的”改为“传统的开发流程，是按「写代码是最耗时、最昂贵的环节」而设计的”",
+      "timestamp": "2026-12-28T14:10:10.956Z",
+      "round": 2,
+      "element": {
+        "tag": "section",
+        "text": "A TRUE STORY先看一个真实的故事2025 年，一位巴西工程师做了一个实验：把开发完全交给 AI 代理。一个月里他写下约 40 万行代码、发布 150 "
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=2",
+      "id": "fb-1798467009932-9190fd"
+    },
+    {
+      "anchor": "why2-problems",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(5)",
+      "text": "这块的顶部缺少了分隔线",
+      "timestamp": "2026-12-28T14:10:57.621Z",
+      "round": 2,
+      "element": {
+        "tag": "section",
+        "text": "FIFTEEN SCENARIOSAI 编码成熟度的自检卡片每张卡片四件事：场景、传统假设如何被打破、一条证据、一条自检信号。如果你的团队对多数自检答「是」，你"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=2",
+      "id": "fb-1798467056552-1936fd"
+    },
+    {
+      "anchor": "why2-problems",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(5)",
+      "text": "“软件工厂才致命”的胶囊删除掉",
+      "timestamp": "2026-12-28T14:12:00.416Z",
+      "round": 2,
+      "element": {
+        "tag": "section",
+        "text": "FIFTEEN SCENARIOSAI 编码成熟度的自检卡片每张卡片四件事：场景、传统假设如何被打破、一条证据、一条自检信号。如果你的团队对多数自检答「是」，你"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=2",
+      "id": "fb-1798467119396-d107a3"
+    },
+    {
+      "anchor": "why2-problems",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(5)",
+      "text": "“代理层 · 人发起，agent 执行”改为“VibeCoding · 人发起，agent 执行”",
+      "timestamp": "2026-12-28T14:12:40.907Z",
+      "round": 2,
+      "element": {
+        "tag": "section",
+        "text": "FIFTEEN SCENARIOSAI 编码成熟度的自检卡片每张卡片四件事：场景、传统假设如何被打破、一条证据、一条自检信号。如果你的团队对多数自检答「是」，你"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=2",
+      "id": "fb-1798467159836-b86419"
+    },
+    {
+      "anchor": "why2-layers-grid",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(6) > div > div:nth-of-type(2)",
+      "text": "D1\nD2\nB1\nB2\nB3这行的下间距小于上间距，调整为一致",
+      "timestamp": "2026-12-28T14:13:35.521Z",
+      "round": 2,
+      "element": {
+        "tag": "div",
+        "text": "01代理层 · 人发起，agent 执行Fenix 在这一层给你的是事实源入口。/fenix-new 把一句话澄清成 SPEC；/fenix-prototype"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=2",
+      "id": "fb-1798467214447-72b77b"
+    },
+    {
+      "anchor": "why2-layers",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(6)",
+      "text": "“两层共用同一套 SPEC 与验证契约。先在代理层建立事实源，再开 daemon，已有的 SPEC 直接进入编队。”删除掉",
+      "timestamp": "2026-12-28T14:14:16.177Z",
+      "round": 2,
+      "element": {
+        "tag": "section",
+        "text": "TWO LAYERS同样的问题，在两个层级上答案不同AI 编码有两种形态。一种是人类发起、Agent 执行，在 Claude Code、DSH 等 Harnes"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=2",
+      "id": "fb-1798467255155-53731e"
+    },
+    {
+      "anchor": "why2-layers",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(6)",
+      "text": "“三权分立：写、验、裁不是同一个 agent，人只守最后一道门”改为“三权分立：写、验、裁由独立的 Agent 进行，人类进行推送前的最后确认”。另外，这段话向上移动10px",
+      "timestamp": "2026-12-28T14:15:37.827Z",
+      "round": 2,
+      "element": {
+        "tag": "section",
+        "text": "TWO LAYERS同样的问题，在两个层级上答案不同AI 编码有两种形态。一种是人类发起、Agent 执行，在 Claude Code、DSH 等 Harnes"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=2",
+      "id": "fb-1798467337068-1f374a"
+    },
+    {
+      "anchor": "why2-mech-base",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(7) > div > div:nth-of-type(3)",
+      "text": "这块删除掉",
+      "timestamp": "2026-12-28T14:16:06.448Z",
+      "round": 2,
+      "element": {
+        "tag": "div",
+        "text": "底座 · 度量Dashboard 复盘七项：各阶段耗时、打回轮数与一次通过率、token 三档告警、失败归因、人工介入、回归与审查、知识积压。成本不可用时显示「"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=2",
+      "id": "fb-1798467366526-ca422b"
+    },
+    {
+      "anchor": "why2-fig-dots",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(8) > div > figure",
+      "text": "“代理层”改“VibeCoding”",
+      "timestamp": "2026-12-28T14:16:27.894Z",
+      "round": 2,
+      "element": {
+        "tag": "figure",
+        "text": "D1D2D3B1B2B3V1V2V3P1P2M1X1X2X3代理层软件工厂完整 0 · 部分 8 · 未覆盖 6 · 不适用 1完整 8 · 部分 7 · 未覆"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=2",
+      "id": "fb-1798467387933-6c9b6e"
+    },
+    {
+      "anchor": "why-footer-legal",
+      "anchor_kind": "proto-id",
+      "selector": "body > footer > div > div:nth-of-type(2)",
+      "text": "这部分的底色异常，参考其他页面处理",
+      "timestamp": "2026-12-28T14:17:30.086Z",
+      "round": 2,
+      "element": {
+        "tag": "div",
+        "text": "© 2026 Fenix Harness · Fenix Loop Engineering Framework Fenix 由 Fenix 自动开发，本站亦然"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=2",
+      "id": "fb-1798467450130-1e1513"
+    }
+  ]
+}

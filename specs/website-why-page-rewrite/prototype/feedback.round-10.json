@@ -1,0 +1,19 @@
+{
+  "round": 10,
+  "feedback": [
+    {
+      "anchor": "why2-experiment",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(2)",
+      "text": "这行删掉：“来源：巴西工程师复盘（dev.to）·\nMETR RCT\n（arXiv 2507.09089，2025-07，METR 标注为 2025 年初快照）·\nDORA 2024\n·\nLinearB 2026\n·\nFaros AI Speed Trap\n。”",
+      "timestamp": "2026-12-28T15:56:16.292Z",
+      "round": 10,
+      "element": {
+        "tag": "section",
+        "text": "A TRUE STORY先看一个真实的故事2025 年，一位巴西工程师做了一个实验：把开发完全交给 AI 代理。一个月里他写下约 40 万行代码、发布 150 "
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=10",
+      "id": "fb-1798473376126-8a84b5"
+    }
+  ]
+}

@@ -1634,7 +1634,7 @@ window.PROTO_I18N = {
     e.preventDefault();
     var w=null; try{ w=window.open(a.href,'_blank',a.rel.indexOf('noopener')>=0?'noopener':''); }catch(x){}
     if(w) return;
-    try{ window.location.href=a.href; }catch(x){ a.removeAttribute('target'); a.click(); }
+    /* 被拦时不再退化为同页跳转（第 12 轮批注：只保留打开新窗口）；target 保留给浏览器原生处理 */
   });
 })();
 

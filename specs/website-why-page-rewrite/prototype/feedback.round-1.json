@@ -1,0 +1,215 @@
+{
+  "round": 1,
+  "feedback": [
+    {
+      "anchor": "why2-experiment",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(2)",
+      "text": "这部分，更换回原来why.html的例子（巴西程序员的例子），但是右边的截图不要了，换成“why2-fig-metr”的图表。",
+      "timestamp": "2026-12-28T13:13:27.623Z",
+      "round": 1,
+      "element": {
+        "tag": "section",
+        "text": "AN EXPERIMENT先看一个实验2025 年，METR 招募了 16 位资深开源开发者。他们在各自维护多年、平均两万两千颗星、百万行级的仓库上，领走 24"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798463606770-9f73bd"
+    },
+    {
+      "anchor": "body",
+      "anchor_kind": "css-selector",
+      "selector": "body",
+      "text": "“所有控制，都是按「代码贵」设计的\n改为“传统的开发流程，是按写代码是最耗时、最昂贵的环节而设计的”",
+      "timestamp": "2026-12-28T13:14:55.000Z",
+      "round": 1,
+      "element": {
+        "tag": "body",
+        "text": "跳到主内容 配色 仿样原型 · 视觉参照、无约束力 · why2 预览稿（SPEC 拟名 website-why-page-rewrite），未批准，不替换现有"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798463694029-d650bc"
+    },
+    {
+      "anchor": "why2-premise",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(3)",
+      "text": "“当构建从几周坍缩到几小时，三件事同时发生。”改为“当构建从几周坍缩到几小时，新的问题开始显现，但根因不在 AI，在于流程还在按另一个时代运转。”\n“问题不在 AI，在于流程还在按另一个时代运转。”去掉",
+      "timestamp": "2026-12-28T13:16:52.957Z",
+      "round": 1,
+      "element": {
+        "tag": "section",
+        "text": "THE INVERTED PREMISE所有控制，都是按「代码贵」设计的传统 SDLC 的重型流程不是为了官僚。PRD、估算仪式、安全评审，都是为了在数周、数月"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798463812121-f4cf49"
+    },
+    {
+      "anchor": "why2-paths",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(4)",
+      "text": "“前提反转之后，问题沿三条路径蔓延”改为“研发流程的前提假设变化后，风险沿三条路径蔓延”",
+      "timestamp": "2026-12-28T13:18:51.014Z",
+      "round": 1,
+      "element": {
+        "tag": "section",
+        "text": "THREE PATHS前提反转之后，问题沿三条路径蔓延任何由「代码变便宜」引起的问题，必然落在三个基质之一：时间、认知、组织。否则它既不拖慢交付，不压垮理解，也"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798463930036-744cbb"
+    },
+    {
+      "anchor": "why2-paths-grid",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(4) > div > div:nth-of-type(2)",
+      "text": "“你会看到”这个胶囊取消",
+      "timestamp": "2026-12-28T13:19:08.445Z",
+      "round": 1,
+      "element": {
+        "tag": "div",
+        "text": "A瓶颈迁移 · 时间整条价值流的吞吐等于最慢环节。构建坍缩后，读、判、批、开会、交接这些人类速度的环节成为新约束。你会看到等待刺眼交接排队委员会周会审查队列B理"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798463947476-37f4e8"
+    },
+    {
+      "anchor": "why2-matrix",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(5)",
+      "text": "这部分删除掉",
+      "timestamp": "2026-12-28T13:19:17.343Z",
+      "round": 1,
+      "element": {
+        "tag": "section",
+        "text": "THE MATRIX为什么是这 15 个？不是列出来的，是逐格检查出来的把价值流切成定义、构建、验证、交付、运营五段，加上横切的人与组织；每一格问同一个问题：前"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798463956359-534e78"
+    },
+    {
+      "anchor": "why2-filters",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(6) > div > div:nth-of-type(2)",
+      "text": "“十五个问题，每个都是一个你经历过的下午”改为“AI 编码成熟度的自检卡片”",
+      "timestamp": "2026-12-28T13:22:47.015Z",
+      "round": 1,
+      "element": {
+        "tag": "div",
+        "text": "全部15路径 A 瓶颈迁移4路径 B 理解赤字7路径 C 制度滞后9编队层才致命3"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798464166026-29ca77"
+    },
+    {
+      "anchor": "why2-filters",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(6) > div > div:nth-of-type(2)",
+      "text": "“示意：真正让 AI 写代码的时间，只是一个下午的一小部分”改为“示意：真正让 AI 写代码的时间，只是程序员工作的一小部分”",
+      "timestamp": "2026-12-28T13:23:15.512Z",
+      "round": 1,
+      "element": {
+        "tag": "div",
+        "text": "全部15路径 A 瓶颈迁移4路径 B 理解赤字7路径 C 制度滞后9编队层才致命3"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798464194844-971542"
+    },
+    {
+      "anchor": "why2-filters",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(6) > div > div:nth-of-type(2)",
+      "text": "上间距过小，现在挨着上面的卡片了",
+      "timestamp": "2026-12-28T13:23:41.586Z",
+      "round": 1,
+      "element": {
+        "tag": "div",
+        "text": "全部15路径 A 瓶颈迁移4路径 B 理解赤字7路径 C 制度滞后9编队层才致命3"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798464220703-207a09"
+    },
+    {
+      "anchor": "why2-prob-D1",
+      "anchor_kind": "proto-id",
+      "selector": "#prob-D1",
+      "text": "这些卡片中的引用（如（SDAD，arXiv 2026））需要有超链接",
+      "timestamp": "2026-12-28T13:24:35.109Z",
+      "round": 1,
+      "element": {
+        "tag": "article",
+        "text": "D1模糊意图直达代码路径 B三层皆致命PRD 写着「退款自动审核：正常情况自动通过，异常时尽快处理」。人会来问什么算异常，agent 不会问。它把「尽快」实现成"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798464274105-3522ac"
+    },
+    {
+      "anchor": "why2-prob-D1",
+      "anchor_kind": "proto-id",
+      "selector": "#prob-D1",
+      "text": "“用 AI 写代码今天有两种形态。一种是人发起、agent 执行：在 Claude Code、DSH 等任一 Harness 的交互会话里完成。一种是编队：daemon 常驻，按状态机自动派发多类 Agent，验证、裁决、修复无人值守。问题在两层上都会出现，能解决到什么程度，取决于你站在哪一层。”改为“AI 编码有两种形态。一种是人类发起、Agent 执行，在 Claude Code、DSH 等 Harness 的交互会话里完成。一种是软件工厂，由 daemon 常驻，按状态机自动派发多类 Agent，验证、裁决、修复，无人值守。问题在两层上都会出现，解决方案取决于你的选择。”",
+      "timestamp": "2026-12-28T13:27:47.900Z",
+      "round": 1,
+      "element": {
+        "tag": "article",
+        "text": "D1模糊意图直达代码路径 B三层皆致命PRD 写着「退款自动审核：正常情况自动通过，异常时尽快处理」。人会来问什么算异常，agent 不会问。它把「尽快」实现成"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798464466873-dfc81d"
+    },
+    {
+      "anchor": "why2-layers-grid",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(7) > div > div:nth-of-type(2)",
+      "text": "“编队层 · daemon 自动编排”改为“软件工厂 · 全自动推进研发”",
+      "timestamp": "2026-12-28T13:28:37.316Z",
+      "round": 1,
+      "element": {
+        "tag": "div",
+        "text": "01代理层 · 人发起，agent 执行Fenix 在这一层给你的是事实源入口。/fenix-new 把一句话澄清成 SPEC；/fenix-prototype"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798464516285-455c1d"
+    },
+    {
+      "anchor": "why2-evidence",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(12)",
+      "text": "这部分取消",
+      "timestamp": "2026-12-28T13:29:38.564Z",
+      "round": 1,
+      "element": {
+        "tag": "section",
+        "text": "EVIDENCE数据有出处，框架在自己身上运行本页每个数字都能追到一手报告或真实仓库。下面是 Fenix 自托管仓库的计数，全部经唯一人工推送门放行。629已归"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798464577529-84dd0f"
+    },
+    {
+      "anchor": "why2-mechs",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(8)",
+      "text": "“机制不是提示词技巧，是机器执行的约束”改为“软件工厂不是依靠强大的模型和精细的提示词技巧，是可被机器执行的流程与约束”",
+      "timestamp": "2026-12-28T13:30:31.051Z",
+      "round": 1,
+      "element": {
+        "tag": "section",
+        "text": "SIX GROUPS机制不是提示词技巧，是机器执行的约束六组机制对应上面的十五个问题编号。带编号的规则都是框架的默认行为，可以在帮助文档里逐条核对。01事实源 "
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798464630017-a0fef3"
+    },
+    {
+      "anchor": "why2-fig-chain",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(8) > div > figure",
+      "text": "这块放到01-06卡片的上方",
+      "timestamp": "2026-12-28T13:31:07.683Z",
+      "round": 1,
+      "element": {
+        "tag": "figure",
+        "text": "三权分立：写、验、裁不是同一个 agent，人只守最后一道门implementer · 写独立 worktree按 tasks.md 逐任务实现产出：commi"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=1",
+      "id": "fb-1798464666647-097f8e"
+    }
+  ]
+}

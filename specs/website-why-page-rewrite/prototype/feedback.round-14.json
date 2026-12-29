@@ -1,0 +1,61 @@
+{
+  "round": 14,
+  "feedback": [
+    {
+      "anchor": "why2-fig-afternoon",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(3) > div > figure",
+      "text": "改为“真正让 AI 写代码的时间，只是研发工作的一小部分”",
+      "timestamp": "2026-12-29T02:32:33.119Z",
+      "round": 14,
+      "element": {
+        "tag": "figure",
+        "text": "示意：真正让 AI 写代码的时间，只是程序员工作的一小部分生成 / 指令等待人的审查联调 / 排查审查审查联调排查审查联调排查审查14:0015:0016:00"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=14",
+      "id": "fb-1798511553175-6f95d4"
+    },
+    {
+      "anchor": "why2-problems",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(5)",
+      "text": "每一节标题（如“Ⅰ定义段 Plan / Design”与下方卡片的间隔缩小5px",
+      "timestamp": "2026-12-29T02:35:21.100Z",
+      "round": 14,
+      "element": {
+        "tag": "section",
+        "text": "FIFTEEN SCENARIOSAI 编码成熟度的自检卡片每张卡片四件事：场景、传统假设如何被打破、一条证据、一条自检信号。如果你的团队对多数自检答「是」，你"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=14",
+      "id": "fb-1798511721154-bb4061"
+    },
+    {
+      "anchor": "why2-layers-grid",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(7) > div > div:nth-of-type(2)",
+      "text": "\"这是「为什么需要 daemon」的全部理由。\"改为“这是为什么需要 Fenix 的主要理由。”",
+      "timestamp": "2026-12-29T02:36:18.382Z",
+      "round": 14,
+      "element": {
+        "tag": "div",
+        "text": "01氛围编程 · 人发起，Agent 执行Fenix 在这一层给你的是事实源入口。/fenix-new 把一句话澄清成 SPEC；/fenix-prototyp"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=14",
+      "id": "fb-1798511778636-9f9431"
+    },
+    {
+      "anchor": "why2-fig-chain",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(8) > div > figure",
+      "text": "“结果不传递\n报告 + 证据\nverified\n”这些与下面的框增加10px间距",
+      "timestamp": "2026-12-29T02:36:57.367Z",
+      "round": 14,
+      "element": {
+        "tag": "figure",
+        "text": "三权分立：写、验、裁由独立的 Agent 进行，人类进行推送前的最后确认implementer · 写独立 worktree按 tasks.md 逐任务实现产出"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=14",
+      "id": "fb-1798511817424-1571ed"
+    }
+  ]
+}

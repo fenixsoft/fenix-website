@@ -1,0 +1,201 @@
+{
+  "round": 12,
+  "feedback": [
+    {
+      "anchor": "why2-stats",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(2) > div > div:nth-of-type(3)",
+      "text": "32.7% vs 84.5%中，vs两侧多增加一个空格的宽度",
+      "timestamp": "2026-12-29T02:00:37.659Z",
+      "round": 12,
+      "element": {
+        "tag": "div",
+        "text": "−7.2%交付稳定性，AI 采用率每提升 25%DORA 2024 · 39,000+ 受访者32.7% vs 84.5%30 天内合并率，AI 辅助 PR 对"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798509637759-16c84e"
+    },
+    {
+      "anchor": "why2-experiment",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(2)",
+      "text": "点击“阅读完整复盘”会同时打开窗口和改变当前页面。只要保留打开新窗口就行",
+      "timestamp": "2026-12-29T02:01:02.398Z",
+      "round": 12,
+      "element": {
+        "tag": "section",
+        "text": "A TRUE STORY先看一个真实的故事2025 年，一位巴西工程师做了一个实验：把开发完全交给 AI 代理。一个月里他写下约 40 万行代码、发布 150 "
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798509662499-a57485"
+    },
+    {
+      "anchor": "why2-prob-D1",
+      "anchor_kind": "proto-id",
+      "selector": "#prob-D1",
+      "text": "这部分卡片上方的横向分隔线去掉，就是“\"Ⅰ 定义段 Plan / Design\"下面”下面那条线",
+      "timestamp": "2026-12-29T02:01:46.291Z",
+      "round": 12,
+      "element": {
+        "tag": "article",
+        "text": "D1模糊意图直达代码路径 B三层皆致命场景PRD 写着「退款自动审核：正常情况自动通过，异常时尽快处理」。人会来问什么算异常，agent 不会问。它把「尽快」实"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798509706393-384094"
+    },
+    {
+      "anchor": "why2-prob-D1",
+      "anchor_kind": "proto-id",
+      "selector": "#prob-D1",
+      "text": "这15张卡片中“打破”都改为“变化”",
+      "timestamp": "2026-12-29T02:02:25.760Z",
+      "round": 12,
+      "element": {
+        "tag": "article",
+        "text": "D1模糊意图直达代码路径 B三层皆致命场景PRD 写着「退款自动审核：正常情况自动通过，异常时尽快处理」。人会来问什么算异常，agent 不会问。它把「尽快」实"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798509745856-57ed93"
+    },
+    {
+      "anchor": "why2-prob-D3",
+      "anchor_kind": "proto-id",
+      "selector": "#prob-D3",
+      "text": "\"策略滞后发现\"改为“知识策略滞后”",
+      "timestamp": "2026-12-29T02:03:15.590Z",
+      "round": 12,
+      "element": {
+        "tag": "article",
+        "text": "D3策略滞后发现路径 C氛围编程起场景安全、合规、品牌规范写在 wiki 里，由评审会在设计定稿数周后「发现」冲突，此时改设计要重来。agent 写方案时并不知"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798509795685-adda8e"
+    },
+    {
+      "anchor": "why2-prob-B2",
+      "anchor_kind": "proto-id",
+      "selector": "#prob-B2",
+      "text": "\"计划只在脑子里\"改为“计划只在脑海中”",
+      "timestamp": "2026-12-29T02:03:42.635Z",
+      "round": 12,
+      "element": {
+        "tag": "article",
+        "text": "B2计划只在脑子里路径 B氛围编程起场景工程师读完设计开始写。怎么改、改哪些文件、先改什么、用什么测试证明，全在脑子里，最多一条工单评论。审查者第一眼看到的就是"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798509822731-51e5ee"
+    },
+    {
+      "anchor": "why2-prob-V3",
+      "anchor_kind": "proto-id",
+      "selector": "#prob-V3",
+      "text": "\"自己写、自己评、无限修\"改为“运动员也当裁判”",
+      "timestamp": "2026-12-29T02:04:38.596Z",
+      "round": 12,
+      "element": {
+        "tag": "article",
+        "text": "V3自己写、自己评、无限修路径 B+C软件工厂场景让 agent 写功能，再让同一个 agent 检查自己的工作，它给自己的评分系统性偏高，因为评审被产生代码的"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798509878688-0b1ca2"
+    },
+    {
+      "anchor": "why2-prob-P2",
+      "anchor_kind": "proto-id",
+      "selector": "#prob-P2",
+      "text": "“没有审计链”改为“缺乏没有审计链”",
+      "timestamp": "2026-12-29T02:04:58.001Z",
+      "round": 12,
+      "element": {
+        "tag": "article",
+        "text": "P2没有审计链路径 C软件工厂场景审计员问：这个改动是谁要求的？哪个 agent、用哪个模型、哪一版提示词做的？谁批准的？答案是不知道。会话在某人的终端里，提示"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798509898091-ae68be"
+    },
+    {
+      "anchor": "why2-layers",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(7)",
+      "text": "“AI 编码有两种形态。一种是人类发起、Agent 执行”改为“AI 编码有两种形态。一种是氛围编程，人类发起、Agent 执行”",
+      "timestamp": "2026-12-29T02:05:36.083Z",
+      "round": 12,
+      "element": {
+        "tag": "section",
+        "text": "TWO LAYERS同样的问题，在两个层级上答案不同AI 编码有两种形态。一种是人类发起、Agent 执行，在 Claude Code、DSH 等 Harnes"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798509936171-f82e40"
+    },
+    {
+      "anchor": "why2-fig-chain",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(8) > div > figure",
+      "text": "这张图中，“implementer · 写”等4个方框向下移动16px，这16px高度从下方折线箭头中缩减，其他元素保持不动",
+      "timestamp": "2026-12-29T02:07:37.234Z",
+      "round": 12,
+      "element": {
+        "tag": "figure",
+        "text": "三权分立：写、验、裁由独立的 Agent 进行，人类进行推送前的最后确认implementer · 写独立 worktree按 tasks.md 逐任务实现产出"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798510057322-25fead"
+    },
+    {
+      "anchor": "why2-mechs-grid",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(8) > div > div:nth-of-type(2)",
+      "text": "“知识 · 让约束越用越显性”改为“知识 · 让隐性约束逐步显性化”",
+      "timestamp": "2026-12-29T02:08:21.656Z",
+      "round": 12,
+      "element": {
+        "tag": "div",
+        "text": "01事实源 · 锚定意图D1 D2 B2/fenix-new 起草前先问「影响实现或验收的不确定点」，讨论收成四句话：背景、要的结果、不要的范围、验收线索。意图"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798510101753-047792"
+    },
+    {
+      "anchor": "why2-mechs-grid",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(8) > div > div:nth-of-type(2)",
+      "text": "“治理与保障 · 唯一人工门，例外才找人”改为“治理与保障 · 机器先行，例外才找人”",
+      "timestamp": "2026-12-29T02:09:01.350Z",
+      "round": 12,
+      "element": {
+        "tag": "div",
+        "text": "01事实源 · 锚定意图D1 D2 B2/fenix-new 起草前先问「影响实现或验收的不确定点」，讨论收成四句话：背景、要的结果、不要的范围、验收线索。意图"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798510141745-7f5886"
+    },
+    {
+      "anchor": "why2-mechs-grid",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(8) > div > div:nth-of-type(2)",
+      "text": "“反馈与进化 · 修上游，不补下游”改为“反馈与进化 · 持续改进项目与自身”",
+      "timestamp": "2026-12-29T02:09:57.219Z",
+      "round": 12,
+      "element": {
+        "tag": "div",
+        "text": "01事实源 · 锚定意图D1 D2 B2/fenix-new 起草前先问「影响实现或验收的不确定点」，讨论收成四句话：背景、要的结果、不要的范围、验收线索。意图"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798510197304-097b84"
+    },
+    {
+      "anchor": "why2-cta",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(11)",
+      "text": "“没装 daemon，也可以从 /fenix-new 开始，第一句话就是你的第一个 SPEC。五分钟装好 daemon，验证与门禁从人身上转移走。”改为“快速安装 Fenix，从 /fenix-new 开始你的第一个 SPEC。体验 AI-Native 的研发流程。”",
+      "timestamp": "2026-12-29T02:11:24.299Z",
+      "round": 12,
+      "element": {
+        "tag": "section",
+        "text": "把你的下一个需求或设计意图交给循环没装 daemon，也可以从 /fenix-new 开始，第一句话就是你的第一个 SPEC。五分钟装好 daemon，验证与门"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=12",
+      "id": "fb-1798510284386-57ae14"
+    }
+  ]
+}

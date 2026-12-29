@@ -1,0 +1,75 @@
+{
+  "round": 6,
+  "feedback": [
+    {
+      "anchor": "why2-hero",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section",
+      "text": "hero区的文字改为：“传统研发流程的每一道控制，需求文档、估算、评审、签核，都是以「由最聪明的人来设计和编程」所带来的昂贵成本为假设前提。AI 把编码的成本压到接近于零，传统研发流程的前提便发生了根本性动摇：瓶颈移到仍以人类速度运转的环节，理解与验证跟不上代码生成，角色与度量停留在旧流程上。Fenix 把软件开发编排成一个有事实源、有独立验证、有确定性门禁的循环，混乱不再跟随代码生成而累积。这是 Fenix 对抗软件熵增的方式。”",
+      "timestamp": "2026-12-28T15:28:18.376Z",
+      "round": 6,
+      "element": {
+        "tag": "section",
+        "text": "WHY FENIX 为什么选用 Fenix 传统研发流程的每一道控制，需求文档、估算、评审、签核，都是按「代码贵、人写、人懂」设计的。AI 把写代码的成本压到接"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=6",
+      "id": "fb-1798471698343-9ef4dc"
+    },
+    {
+      "anchor": "why2-hero",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section",
+      "text": "你理解错了，“阅读完整复盘”仍然是放在原来的位置，只是改为靠右对齐，并且上方留出一行空位，不是移动到整个卡片的右下角。",
+      "timestamp": "2026-12-28T15:29:13.745Z",
+      "round": 6,
+      "element": {
+        "tag": "section",
+        "text": "WHY FENIX 为什么选用 Fenix 传统研发流程的每一道控制，需求文档、估算、评审、签核，都是按「代码贵、人写、人懂」设计的。AI 把写代码的成本压到接"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=6",
+      "id": "fb-1798471753733-5f890f"
+    },
+    {
+      "anchor": "why2-premise-grid",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(3) > div > div:nth-of-type(2)",
+      "text": "上一轮批注的没改啊：让这部分的下边缘与下面卡片(why2-fig-premise)的上边缘贴到一起",
+      "timestamp": "2026-12-28T15:30:15.906Z",
+      "round": 6,
+      "element": {
+        "tag": "div",
+        "text": "01瓶颈移到构建两侧。规划、审查、测试、部署，仍以人类速度运转。构建不再是约束，它周围的人类速度步骤才是。02控制与现实脱节。逐行审查跟不上 agent 写出的"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=6",
+      "id": "fb-1798471815857-2f3338"
+    },
+    {
+      "anchor": "why2-fig-chain",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(8) > div > figure",
+      "text": "这部分的下移，使其下边缘与下面6张卡片的上边缘贴在一起",
+      "timestamp": "2026-12-28T15:32:10.314Z",
+      "round": 6,
+      "element": {
+        "tag": "figure",
+        "text": "三权分立：写、验、裁由独立的 Agent 进行，人类进行推送前的最后确认implementer · 写独立 worktree按 tasks.md 逐任务实现产出"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=6",
+      "id": "fb-1798471930218-b05747"
+    },
+    {
+      "anchor": "why2-loop",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(9)",
+      "text": "这段话不要强制换行：两处口径说明：独立验证的「零 LLM」指场景执行与门禁，出题与归因仍由 LLM 完成；实现合并回主树后进入验证，未经审批不会推送远端。",
+      "timestamp": "2026-12-28T15:32:32.458Z",
+      "round": 6,
+      "element": {
+        "tag": "section",
+        "text": "THE LOOP一个 SPEC 的受控一生每一次转移都必须符合 11 态状态机的合法转移表。「产品出现问题」被建模为正常研发路径：验证不过就打回修复，修复族谱有"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=6",
+      "id": "fb-1798471952361-24c7a0"
+    }
+  ]
+}

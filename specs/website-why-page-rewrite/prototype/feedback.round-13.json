@@ -1,0 +1,47 @@
+{
+  "round": 13,
+  "feedback": [
+    {
+      "anchor": "why2-map",
+      "anchor_kind": "proto-id",
+      "selector": "#why2-answer",
+      "text": "删除掉：\"判定依据与文档出处见帮助文档《设计原理》《验证体系》《治理与保障》。部分覆盖与未覆盖项，是 Fenix 自己的待办。\"",
+      "timestamp": "2026-12-29T02:24:01.134Z",
+      "round": 13,
+      "element": {
+        "tag": "section",
+        "text": "THE ANSWER MAP十五个问题，Fenix 覆盖到哪一步没有一个框架能声称解决全部十五个问题。这张表按氛围编程与软件工厂分别标注：完整、部分、未覆盖，右"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=13",
+      "id": "fb-1798511041199-d09120"
+    },
+    {
+      "anchor": "why2-map",
+      "anchor_kind": "proto-id",
+      "selector": "#why2-answer",
+      "text": "“十五个问题，Fenix 覆盖到哪一步”改为“十五个问题，Fenix 解决了其中哪些”",
+      "timestamp": "2026-12-29T02:24:48.946Z",
+      "round": 13,
+      "element": {
+        "tag": "section",
+        "text": "THE ANSWER MAP十五个问题，Fenix 覆盖到哪一步没有一个框架能声称解决全部十五个问题。这张表按氛围编程与软件工厂分别标注：完整、部分、未覆盖，右"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=13",
+      "id": "fb-1798511089028-339ec9"
+    },
+    {
+      "anchor": "why2-premise",
+      "anchor_kind": "proto-id",
+      "selector": "#main > section:nth-of-type(3)",
+      "text": "这张图片从“FIFTEEN SCENARIOS”中移除，插入到“THE INVERTED PREMISE”，位置是“当构建从几周坍缩到几小时，新的问题开始显现，但根因不在 AI，在于流程还在按另一个时代运转。”这句话的上方。",
+      "timestamp": "2026-12-29T02:25:40.053Z",
+      "round": 13,
+      "element": {
+        "tag": "section",
+        "text": "THE INVERTED PREMISE传统的开发流程，是按「写代码是最耗时、最昂贵的环节」而设计的传统 SDLC 的重型流程不是为了官僚。PRD、估算仪式、安"
+      },
+      "page": "/proto/fenix-website/website-why-page-rewrite/?proto_round=13",
+      "id": "fb-1798511140135-8d9ad8"
+    }
+  ]
+}
