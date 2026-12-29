@@ -32,6 +32,8 @@ src = re.sub(r'href="(index\.html#quickstart|index\.html|docs\.html|capabilities
              lambda m: 'href="' + LIVE + m.group(1) + '"', src)
 src = src.replace('href="why.html"', 'href="index.html"')
 assert '<script src="annotator.js" defer></script>' in src
+# 原型预览时隐藏仿样横幅与配色 dock（站点构建会净化；这里只是让预览不显示，不改真相源）
+src = src.replace('</style>', '</style>\n<style id="preview-hide">.proto-banner,.pal-dock{display:none!important}</style>', 1)
 (DRAFT / "index.html").write_text(src, encoding="utf-8")
 shutil.copyfile(ROOT / "specs" / "website-home-primary-pages" / "prototype" / "logo-64.png", DRAFT / "logo-64.png")
 shutil.copyfile("/root/.claude/skills/fenix-prototype/assets/annotator.js", DRAFT / "annotator.js")
