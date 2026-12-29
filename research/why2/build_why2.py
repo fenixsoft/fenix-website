@@ -790,14 +790,15 @@ EXTRA_CSS = """
 .mlist li{position:relative;padding-left:1.1rem;font-size:.875rem;line-height:1.62;color:var(--color-muted-ink)}
 .mlist li::before{content:"";position:absolute;left:0;top:.65rem;width:6px;height:6px;border:1px solid var(--color-ink);border-radius:50%}
 .mlist li b{color:var(--color-ink);font-weight:500}
-.amap{display:grid;grid-template-columns:minmax(190px,1.2fr) 96px 96px minmax(220px,1.6fr) minmax(170px,1.1fr);min-width:880px}
+.amap{display:grid;grid-template-columns:minmax(250px,1.3fr) 128px 128px minmax(190px,1.4fr) minmax(170px,1.1fr);min-width:1000px}
 .amap>div{border-right:1px solid var(--color-line);border-bottom:1px solid var(--color-line);padding:.75rem .9rem;min-width:0;font-size:.86rem;display:flex;align-items:center;gap:.5rem}
 .amap .hd{background:var(--color-paper);font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-muted-ink-2);font-weight:500}
 .amap .p{font-weight:600;flex-wrap:wrap}
 .amap .p span{font-weight:600}
 .amap .m{color:var(--color-muted-ink);line-height:1.5;display:block}
 .amap .s{color:var(--color-muted-ink);line-height:1.45;display:block}
-.st{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--font-mono);font-size:.6875rem;white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--font-mono);font-size:.6875rem;white-space:nowrap;max-width:100%;overflow:hidden}
+.amap .ag,.amap .fl{padding:.75rem .6rem}  /* 状态格内边距收紧，给英文标签留足宽度 */
 .st svg{width:15px;height:15px;flex:none}
 .st-full{color:var(--color-verified)}
 .st-part{color:var(--color-muted-ink)}
@@ -818,6 +819,7 @@ EXTRA_CSS = """
 .enpending{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:60;background:var(--color-dark);color:#fff;padding:.55rem .95rem;border-radius:var(--radius);font-size:.8rem;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:calc(100% - 2rem)}
 @media (max-width:1080px){@media (max-width:640px){
         .amap{min-width:0;grid-template-columns:1fr 1fr}
+  .amap .ag,.amap .fl{padding:.7rem .7rem}
   .amap>div{min-height:0;display:block}
   .amap .hd{display:none}
   .amap .p,.amap .m,.amap .s{grid-column:1/-1}
