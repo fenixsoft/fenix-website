@@ -92,6 +92,8 @@ EXPECTED_ASSETS = [
     "dash-spec-doc-proposal.png", "dash-spec-doc-design.png", "dash-spec-timeline-review.png",
     "dash-spec-timeline-dev.png", "dash-spec-tasks.png", "dash-spec-scenarios.png",
     "dash-spec-bugs.png", "proto-annotate.png",
+    # 01 · 问题配图：前提反转精简版（源 SVG 见 prototype/generator/problem-fig，栅格化 2400×1350）
+    "home-problem-premise.png",
 ]
 
 # i18n 字典中文档卡键形如 d01-quick-start.t / d15.d / dreadme.t；分组标签键 grp.<key>.t

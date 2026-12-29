@@ -72,3 +72,14 @@
 - 标题行：最后更新 / 适用版本与 H1 顶端对齐
 - 表格：`.tbl` 滚动容器包裹，`<table>` 恒 100% 正文宽（包裹逻辑在 `build_site.md_to_html`）
 - SVG 门面图按自带 width/height 原比例居中，不强撑容器；连续截图图库 2–4 张并排恒占正文宽 90%
+
+## 修订 2026-12-29 · 首页「01 · 问题」配图改为前提反转示意图；why 页筛选行对齐
+
+界面原型（UI 真相源）：`specs/website-home-primary-pages/prototype/index.html`、`why.html`（§6 入库，本轮冻结）。
+- **01 · 问题配图**（`home-problem-fig`）：原 Dashboard 跨项目总览截图与左侧「系统性熵增」文案无关，改为 why 页
+  THE INVERTED PREMISE 区块 FIG. 3（一个下午的时间去向）+ FIG. 4（两行 SDLC）的精简合并图，夹在中间的三张
+  卡片论点以「新瓶颈 · 仍以人类速度运转」括注收进图内。代码绘制（`prototype/generator/problem-fig/build_problem_fig.py`，
+  hero 动态图语法），栅格化为 `assets/home-problem-premise.png`（2400×1350，源 SVG 同目录归档）经首页灯箱点击放大；
+  figure 加 `.diagram` 修饰（16:9 完整显示，不裁切）；图注「FIG. 2 / 前提反转：AI 只压缩了构建，交接、审查、审批与部署原封不动」，中英双语
+- **why 页筛选行**（`why-filters`）：`padding-left: 230px` 与 `.shead` 同栅格对齐到文字列（卡片文字起点），该区块 `.shead` 底距 -20px
+- `build_site.py` EXPECTED_ASSETS 增补 `home-problem-premise.png`

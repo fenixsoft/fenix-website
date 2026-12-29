@@ -569,7 +569,10 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
 .mxid:hover{background:var(--color-ink);color:#fff}
 .mxid.no{border-style:dashed;color:var(--color-muted-ink)}
 .mxnone{font-family:var(--font-mono);font-size:.75rem;color:var(--color-muted-ink-2)}
-.flt{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.7rem 0 1.4rem}
+.flt{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.7rem 0 1.4rem;padding-left:230px}   /* 与 .shead 同栅格：筛选行对齐右侧文字列（卡片文字起点） */
+@media (max-width:760px){.flt{padding-left:0}}
+/* 自检卡片区块：筛选行上方间距收 20px（原 .shead 底距 57.6 → 37.6） */
+section[data-proto-id="why-problems"] .shead{margin-bottom:calc(clamp(2.4rem,5vw,3.6rem) - 20px)}
 .fbtn{border:1px solid var(--color-line-2);background:#fff;border-radius:999px;padding:.34rem .85rem;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.02em;color:var(--color-ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;transition:background .15s,color .15s,border-color .15s}
 .fbtn:hover{border-color:var(--color-ink)}
 .fbtn.on{background:var(--color-ink);color:#fff;border-color:var(--color-ink)}

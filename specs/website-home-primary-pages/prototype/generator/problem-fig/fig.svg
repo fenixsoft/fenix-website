@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="pf-t pf-d">
+<title id="pf-t">前提反转：AI 只压缩了构建，周围以人类速度运转的环节成为新瓶颈</title>
+<desc id="pf-d">上图：一个下午的时间里，AI 生成代码只占一小段，其余是等待与人的审查。下图：传统 SDLC 中按周计的构建被 AI 压缩为几小时，规划、设计、测试、部署仍以人类速度运转，成为新瓶颈；中间留下省下的时间的空洞。</desc>
+<text x="24" y="16" font-size="11" font-family="IBM Plex Mono, monospace" fill="#5F6B7C" letter-spacing="1.2">FENIX · THE INVERTED PREMISE</text>
+<text x="1176" y="16" text-anchor="end" font-size="11" font-family="IBM Plex Mono, monospace" fill="#5F6B7C" letter-spacing="1.2">DEV.ICYFENIX.CN</text>
+<text x="24" y="52" font-size="17" font-weight="600" font-family="Archivo, sans-serif" fill="#000000">真正让 AI 写代码的时间，只是研发工作的一小部分</text>
+<rect x="949" y="39" width="14" height="14" rx="2" fill="#0F35E0" stroke="none"/>
+<text x="969" y="50" font-size="11" font-family="Archivo, sans-serif" fill="#5F6B7C">AI 生成</text>
+<rect x="1042" y="39" width="14" height="14" rx="2" fill="#D3D8DE" stroke="#fff"/>
+<text x="1062" y="50" font-size="11" font-family="Archivo, sans-serif" fill="#5F6B7C">等待</text>
+<rect x="1096" y="39" width="14" height="14" rx="2" fill="#1C2127" stroke="none"/>
+<text x="1116" y="50" font-size="11" font-family="Archivo, sans-serif" fill="#5F6B7C">人的审查</text>
+<rect x="24.0" y="74" width="69.12" height="58" rx="0" fill="#0F35E0" stroke="#fff" stroke-width="1"/>
+<rect x="93.12" y="74" width="69.12" height="58" rx="0" fill="#D3D8DE" stroke="#fff" stroke-width="1"/>
+<rect x="162.24" y="74" width="126.72000000000001" height="58" rx="0" fill="#1C2127" stroke="#fff" stroke-width="1"/>
+<rect x="288.96000000000004" y="74" width="46.08000000000001" height="58" rx="0" fill="#0F35E0" stroke="#fff" stroke-width="1"/>
+<rect x="335.04" y="74" width="69.12" height="58" rx="0" fill="#D3D8DE" stroke="#fff" stroke-width="1"/>
+<rect x="404.16" y="74" width="80.64000000000001" height="58" rx="0" fill="#1C2127" stroke="#fff" stroke-width="1"/>
+<rect x="484.8" y="74" width="115.19999999999997" height="58" rx="0" fill="#D3D8DE" stroke="#fff" stroke-width="1"/>
+<rect x="600.0" y="74" width="57.60000000000005" height="58" rx="0" fill="#0F35E0" stroke="#fff" stroke-width="1"/>
+<rect x="657.6" y="74" width="57.59999999999992" height="58" rx="0" fill="#D3D8DE" stroke="#fff" stroke-width="1"/>
+<rect x="715.1999999999999" y="74" width="115.19999999999997" height="58" rx="0" fill="#1C2127" stroke="#fff" stroke-width="1"/>
+<rect x="830.4" y="74" width="80.64000000000007" height="58" rx="0" fill="#D3D8DE" stroke="#fff" stroke-width="1"/>
+<rect x="911.04" y="74" width="46.08000000000004" height="58" rx="0" fill="#0F35E0" stroke="#fff" stroke-width="1"/>
+<rect x="957.1200000000001" y="74" width="57.59999999999992" height="58" rx="0" fill="#D3D8DE" stroke="#fff" stroke-width="1"/>
+<rect x="1014.72" y="74" width="103.67999999999996" height="58" rx="0" fill="#1C2127" stroke="#fff" stroke-width="1"/>
+<rect x="1118.3999999999999" y="74" width="57.60000000000005" height="58" rx="0" fill="#0F35E0" stroke="#fff" stroke-width="1"/>
+<text x="225.6" y="108.0" text-anchor="middle" font-size="13" font-weight="600" font-family="Archivo, sans-serif" fill="#fff">审查</text>
+<text x="444.48" y="108.0" text-anchor="middle" font-size="13" font-weight="600" font-family="Archivo, sans-serif" fill="#fff">审查</text>
+<text x="542.4" y="108.0" text-anchor="middle" font-size="11" font-family="Archivo, sans-serif" fill="#5F6B7C">等待 / 排队</text>
+<text x="772.8" y="108.0" text-anchor="middle" font-size="13" font-weight="600" font-family="Archivo, sans-serif" fill="#fff">审查</text>
+<text x="1066.56" y="108.0" text-anchor="middle" font-size="13" font-weight="600" font-family="Archivo, sans-serif" fill="#fff">审查</text>
+<path d="M24,146 L1176,146" stroke="#B6BDC7" stroke-width="1" fill="none"/>
+<path d="M24.0,142 L24.0,150" stroke="#B6BDC7" stroke-width="1" fill="none"/>
+<text x="24.0" y="166" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="#7C8797">14:00</text>
+<path d="M312.0,142 L312.0,150" stroke="#B6BDC7" stroke-width="1" fill="none"/>
+<text x="312.0" y="166" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="#7C8797">15:00</text>
+<path d="M600.0,142 L600.0,150" stroke="#B6BDC7" stroke-width="1" fill="none"/>
+<text x="600.0" y="166" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="#7C8797">16:00</text>
+<path d="M888.0,142 L888.0,150" stroke="#B6BDC7" stroke-width="1" fill="none"/>
+<text x="888.0" y="166" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="#7C8797">17:00</text>
+<path d="M1176.0,142 L1176.0,150" stroke="#B6BDC7" stroke-width="1" fill="none"/>
+<text x="1176.0" y="166" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="#7C8797">18:00</text>
+<text x="600.0" y="190" text-anchor="middle" font-size="12" font-family="Archivo, sans-serif" fill="#5F6B7C">写代码省下的时间，变成了等待与审查</text>
+<path d="M600.0,202 V220" stroke="#1C2127" stroke-width="1.25" fill="none"/>
+<path d="M-5,-3.5 L5,0 L-5,3.5 Z" transform="translate(600.0,228) rotate(90)" fill="#1C2127"/>
+<text x="24" y="250" font-size="12" font-family="IBM Plex Mono, monospace" fill="#5F6B7C" letter-spacing=".4">传统 SDLC · 构建以周计，整条流程按它设计</text>
+<rect x="24.0" y="266" width="195.84" height="78" rx="3" fill="#F6F7F9" stroke="#B6BDC7" stroke-width="1.25"/>
+<text x="121.92" y="312.0" text-anchor="middle" font-size="17" font-weight="600" font-family="Archivo, sans-serif" fill="#000000">规划</text>
+<rect x="231.35999999999999" y="266" width="172.8" height="78" rx="3" fill="#F6F7F9" stroke="#B6BDC7" stroke-width="1.25"/>
+<text x="317.76" y="312.0" text-anchor="middle" font-size="17" font-weight="600" font-family="Archivo, sans-serif" fill="#000000">设计</text>
+<rect x="415.68" y="266" width="368.64" height="78" rx="3" fill="#1C2127" stroke="#1C2127" stroke-width="1.25"/>
+<text x="600.0" y="312.0" text-anchor="middle" font-size="17" font-weight="600" font-family="Archivo, sans-serif" fill="#fff">构建 · 数周</text>
+<rect x="795.84" y="266" width="184.3199999999999" height="78" rx="3" fill="#F6F7F9" stroke="#B6BDC7" stroke-width="1.25"/>
+<text x="888.0" y="312.0" text-anchor="middle" font-size="17" font-weight="600" font-family="Archivo, sans-serif" fill="#000000">测试</text>
+<rect x="991.68" y="266" width="92.16000000000008" height="78" rx="3" fill="#F6F7F9" stroke="#B6BDC7" stroke-width="1.25"/>
+<text x="1037.76" y="312.0" text-anchor="middle" font-size="17" font-weight="600" font-family="Archivo, sans-serif" fill="#000000">部署</text>
+<rect x="1095.3600000000001" y="266" width="80.63999999999994" height="78" rx="3" fill="#F6F7F9" stroke="#B6BDC7" stroke-width="1.25"/>
+<text x="1135.68" y="312.0" text-anchor="middle" font-size="17" font-weight="600" font-family="Archivo, sans-serif" fill="#000000">维护</text>
+<text x="24" y="394" font-size="12" font-family="IBM Plex Mono, monospace" fill="#5F6B7C" letter-spacing=".4">AI 之后 · 构建坍缩为几小时，其余环节仍是人类速度</text>
+<rect x="24.0" y="410" width="195.84" height="78" rx="3" fill="#fff" stroke="#1C2127" stroke-width="1.6"/>
+<text x="121.92" y="456.0" text-anchor="middle" font-size="17" font-weight="600" font-family="Archivo, sans-serif" fill="#000000">规划</text>
+<rect x="231.35999999999999" y="410" width="172.8" height="78" rx="3" fill="#fff" stroke="#1C2127" stroke-width="1.6"/>
+<text x="317.76" y="456.0" text-anchor="middle" font-size="17" font-weight="600" font-family="Archivo, sans-serif" fill="#000000">设计</text>
+<rect x="415.68" y="410" width="57.59999999999999" height="78" rx="3" fill="#0F35E0" stroke="#0F35E0" stroke-width="1.6"/>
+<rect x="484.8" y="410" width="299.52" height="78" rx="3" fill="none" stroke="#B6BDC7" stroke-width="1.25" stroke-dasharray="5 4"/>
+<text x="634.5600000000001" y="456.0" text-anchor="middle" font-size="16" font-family="Archivo, sans-serif" fill="#5F6B7C">省下的时间去了哪里？</text>
+<rect x="795.84" y="410" width="184.3199999999999" height="78" rx="3" fill="#fff" stroke="#1C2127" stroke-width="1.6"/>
+<text x="888.0" y="456.0" text-anchor="middle" font-size="17" font-weight="600" font-family="Archivo, sans-serif" fill="#000000">测试</text>
+<rect x="991.68" y="410" width="92.16000000000008" height="78" rx="3" fill="#fff" stroke="#1C2127" stroke-width="1.6"/>
+<text x="1037.76" y="456.0" text-anchor="middle" font-size="17" font-weight="600" font-family="Archivo, sans-serif" fill="#000000">部署</text>
+<rect x="1095.3600000000001" y="410" width="80.63999999999994" height="78" rx="3" fill="#fff" stroke="#1C2127" stroke-width="1.6"/>
+<text x="1135.68" y="456.0" text-anchor="middle" font-size="17" font-weight="600" font-family="Archivo, sans-serif" fill="#000000">维护</text>
+<text x="444.48" y="512" text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace" fill="#0F35E0">构建 · 几小时</text>
+<path d="M26.0,500 V508 H402.16 V500" stroke="#1C2127" stroke-width="1.25" fill="none"/>
+<text x="214.08" y="526" text-anchor="middle" font-size="12" font-weight="600" font-family="Archivo, sans-serif" fill="#000000">新瓶颈 · 仍以人类速度运转</text>
+<path d="M797.84,500 V508 H1174.0 V500" stroke="#1C2127" stroke-width="1.25" fill="none"/>
+<text x="985.9200000000001" y="526" text-anchor="middle" font-size="12" font-weight="600" font-family="Archivo, sans-serif" fill="#000000">新瓶颈 · 仍以人类速度运转</text>
+<text x="24" y="556" font-size="12" font-family="Archivo, sans-serif" fill="#5F6B7C">深色框：仍以人类速度运转的环节。构建不再是约束，它周围的人速步骤才是；中间的空洞，就是被审查与等待吃掉的产量。</text>
+<path d="M0,635 H1200" stroke="#D3D8DE" stroke-width="1"/>
+<text x="24" y="655" font-size="11" font-family="IBM Plex Mono, monospace" fill="#7C8797" letter-spacing=".8">FIG. 2 / 前提反转：AI 只压缩了构建，交接、审查、审批与部署原封不动</text>
+<text x="1176" y="655" text-anchor="end" font-size="11" font-family="IBM Plex Mono, monospace" fill="#7C8797" letter-spacing=".8">归纳自 ANTHROPIC · THE AI-NATIVE SDLC PLAYBOOK</text>
+</svg>
