@@ -206,12 +206,12 @@ the workstation probe semantics are the same as the [Test workstations](../guide
 
 | Method | Path | Parameters | Description and key response codes |
 | --- | --- | --- | --- |
-| POST | `/api/proto/<project>/<spec>/feedback` | body: annotation data | Persist prototype annotations (the fenix-prototype channel, see [UI annotation](../guides/16-prototype-annotation.md)) |
-| GET | `/api/proto/<project>/<spec>/feedback` | — | Read the annotation list |
-| DELETE | `/api/proto/<project>/<spec>/feedback` | — | Clear annotations |
-| POST | `/api/uidebug/<host>/<path>/feedback` | body: annotation data | Persist UI debug annotations (the fenix-ui-debug channel) |
-| GET | `/api/uidebug/<host>/<path>/feedback` | — | Read the annotation list |
-| DELETE | `/api/uidebug/<host>/<path>/feedback` | — | Clear annotations |
+| POST | `/api/proto/<project>/<spec>/feedback` | body: annotation data | Append an annotation with a server-assigned id (the fenix-prototype channel, see [UI annotation](../guides/16-prototype-annotation.md)) |
+| GET | `/api/proto/<project>/<spec>/feedback` | — | Read the annotation list (legacy entries without id get one lazily) |
+| DELETE | `/api/proto/<project>/<spec>/feedback` | — | Delete one annotation by id (`?id=`) |
+| POST | `/api/uidebug/<host>/<path>/feedback` | body: annotation data | Append an annotation with a server-assigned id (the fenix-ui-debug channel) |
+| GET | `/api/uidebug/<host>/<path>/feedback` | — | Read the annotation list (legacy entries without id get one lazily) |
+| DELETE | `/api/uidebug/<host>/<path>/feedback` | — | Delete one annotation by id (`?id=`) |
 
 ## Other
 

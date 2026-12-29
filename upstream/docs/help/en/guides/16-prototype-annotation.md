@@ -25,7 +25,7 @@ Open the annotation address the agent gives you, and the annotation panel sits i
 
 ### Hover highlighting: check the anchor, then click
 
-In annotation mode, moving the mouse highlights selectable regions with an orange border, and the orange tag in the top-left corner shows that region's anchor name: the prototype channel shows the `data-proto-id` anchor name, `bookmark-list` in the image below, while the UI debug channel shows `tag#id`. The anchor name is the binding key between a comment and a page region; when the agent works through your feedback, it uses the anchor to pinpoint exactly which region you mean.
+In annotation mode, moving the mouse highlights selectable regions with an orange border, and the orange tag in the top-left corner shows that region's anchor name: the prototype channel shows the `data-proto-id` anchor name, `bookmark-list` in the image below, or the CSS selector when the element has no anchor; the UI debug channel shows `tag#id`. The anchor name is the binding key between a comment and a page region; when the agent works through your feedback, it uses the anchor to pinpoint exactly which region you mean.
 
 ![On hover a region is highlighted in orange, with the top-left tag showing the anchor name](../../images/16-proto-hover.png)
 
@@ -35,7 +35,7 @@ After you pick a target region, the panel's current selection row shows the anch
 
 ![Picking the Title field in a form and typing a comment](../../images/16-proto-selected.png)
 
-You can leave several comments in a row on the same page, each one a round of click → type → submit. The Submitted feedback list grows in real time, and each entry carries its anchor name and round number.
+You can leave several comments in a row on the same page, each one a round of click → type → submit. The Submitted feedback list refreshes in real time, and each entry carries its anchor name and round number; the list comes from the server, so it survives a page refresh or opening the same address on another machine.
 
 ![The list and status line after a comment is submitted](../../images/16-proto-submitted.png)
 
@@ -43,9 +43,9 @@ You can leave several comments in a row on the same page, each one a round of cl
 
 The panel starts in **browse mode**, so the page's own buttons, links, and forms work normally. To start annotating, click the "Annotate mode" button in the panel's title bar; from then on every click is intercepted by the annotator for picking regions and the page itself cannot be clicked. Click once more (the button now reads "Browse mode") and the page becomes clickable again. The "—" in the title bar collapses the panel so it stays out of your way.
 
-### UI debug channel only: editing and deleting submitted comments
+### Editing and deleting submitted comments (both channels)
 
-On the fenix-ui-debug channel the panel's list is titled "Submitted feedback (editable / deletable)", and each comment has "Edit" and "Delete" buttons. "Edit" only changes the comment text and leaves the anchor and round untouched, and the list item is marked edited; "Delete" removes it after confirmation, and the server is kept in sync. The list shows only the current round's comments, including those you submitted on other pages; comments from an earlier round are archived automatically when the next round starts, so they leave the list but are never deleted. The prototype channel's list, by contrast, is an in-memory state for this session without edit or delete; submitting a new comment on the same region overwrites the wording, and an earlier comment that failed to deliver is removed automatically once a retry succeeds.
+On both channels the panel's list is titled "Submitted feedback (editable / deletable)", and each comment has "Edit" and "Delete" buttons; the same annotator and the same server endpoints back both. "Edit" only changes the comment text and leaves the anchor and round untouched, and the list item is marked edited; "Delete" removes it after confirmation, and the server is kept in sync. On the UI debug channel the list shows only the current round's comments, including those you submitted on other pages, and comments from an earlier round are archived automatically when the next round starts, so they leave the list but are never deleted; on the prototype channel the list shows every comment on the SPEC, including earlier rounds, with the round number on each entry, and the agent works through them before the next round starts. An earlier comment that failed to deliver is removed automatically once a retry succeeds.
 
 ## The prototype annotation loop
 

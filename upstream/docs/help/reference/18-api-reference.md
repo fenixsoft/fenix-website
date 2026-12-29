@@ -206,12 +206,12 @@
 
 | 方法 | 路径 | 参数 | 说明与关键响应码 |
 | --- | --- | --- | --- |
-| POST | `/api/proto/<project>/<spec>/feedback` | body：批注数据 | 原型批注落盘（fenix-prototype 通道，见[界面批注](../guides/16-prototype-annotation.md)） |
-| GET | `/api/proto/<project>/<spec>/feedback` | — | 批注列表读取 |
-| DELETE | `/api/proto/<project>/<spec>/feedback` | — | 清除批注 |
-| POST | `/api/uidebug/<host>/<path>/feedback` | body：批注数据 | 界面调试批注落盘（fenix-ui-debug 通道） |
-| GET | `/api/uidebug/<host>/<path>/feedback` | — | 批注列表读取 |
-| DELETE | `/api/uidebug/<host>/<path>/feedback` | — | 清除批注 |
+| POST | `/api/proto/<project>/<spec>/feedback` | body：批注数据 | 追加批注并补发 id（fenix-prototype 通道，见[界面批注](../guides/16-prototype-annotation.md)） |
+| GET | `/api/proto/<project>/<spec>/feedback` | — | 批注列表（历史无 id 条目惰性补发 id） |
+| DELETE | `/api/proto/<project>/<spec>/feedback` | — | 按 id 删单条批注（`?id=`） |
+| POST | `/api/uidebug/<host>/<path>/feedback` | body：批注数据 | 追加批注并补发 id（fenix-ui-debug 通道） |
+| GET | `/api/uidebug/<host>/<path>/feedback` | — | 批注列表（历史无 id 条目惰性补发 id） |
+| DELETE | `/api/uidebug/<host>/<path>/feedback` | — | 按 id 删单条批注（`?id=`） |
 
 ## 其他
 
