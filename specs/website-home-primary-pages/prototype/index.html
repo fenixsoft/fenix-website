@@ -256,6 +256,8 @@ footer li{margin-bottom:.55rem}
 footer li a{font-size:.875rem;color:var(--color-dark-muted);transition:color .18s}
 footer li a:hover{color:#fff}
 footer .base{margin-top:clamp(2.5rem,5vw,3.5rem);padding-top:1.4rem;border-top:1px solid var(--color-dark-line);display:flex;flex-wrap:wrap;gap:.8rem 2rem;justify-content:space-between;font-family:var(--font-mono);font-size:.625rem;letter-spacing:.06em;text-transform:uppercase;color:var(--color-dark-muted-2)}
+.base .icp{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .18s var(--ease)}
+.base .icp:hover{color:var(--color-dark-muted);border-bottom-color:var(--color-dark-muted)}
 
 /* ============ lightbox ============ */
 .lb{position:fixed;inset:0;z-index:300;background:rgba(17,20,24,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem;padding:clamp(1.2rem,5vw,4rem)}
@@ -772,7 +774,7 @@ body.sdlc-fs .lb{z-index:1100!important}
             <a class="more" href="why.html" style="margin-top:1.1rem"><span data-i18n="p1.link">阅读：Fenix 的使用场景</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
           </div>
           <figure class="fig diagram rv" data-proto-id="home-problem-fig">
-            <div class="imgwrap"><img src="assets/home-problem-premise.png" alt="前提反转示意图：上图一个下午里 AI 生成只占一小段，其余是等待与审查；下图传统 SDLC 按周计的构建被压缩为几小时，规划、设计、测试、部署成为新瓶颈，中间留下省下的时间的空洞" loading="lazy" data-lb="p1.figcap"></div>
+            <div class="imgwrap"><img src="assets/home-problem-premise.png" alt="前提反转示意图：上图一个下午里 AI 生成只占一小段，其余是等待与审查；下图传统 SDLC 按周计的构建被压缩为几小时，规划、设计、测试、部署成为新瓶颈，中间留下省下的时间的空洞" loading="lazy" data-lb="p1.figcap" data-i18n-src="assets/home-problem-premise.png|assets/home-problem-premise-en.png" data-i18n-alt="p1.figalt"></div>
             <div class="figcap"><span data-i18n="p1.figcap">FIG. 2 / 前提反转：AI 只压缩了构建，交接、审查、审批与部署原封不动</span><span data-i18n="fig.zoom">点击</span></div>
           </figure>
         </div>
@@ -1219,6 +1221,7 @@ body.sdlc-fs .lb{z-index:1100!important}
     </div>
     <div class="base" data-proto-id="home-footer-legal">
       <span data-i18n="footer.legal">© 2026 Fenix Harness · Fenix Loop Engineering Framework</span>
+      <span><a class="icp" href="http://beian.miit.gov.cn" rel="noopener noreferrer">粤 ICP 备 18088957 号</a></span>
       <span data-i18n="footer.dogfood">Fenix 由 Fenix 自动开发，本站亦然</span>
     </div>
   </div>
@@ -1243,6 +1246,8 @@ body.sdlc-fs .lb{z-index:1100!important}
 /* ============ i18n ============ */
 window.PROTO_I18N = {
   "zh": {
+    "footer.icp": "粤 ICP 备 18088957 号",
+    "p1.figalt": "前提反转示意图：上图一个下午里 AI 生成只占一小段，其余是等待与审查；下图传统 SDLC 按周计的构建被压缩为几小时，规划、设计、测试、部署成为新瓶颈，中间留下省下的时间的空洞",
     "sdlc.o.hk": "OVERVIEW · 五步闭环",
     "sdlc.o.title": "从用户意图到可上线生产的软件制品",
     "sdlc.o.lede": "Fenix 是一套 AI 软件工厂，把软件开发建模为一条可回放的闭环：需求、设计、实现、测试、验收五步均由 AI 自动推进。质量门禁在任何一步发现缺陷，都沿打回环回到实现重做，最终产生稳定的生产制品。",
@@ -1845,6 +1850,8 @@ window.PROTO_I18N = {
     "p4.c3.link": "阅读文档 →"
   },
   "en": {
+    "footer.icp": "粤 ICP 备 18088957 号",
+    "p1.figalt": "The inverted premise: top, AI writing is only a small slice of one afternoon, the rest is waiting and review; bottom, the weeks-long build of a traditional SDLC is compressed to hours while planning, design, testing and deployment become the new bottleneck, leaving a hollow where the saved time went",
     "sdlc.o.hk": "OVERVIEW · FIVE-STEP LOOP",
     "sdlc.o.title": "From user intent to a production-ready software artifact",
     "sdlc.o.lede": "Fenix is an AI software factory that models development as a replayable loop: specify, design, implement, test and accept, all five steps driven by AI. Whenever a quality gate finds a defect it is sent back to implementation, and what comes out is a stable production artifact.",
@@ -2468,6 +2475,9 @@ window.PROTO_I18N = {
       if(k in d) el.innerHTML=d[k];
     });
     document.querySelectorAll('[data-i18n-href]').forEach(function(el){var parts=(el.getAttribute('data-i18n-href')||'').split('|');el.setAttribute('href',lang==='en'?(parts[1]||parts[0]):parts[0]);});
+    /* 语言相关图片：data-i18n-src（值形如 zh 路径 | en 路径）切 src；data-i18n-alt（字典键）切 alt */
+    document.querySelectorAll('[data-i18n-src]').forEach(function(el){var parts=(el.getAttribute('data-i18n-src')||'').split('|');el.setAttribute('src',lang==='en'?(parts[1]||parts[0]):parts[0]);});
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){var v=pickText(lang,el.getAttribute('data-i18n-alt'));if(v!==null)el.setAttribute('alt',v);});
     var titleKey=document.documentElement.getAttribute('data-title-key')||'title';
     var tv=pickText(lang,titleKey);
     if(tv!==null) document.title=tv;

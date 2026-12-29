@@ -94,6 +94,7 @@ EXPECTED_ASSETS = [
     "dash-spec-bugs.png", "proto-annotate.png",
     # 01 · 问题配图：前提反转精简版（源 SVG 见 prototype/generator/problem-fig，栅格化 2400×1350）
     "home-problem-premise.png",
+    "home-problem-premise-en.png",   # 英文版（data-i18n-src 随语言切换）
 ]
 
 # i18n 字典中文档卡键形如 d01-quick-start.t / d15.d / dreadme.t；分组标签键 grp.<key>.t
@@ -1365,7 +1366,7 @@ def inject_releases(html: str) -> str:
 
 # ============================================================ 6. verify + smoke
 # 资源引用：src/href；data-i18n-href（语言跟随链接，"zh目标|en目标"）两段都校验存在
-REF_RE = re.compile(r'(?:src|href)="([^"]+)"|data-i18n-href="([^"|]+)\|([^"]+)"')
+REF_RE = re.compile(r'(?:src|href)="([^"]+)"|data-i18n-(?:href|src)="([^"|]+)\|([^"]+)"')   # 双路径属性（href / src）两段都校验
 _RAW_MD_IMG_RE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 # 连续截图图库产物：列数变量 + 卡身序列（卡内不嵌套 figure，非贪婪到首个 </figure> 即一卡）
 _GALLERY_RE = re.compile(

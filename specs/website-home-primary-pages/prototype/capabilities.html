@@ -251,6 +251,8 @@ footer li{margin-bottom:.55rem}
 footer li a{font-size:.875rem;color:var(--color-dark-muted);transition:color .18s}
 footer li a:hover{color:#fff}
 footer .base{margin-top:clamp(2.5rem,5vw,3.5rem);padding-top:1.4rem;border-top:1px solid var(--color-dark-line);display:flex;flex-wrap:wrap;gap:.8rem 2rem;justify-content:space-between;font-family:var(--font-mono);font-size:.625rem;letter-spacing:.06em;text-transform:uppercase;color:var(--color-dark-muted-2)}
+.base .icp{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .18s var(--ease)}
+.base .icp:hover{color:var(--color-dark-muted);border-bottom-color:var(--color-dark-muted)}
 
 /* ============ lightbox ============ */
 .lb{position:fixed;inset:0;z-index:300;background:rgba(17,20,24,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem;padding:clamp(1.2rem,5vw,4rem)}
@@ -962,6 +964,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
     </div>
     <div class="base" data-proto-id="capabilities-footer-legal">
       <span data-i18n="footer.legal">© 2026 Fenix Harness · Fenix Loop Engineering Framework</span>
+      <span><a class="icp" href="http://beian.miit.gov.cn" rel="noopener noreferrer">粤 ICP 备 18088957 号</a></span>
       <span data-i18n="footer.dogfood">Fenix 由 Fenix 自动开发，本站亦然</span>
     </div>
   </div>
@@ -985,7 +988,7 @@ figure.fig .figcap span[data-i18n="fig.zoom"]:hover{color:var(--color-blue);bord
 <script>
 /* ============ i18n ============ */
 window.PROTO_I18N = {
-  "zh": {
+  "zh": {"footer.icp": "粤 ICP 备 18088957 号", 
     "a11y.skip": "跳到主内容",
     "nav.home": "首页",
     "nav.quick": "快速开始",
@@ -1198,7 +1201,7 @@ window.PROTO_I18N = {
     "banner.mock": "仿样原型 · 视觉参照、无约束力",
     "banner.note": " · 第三轮修订预览 · 未重新批准前不构成 UI 真相源"
   },
-  "en": {
+  "en": {"footer.icp": "粤 ICP 备 18088957 号", 
     "a11y.skip": "Skip to content",
     "nav.home": "Home",
     "nav.quick": "Quick Start",
@@ -1464,6 +1467,9 @@ window.PROTO_I18N = {
       if(k in d) el.innerHTML=d[k];
     });
     document.querySelectorAll('[data-i18n-href]').forEach(function(el){var parts=(el.getAttribute('data-i18n-href')||'').split('|');el.setAttribute('href',lang==='en'?(parts[1]||parts[0]):parts[0]);});
+    /* 语言相关图片：data-i18n-src（值形如 zh 路径 | en 路径）切 src；data-i18n-alt（字典键）切 alt */
+    document.querySelectorAll('[data-i18n-src]').forEach(function(el){var parts=(el.getAttribute('data-i18n-src')||'').split('|');el.setAttribute('src',lang==='en'?(parts[1]||parts[0]):parts[0]);});
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){var v=pickText(lang,el.getAttribute('data-i18n-alt'));if(v!==null)el.setAttribute('alt',v);});
     var titleKey=document.documentElement.getAttribute('data-title-key')||'title';
     var tv=pickText(lang,titleKey);
     if(tv!==null) document.title=tv;
