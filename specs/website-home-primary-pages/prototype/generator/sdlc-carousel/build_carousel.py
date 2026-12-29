@@ -369,7 +369,7 @@ def svg_s2():
     s.chip("sdlc.s2.pr2", L("浏览器批注 · 迭代", "annotate · iterate"), 278, R2 + 98, 176, 26)
     s.add(arrow(366, R2 + 124, 366, R2 + 138, "e"))
     s.chip("sdlc.s2.pr3", L("认可 → 回填 SPEC", "approved → back into SPEC"), 278, R2 + 138, 176, 26, "node", "s")
-    s.text("sdlc.s2.pn", L("原型入库 = UI 真相源", "the prototype becomes the UI source of truth"), 278, R2 + R2H - 14, "s")
+    s.text("sdlc.s2.pn", L("原型入库 = UI 真相源", "prototype = UI truth"), 278, R2 + R2H - 14, "s")
     return s.render()
 
 # ================================================================== STEP 03
@@ -806,7 +806,7 @@ def build_html():
         + E("b", "sdlc.top.k", L("FENIX SDLC LOOP · 五步闭环 · 从意图到软件制品", "FENIX SDLC LOOP · FIVE STEPS · INTENT TO ARTIFACT"))
         + '<span class="sdlc-top-r"><span class="sdlc-live"><i class="dot"></i>LIVE</span>'
         + '<button class="sdlc-btn sdlc-btn-sm" type="button" data-sdlc-fs data-sdlc-k="sdlc.ctrl.fs" aria-pressed="false"><span class="ic-max">' + i_max + '</span><span class="ic-min">' + i_min + '</span></button></span></div>'
-        f'<div class="sdlc-viewport" data-proto-id="home-sdlc-carousel-stage"><div class="sdlc-stage">'
+        f'<div class="sdlc-viewport" data-proto-id="home-sdlc-carousel-stage"><div class="sdlc-stage"><button class="sdlc-restore" type="button" data-sdlc-restore data-sdlc-k="sdlc.ctrl.restore" aria-label="退出全屏" title="退出全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>'
         f'<div class="sdlc-segs" aria-hidden="true">{segs}</div>'
         f'<div class="sdlc-track">{"".join(slides)}</div></div></div>'
         + ctrl + '</figure>')
@@ -904,6 +904,11 @@ body.sdlc-fs .lb{z-index:1100!important}
 .sdlc:fullscreen .sdlc-top,.sdlc:fullscreen .sdlc-ctrl,.sdlc.fs .sdlc-top,.sdlc.fs .sdlc-ctrl{display:none}
 .sdlc:fullscreen .sdlc-viewport,.sdlc.fs .sdlc-viewport{width:var(--fsw,100vw);height:var(--fsh,56.25vw)}
 .sdlc:fullscreen .sdlc-stage,.sdlc.fs .sdlc-stage{width:1280px;height:720px;aspect-ratio:auto;transform:scale(var(--fsz,1));transform-origin:top left}
+/* PPT 模式右上角「退出全屏」：纯图标，仅全屏时显示 */
+.sdlc-restore{display:none;position:absolute;top:14px;right:14px;z-index:4;width:34px;height:34px;align-items:center;justify-content:center;border:1px solid var(--color-line-2);border-radius:var(--radius);background:rgba(255,255,255,.92);color:var(--color-ink);cursor:pointer;padding:0}
+.sdlc-restore svg{width:16px;height:16px}
+.sdlc-restore:hover{border-color:var(--color-ink)}
+.sdlc:fullscreen .sdlc-restore,.sdlc.fs .sdlc-restore{display:inline-flex}
 .sdlc-btn .ic-play{display:none}
 .sdlc-btn[aria-pressed="true"] .ic-play{display:inline-flex}
 .sdlc-btn[aria-pressed="true"] .ic-pause{display:none}
@@ -1034,7 +1039,7 @@ JS = r"""
     var d=dict(), n=i+1, t=slides.length;
     root.setAttribute('aria-label', d['sdlc.a11y.region']||'Fenix SDLC loop');
     slides.forEach(function(s,k){ s.setAttribute('aria-label', (d['sdlc.a11y.slide']||'Slide {n} of {t}').replace('{n}',k+1).replace('{t}',t)); });
-    [prev,next,pp,root.querySelector('[data-sdlc-fs]')].forEach(function(b){ if(!b) return; var k=b.getAttribute('data-sdlk')||b.getAttribute('data-sdlc-k'); if(k&&d[k]){ b.setAttribute('aria-label',d[k]); b.title=d[k]; } });
+    [prev,next,pp,root.querySelector('[data-sdlc-fs]'),root.querySelector('[data-sdlc-restore]')].forEach(function(b){ if(!b) return; var k=b.getAttribute('data-sdlk')||b.getAttribute('data-sdlc-k'); if(k&&d[k]){ b.setAttribute('aria-label',d[k]); b.title=d[k]; } });
     if(pp) pp.setAttribute('aria-pressed', userPaused?'true':'false');
     if(cap) cap.textContent=tabs[i]?tabs[i].textContent.trim():'';
   }
@@ -1071,6 +1076,9 @@ JS = r"""
   function fsExit(){ if(document.fullscreenElement===root){ if(document.exitFullscreen) document.exitFullscreen(); } else { root.classList.remove('fs'); document.body.classList.remove('sdlc-fs'); document.documentElement.style.overflow=''; } fsSync(); }
   function fsEnterFallback(){ root.classList.add('fs'); document.body.classList.add('sdlc-fs'); document.documentElement.style.overflow='hidden'; fsFit(); fsSync(); }
   function fsSync(){ if(fsBtn) fsBtn.setAttribute('aria-pressed', fsOn()?'true':'false'); }
+  var fsRestoreBtn=root.querySelector('[data-sdlc-restore]');
+  function fsExitAll(){ if(!document.fullscreenElement||!document.exitFullscreen){ fsExit(); return; } fsRestoring=true; var first=document.exitFullscreen(); var step2=function(){ if(document.fullscreenElement&&document.exitFullscreen){ document.exitFullscreen(); } else { fsRestoring=false; fsSync(); } }; if(first&&first.then) first.then(function(){ setTimeout(step2,0); }); else setTimeout(step2,0); }
+  if(fsRestoreBtn) fsRestoreBtn.addEventListener('click',function(e){ e.stopPropagation(); fsExitAll(); });
   if(fsBtn) fsBtn.addEventListener('click',function(){ if(fsOn()){ fsExit(); return; } if(root.requestFullscreen){ var pr=root.requestFullscreen(); if(pr&&pr.catch) pr.catch(function(){ fsEnterFallback(); }); } else fsEnterFallback(); });
   document.addEventListener('fullscreenchange',function(){ fsFit(); fsSync(); });
   window.addEventListener('resize',fsFit);
@@ -1117,6 +1125,7 @@ A11Y = {
     "sdlc.ctrl.next": L("下一页", "Next slide"),
     "sdlc.ctrl.play": L("暂停 / 继续自动播放", "Pause / resume autoplay"),
     "sdlc.ctrl.fs": L("全屏播放（← → 或滚轮翻页，Esc 退出）", "Play fullscreen (← → or wheel to flip, Esc to exit)"),
+    "sdlc.ctrl.restore": L("退出全屏", "Exit fullscreen"),
 }
 
 
