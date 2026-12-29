@@ -262,13 +262,18 @@ footer .base{margin-top:clamp(2.5rem,5vw,3.5rem);padding-top:1.4rem;border-top:1
 .lb .frame.dragging{cursor:grabbing}
 .lb img{max-width:none;max-height:none;width:auto;height:auto;display:block;transform-origin:0 0;user-select:none;-webkit-user-drag:none;border:1px solid var(--dark-line);background:var(--dark);transition:transform .12s ease}
 .lb .frame.dragging img,.lb .frame.wheeling img{transition:none}
-.lb .bar{display:flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;color:var(--muted-2)}
-.lb .bar button{color:var(--muted-2);border:1px solid var(--color-dark-line);border-radius:var(--radius);padding:.35rem .6rem;background:transparent;cursor:pointer;font:inherit;letter-spacing:inherit}
+.lb .bar{display:flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.06em;color:var(--color-dark-muted)}
+.lb .bar button{color:var(--color-dark-muted);border:1px solid var(--color-dark-line);border-radius:var(--radius);padding:.35rem .6rem;background:transparent;cursor:pointer;font:inherit;letter-spacing:inherit}
 .lb .bar button:hover{color:#fff;border-color:var(--muted-2)}
 .lb .bar .zoom{min-width:4.5em;text-align:center}
 .lb .hint{color:var(--muted-2);opacity:.75}
 .lb .cap{font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--color-dark-muted)}
-.lb .close{position:absolute;top:1.2rem;right:1.4rem;color:var(--color-dark-muted);border:1px solid var(--color-dark-line);border-radius:var(--radius);padding:.45rem .7rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase}
+.lb-acts{position:absolute;top:1.2rem;right:1.4rem;display:flex;align-items:center;gap:.5rem;z-index:2}
+.lb .close,.lb .restore{color:var(--color-dark-muted);border:1px solid var(--color-dark-line);border-radius:var(--radius);padding:.45rem .7rem;font-family:var(--font-mono);font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;background:transparent}
+.lb .close:hover,.lb .restore:hover{color:#fff;border-color:var(--color-dark-muted)}
+.lb .restore{display:none;width:34px;height:30px;padding:0;align-items:center;justify-content:center}
+.lb .restore svg{width:15px;height:15px}
+.lb .restore.show{display:inline-flex}
 .lb .close:hover{color:#fff;border-color:var(--color-dark-muted)}
 
 /* reveal */
@@ -1218,7 +1223,7 @@ body.sdlc-fs .lb{z-index:1100!important}
 
 <!-- lightbox -->
 <div class="lb card-shot" id="lb" role="dialog" aria-modal="true" aria-label="image viewer">
-  <button class="close" type="button" id="lbClose" data-i18n="fig.close">关闭 ESC</button>
+  <div class="lb-acts"><button class="restore" type="button" id="lbRestore" aria-label="退出全屏" title="退出全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button><button class="close" type="button" id="lbClose" data-i18n="fig.close">关闭 ESC</button></div>
   <div class="frame"><img id="lbImg" src="" alt="" draggable="false"></div>
   <div class="bar">
     <button type="button" id="lbZoomOut" aria-label="zoom out" data-i18n="fig.zoomOut">缩小</button>
@@ -2772,6 +2777,19 @@ window.PROTO_I18N = {
   // 灯箱 = 原图查看器：始终加载原图（无 srcset 缩放）；默认「适配视口」；滚轮缩放（0.1×–8×，以指针为中心）；
   // 双击在 适配 / 1:1 原始像素 间切换；拖拽平移；按钮 + / − / 0（0 = 适配）；Esc 关闭。
   var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cap=document.getElementById('lbCap');
+  var lbRestore=document.getElementById('lbRestore');
+  function syncRestore(){ if(lbRestore) lbRestore.classList.toggle('show', !!document.fullscreenElement); }
+  document.addEventListener('fullscreenchange',syncRestore);
+  // 退出全屏：浏览器会把全屏还给「上一个全屏元素」（PPT 模式下是轮播），所以需连退两层才真正回到页面；
+  // 退出期间灯箱保持打开，由轮播的 handoff 逻辑在灯箱关闭时不再抢回全屏（lbOwnsFs 置回 false 并标记）。
+  if(lbRestore) lbRestore.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(!document.fullscreenElement||!document.exitFullscreen) return;
+    if(window.__sdlcFsRestoreLock) window.__sdlcFsRestoreLock();
+    var first=document.exitFullscreen();
+    var step2=function(){ if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen(); };
+    if(first&&first.then) first.then(function(){ setTimeout(step2,0); }); else setTimeout(step2,0);
+  });
   var frame=lb&&lb.querySelector('.frame'),zoomEl=document.getElementById('lbZoom'),hintEl=document.getElementById('lbHint');
   var scale=1,minScale=.1,maxScale=8,tx=0,ty=0,fitScale=1,natural=[0,0];
   function vp(){return [frame.clientWidth-16,frame.clientHeight-16];}
@@ -2779,6 +2797,7 @@ window.PROTO_I18N = {
   function fit(){var w=natural[0],h=natural[1];if(!w||!h)return;var v=vp();fitScale=Math.min(v[0]/w,v[1]/h,1);scale=fitScale;tx=(v[0]-w*scale)/2+8;ty=(v[1]-h*scale)/2+8;apply();}
   function zoomAt(cx,cy,f){var ns=Math.min(maxScale,Math.max(minScale,scale*f));f=ns/scale;tx=cx-(cx-tx)*f;ty=cy-(cy-ty)*f;scale=ns;apply();}
   function open(im){
+    if(window.__sdlcCarouselPause)window.__sdlcCarouselPause();
     img.onload=function(){natural=[img.naturalWidth,img.naturalHeight];fit();if(hintEl&&natural[0])hintEl.setAttribute('data-size',natural[0]+'×'+natural[1]);};
     img.src=im.src;img.alt=im.alt;
     var k=im.getAttribute('data-lb'),lang=window.__lang||'zh',d=(window.PROTO_I18N||{})[lang]||{};
@@ -2801,10 +2820,11 @@ window.PROTO_I18N = {
   if(zin)zin.addEventListener('click',function(){var v=vp();zoomAt(v[0]/2,v[1]/2,1.25);});
   if(zout)zout.addEventListener('click',function(){var v=vp();zoomAt(v[0]/2,v[1]/2,1/1.25);});
   if(zfit)zfit.addEventListener('click',fit);
-  function close(){lb.classList.remove('on');img.removeAttribute('src');}
+  function close(){lb.classList.remove('on');img.removeAttribute('src');syncRestore();if(window.__sdlcCarouselResume)window.__sdlcCarouselResume();}
   document.getElementById('lbClose').addEventListener('click',close);
-  // 点击空白（frame 内但不在图上且未拖拽）关闭；图片上的点击不关闭
+  // 点击空白关闭：frame 内空白（原逻辑）+ 任何黑色背景区域（#lb 自身）均可关闭；图 / 按钮 / 工具栏上的点击不关闭
   frame.addEventListener('click',function(e){var g=drag||lastGesture;lastGesture=null;if(e.target===frame&&(!g||!g.moved)&&!(g&&g.onImg))close();});
+  lb.addEventListener('click',function(e){ if(e.target!==lb) return; var g=drag||lastGesture; lastGesture=null; if(g&&g.moved) return; close(); });
   document.addEventListener('keydown',function(e){
     if(!lb.classList.contains('on'))return;
     if(e.key==='Escape')close();
@@ -2909,26 +2929,32 @@ window.PROTO_I18N = {
   document.addEventListener('fullscreenchange',function(){ fsFit(); fsSync(); });
   window.addEventListener('resize',fsFit);
   /* image lightbox while in PPT mode: hand the fullscreen layer to the lightbox, take it back when it closes */
-  var lb=document.getElementById('lb'), lbOwnsFs=false;
+  var lb=document.getElementById('lb'), lbOwnsFs=false, fsRestoring=false;
+  window.__sdlcFsRestoreLock=function(){ fsRestoring=true; };
   if(lb){
     new MutationObserver(function(){
       var on=lb.classList.contains('on');
-      if(on && !lbOwnsFs && (fsOn() || root.classList.contains('fs'))){
+      if(on && !lbOwnsFs && !fsRestoring && (fsOn() || root.classList.contains('fs'))){
         lbOwnsFs=true;
         if(document.fullscreenElement===root && lb.requestFullscreen){ var pr=lb.requestFullscreen(); if(pr&&pr.catch) pr.catch(function(){ lbOwnsFs=false; }); }
-      } else if(!on && lbOwnsFs){
+      } else if(!on){ fsRestoring=false; if(lbOwnsFs){
         lbOwnsFs=false;
         if(document.fullscreenElement===lb){
           if(root.requestFullscreen){ var pr2=root.requestFullscreen(); if(pr2&&pr2.catch) pr2.catch(function(){ if(document.exitFullscreen) document.exitFullscreen(); }); }
           else if(document.exitFullscreen){ document.exitFullscreen(); }
         }
         fsFit(); fsSync();
-      }
+      } }
     }).observe(lb,{attributes:true,attributeFilter:['class']});
   }
   var wl=0; root.addEventListener('wheel',function(e){ if(!fsOn()) return; e.preventDefault(); var now=Date.now(); if(now-wl<500||Math.abs(e.deltaY)<12) return; wl=now; go(i+(e.deltaY>0?1:-1),true); },{passive:false});
   var sx=null; root.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch') sx=e.clientX; },{passive:true});
   root.addEventListener('pointerup',function(e){ if(sx===null) return; var dx=e.clientX-sx; sx=null; if(Math.abs(dx)>40) go(i+(dx<0?1:-1),true); },{passive:true});
+  /* hooks for the image lightbox: pause autoplay while an image is open, resume after it closes */
+  var lbHold=false;
+  window.__sdlcCarouselPause=function(){ lbHold=true; pause(false); };
+  window.__sdlcCarouselResume=function(){ lbHold=false; resume(); };
+  var _active=active; active=function(){ return !lbHold && _active(); };
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting; root.classList.toggle('is-live',root.classList.contains('is-live')||inView); if(inView) resume(); else pause(false); }); },{threshold:.15}).observe(root);
   } else { inView=true; root.classList.add('is-live'); }

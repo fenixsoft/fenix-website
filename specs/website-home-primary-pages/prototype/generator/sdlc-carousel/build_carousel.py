@@ -1095,6 +1095,11 @@ JS = r"""
   var wl=0; root.addEventListener('wheel',function(e){ if(!fsOn()) return; e.preventDefault(); var now=Date.now(); if(now-wl<500||Math.abs(e.deltaY)<12) return; wl=now; go(i+(e.deltaY>0?1:-1),true); },{passive:false});
   var sx=null; root.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch') sx=e.clientX; },{passive:true});
   root.addEventListener('pointerup',function(e){ if(sx===null) return; var dx=e.clientX-sx; sx=null; if(Math.abs(dx)>40) go(i+(dx<0?1:-1),true); },{passive:true});
+  /* hooks for the image lightbox: pause autoplay while an image is open, resume after it closes */
+  var lbHold=false;
+  window.__sdlcCarouselPause=function(){ lbHold=true; pause(false); };
+  window.__sdlcCarouselResume=function(){ lbHold=false; resume(); };
+  var _active=active; active=function(){ return !lbHold && _active(); };
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting; root.classList.toggle('is-live',root.classList.contains('is-live')||inView); if(inView) resume(); else pause(false); }); },{threshold:.15}).observe(root);
   } else { inView=true; root.classList.add('is-live'); }
