@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Helvetica, Arial, sans-serif">
+  <style>
+    .t { fill: #111827; }
+    .g { fill: #6B7280; }
+    .box { fill: #F9FAFB; stroke: #9CA3AF; stroke-width: 1; }
+    .det { fill: #E0F2FE; stroke: #0E7490; stroke-width: 1; }
+    .human { fill: #FEF3C7; stroke: #B45309; stroke-width: 1; }
+    .arrow { fill: none; stroke: #6B7280; stroke-width: 1.5; }
+    .loop { fill: none; stroke: #B45309; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="a1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6B7280"/></marker>
+    <marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B45309"/></marker>
+  </defs>
+  <rect width="960" height="430" fill="#FFFFFF"/>
+
+  <!-- LLM role note -->
+  <text x="30" y="34" font-size="12" class="g">LLM 在链上的位置：为场景出题（规划）、对失败归因（裁决）。判通过与门禁不交给它。</text>
+
+  <!-- top row: 5 boxes, w=160, gap=25, y=70 -->
+  <g>
+    <rect x="30" y="70" width="160" height="110" rx="8" class="box"/>
+    <text x="110" y="96" font-size="14" font-weight="700" text-anchor="middle" class="t">实现</text>
+    <text x="110" y="120" font-size="12" text-anchor="middle" class="g">在隔离 worktree 写代码</text>
+    <text x="110" y="140" font-size="12" text-anchor="middle" class="g">产出 diff 与结果文件</text>
+    <text x="110" y="160" font-size="12" text-anchor="middle" class="g">「做完了、测过了」</text>
+
+    <rect x="215" y="70" width="160" height="110" rx="8" class="box"/>
+    <text x="295" y="96" font-size="14" font-weight="700" text-anchor="middle" class="t">独立验证</text>
+    <text x="295" y="118" font-size="12" text-anchor="middle" class="g">输入只有 SPEC 与场景集</text>
+    <text x="295" y="136" font-size="12" text-anchor="middle" class="g">拿不到实现者的自述</text>
+    <text x="295" y="154" font-size="12" text-anchor="middle" class="g">必须真实运行</text>
+    <text x="295" y="170" font-size="12" text-anchor="middle" class="g">仅代码分析等于失败</text>
+
+    <rect x="400" y="70" width="160" height="110" rx="8" class="box"/>
+    <text x="480" y="96" font-size="14" font-weight="700" text-anchor="middle" class="t">证据</text>
+    <text x="480" y="120" font-size="12" text-anchor="middle" class="g">逐断言结果</text>
+    <text x="480" y="140" font-size="12" text-anchor="middle" class="g">截图 · 命令输出 · 响应体</text>
+    <text x="480" y="160" font-size="12" text-anchor="middle" class="g">谁跑的、哪个模型、花了多少</text>
+
+    <rect x="585" y="70" width="160" height="110" rx="8" class="det"/>
+    <text x="665" y="96" font-size="14" font-weight="700" text-anchor="middle" class="t">确定性门禁（零 LLM）</text>
+    <text x="665" y="120" font-size="12" text-anchor="middle" class="g">被测实例可达</text>
+    <text x="665" y="140" font-size="12" text-anchor="middle" class="g">报告完整</text>
+    <text x="665" y="160" font-size="12" text-anchor="middle" class="g">归因四选一，须附证据</text>
+
+    <rect x="770" y="70" width="160" height="110" rx="8" class="box"/>
+    <text x="850" y="96" font-size="14" font-weight="700" text-anchor="middle" class="t">裁决</text>
+    <text x="850" y="120" font-size="12" text-anchor="middle" class="g">verified</text>
+    <text x="850" y="140" font-size="12" text-anchor="middle" class="g">bug-found</text>
+    <text x="850" y="160" font-size="12" text-anchor="middle" class="g">环境类失败不判缺陷</text>
+  </g>
+  <g class="arrow">
+    <path d="M190 125 H213" marker-end="url(#a1)"/>
+    <path d="M375 125 H398" marker-end="url(#a1)"/>
+    <path d="M560 125 H583" marker-end="url(#a1)"/>
+    <path d="M745 125 H768" marker-end="url(#a1)"/>
+  </g>
+
+  <!-- verified branch: human approval -->
+  <path d="M850 180 V275 H643" class="arrow" marker-end="url(#a1)"/>
+  <text x="860" y="212" font-size="12" class="g">verified</text>
+  <rect x="380" y="240" width="260" height="70" rx="8" class="human"/>
+  <text x="510" y="266" font-size="14" font-weight="700" text-anchor="middle" class="t">人工批准，然后推送</text>
+  <text x="510" y="290" font-size="12" text-anchor="middle" class="g">唯一缺省人工门：审 SPEC 与差异，不逐行读</text>
+
+  <!-- bug-found branch: fix loop -->
+  <path d="M850 180 V355 H523" class="arrow" marker-end="url(#a1)"/>
+  <text x="860" y="300" font-size="12" class="g">bug-found</text>
+  <rect x="215" y="318" width="300" height="60" rx="8" class="box"/>
+  <text x="365" y="342" font-size="13" font-weight="700" text-anchor="middle" class="t">修复循环，带证据打回</text>
+  <text x="365" y="364" font-size="12" text-anchor="middle" class="g">同一缺陷连续 3 轮失败即停，转人工；不许删断言</text>
+  <path d="M215 348 H110 V182" class="loop" marker-end="url(#a2)"/>
+  <text x="30" y="300" font-size="12" class="g">回到实现</text>
+
+  <!-- side note -->
+  <text x="560" y="420" font-size="12" class="g">熔断的位置决定这条链是否可信：修复者不能修改判定自己的尺子。</text>
+</svg>

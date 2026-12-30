@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Helvetica, Arial, sans-serif">
+  <style>
+    .h { fill: #111827; font-weight: 700; }
+    .cell { fill: #E0F2FE; stroke: #0E7490; stroke-width: 1; }
+    .empty { fill: #F9FAFB; stroke: #E5E7EB; stroke-width: 1; }
+    .id { fill: #0C4A6E; font-weight: 700; font-size: 13px; }
+    .name { fill: #111827; font-size: 11.5px; }
+    .muted { fill: #9CA3AF; font-size: 12px; }
+  </style>
+  <rect width="960" height="440" fill="#FFFFFF"/>
+
+  <!-- column headers -->
+  <g font-size="13" text-anchor="middle" class="h">
+    <text x="180" y="52">工件与知识</text>
+    <text x="340" y="52">流程与交接</text>
+    <text x="500" y="52">人与认知</text>
+    <text x="660" y="52">治理与安全</text>
+    <text x="820" y="52">度量与反馈</text>
+  </g>
+  <line x1="100" y1="62" x2="900" y2="62" stroke="#D1D5DB"/>
+
+  <!-- row headers -->
+  <g font-size="14" class="h">
+    <text x="20" y="96">定义</text><text x="20" y="112" font-size="11" class="muted" font-weight="400">Plan / Design</text>
+    <text x="20" y="148">构建</text><text x="20" y="164" font-size="11" class="muted" font-weight="400">Build</text>
+    <text x="20" y="200">验证</text><text x="20" y="216" font-size="11" class="muted" font-weight="400">Test / Review</text>
+    <text x="20" y="252">交付</text><text x="20" y="268" font-size="11" class="muted" font-weight="400">Deploy</text>
+    <text x="20" y="304">运营</text><text x="20" y="320" font-size="11" class="muted" font-weight="400">Maintain</text>
+    <text x="20" y="356">横切</text><text x="20" y="372" font-size="11" class="muted" font-weight="400">人与组织</text>
+  </g>
+
+  <!-- grid: x0=100, col w=160; y0=70, row h=52 -->
+  <!-- row 1 定义 (y=70) -->
+  <rect x="100" y="70" width="160" height="52" class="cell"/>
+  <text x="108" y="90" class="id">D1</text><text x="108" y="108" class="name">模糊意图直达代码</text>
+  <rect x="260" y="70" width="160" height="52" class="cell"/>
+  <text x="268" y="90" class="id">D2</text><text x="268" y="108" class="name">串行交接的翻译损耗</text>
+  <rect x="420" y="70" width="160" height="52" class="empty"/>
+  <text x="500" y="100" text-anchor="middle" class="muted">归 X1</text>
+  <rect x="580" y="70" width="160" height="52" class="cell"/>
+  <text x="588" y="90" class="id">D3</text><text x="588" y="108" class="name">策略滞后</text>
+  <rect x="740" y="70" width="160" height="52" class="empty"/>
+  <text x="820" y="100" text-anchor="middle" class="muted">归 X2</text>
+
+  <!-- row 2 构建 (y=122) -->
+  <rect x="100" y="122" width="160" height="52" class="cell"/>
+  <text x="108" y="140" class="id">B1</text><text x="130" y="140" class="name">知识随会话归零</text>
+  <text x="108" y="160" class="id">B2</text><text x="130" y="160" class="name">计划只在脑海中</text>
+  <rect x="260" y="122" width="160" height="52" class="cell"/>
+  <text x="268" y="142" class="id">B3</text><text x="268" y="160" class="name">原型到生产的鸿沟</text>
+  <rect x="420" y="122" width="160" height="52" class="empty"/>
+  <text x="500" y="152" text-anchor="middle" class="muted">归 V1 / X3</text>
+  <rect x="580" y="122" width="160" height="52" class="empty"/>
+  <text x="660" y="152" text-anchor="middle" class="muted">归 P2</text>
+  <rect x="740" y="122" width="160" height="52" class="empty"/>
+
+  <!-- row 3 验证 (y=174) -->
+  <rect x="100" y="174" width="160" height="52" class="empty"/>
+  <text x="180" y="204" text-anchor="middle" class="muted">归 P2</text>
+  <rect x="260" y="174" width="160" height="52" class="cell"/>
+  <text x="268" y="194" class="id">V2</text><text x="268" y="212" class="name">审查被绕过</text>
+  <rect x="420" y="174" width="160" height="52" class="cell"/>
+  <text x="428" y="194" class="id">V1</text><text x="428" y="212" class="name">验证税</text>
+  <rect x="580" y="174" width="160" height="52" class="cell"/>
+  <text x="588" y="194" class="id">V3</text><text x="588" y="212" class="name">运动员也当裁判</text>
+  <rect x="740" y="174" width="160" height="52" class="empty"/>
+
+  <!-- row 4 交付 (y=226) -->
+  <rect x="100" y="226" width="160" height="52" class="empty"/>
+  <rect x="260" y="226" width="160" height="52" class="empty"/>
+  <rect x="420" y="226" width="160" height="52" class="empty"/>
+  <rect x="580" y="226" width="160" height="52" class="cell"/>
+  <text x="588" y="244" class="id">P1</text><text x="610" y="244" class="name">治理门按人速开合</text>
+  <text x="588" y="264" class="id">P2</text><text x="610" y="264" class="name">缺乏审计链</text>
+  <rect x="740" y="226" width="160" height="52" class="empty"/>
+
+  <!-- row 5 运营 (y=278) -->
+  <rect x="100" y="278" width="160" height="52" class="empty"/>
+  <rect x="260" y="278" width="160" height="52" class="empty"/>
+  <rect x="420" y="278" width="160" height="52" class="empty"/>
+  <rect x="580" y="278" width="160" height="52" class="empty"/>
+  <rect x="740" y="278" width="160" height="52" class="cell"/>
+  <text x="748" y="298" class="id">M1</text><text x="748" y="316" class="name">反馈不闭环</text>
+
+  <!-- row 6 横切 (y=330) -->
+  <rect x="100" y="330" width="160" height="52" class="empty"/>
+  <rect x="260" y="330" width="160" height="52" class="empty"/>
+  <rect x="420" y="330" width="160" height="52" class="cell"/>
+  <text x="428" y="348" class="id">X1</text><text x="450" y="348" class="name">角色没重定义</text>
+  <text x="428" y="368" class="id">X3</text><text x="450" y="368" class="name">工具蔓延与技能退化</text>
+  <rect x="580" y="330" width="160" height="52" class="empty"/>
+  <rect x="740" y="330" width="160" height="52" class="cell"/>
+  <text x="748" y="350" class="id">X2</text><text x="748" y="368" class="name">效率隐藏与虚荣指标</text>
+
+  <!-- legend -->
+  <rect x="100" y="404" width="14" height="14" class="cell"/>
+  <text x="120" y="416" font-size="12" class="g">问题格（15 个）</text>
+  <rect x="230" y="404" width="14" height="14" class="empty"/>
+  <text x="250" y="416" font-size="12" class="g">空格：写明该格的现象归入哪个问题，矩阵才算被检查过</text>
+</svg>

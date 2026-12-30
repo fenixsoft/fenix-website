@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="250" viewBox="0 0 960 250" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Helvetica, Arial, sans-serif">
+  <style>
+    .h { fill: #111827; font-weight: 700; }
+    .g { fill: #6B7280; }
+    .id { fill: #111827; font-weight: 700; font-size: 12px; }
+    .grp { fill: #6B7280; font-size: 12px; }
+    .full { fill: #0E7490; stroke: #0E7490; }
+    .part { fill: none; stroke: #0E7490; stroke-width: 1.5; }
+    .parth { fill: #0E7490; }
+    .none { fill: none; stroke: #9CA3AF; stroke-width: 1.5; }
+    .na { fill: #9CA3AF; font-size: 12px; }
+  </style>
+  <rect width="960" height="250" fill="#FFFFFF"/>
+
+  <!-- group headers -->
+  <g font-size="12" text-anchor="middle" class="grp">
+    <text x="194" y="24">定义</text>
+    <text x="362" y="24">构建</text>
+    <text x="530" y="24">验证</text>
+    <text x="698" y="24">交付与运营</text>
+    <text x="866" y="24">横切</text>
+  </g>
+  <g stroke="#E5E7EB">
+    <line x1="278" y1="32" x2="278" y2="212"/>
+    <line x1="446" y1="32" x2="446" y2="212"/>
+    <line x1="614" y1="32" x2="614" y2="212"/>
+    <line x1="782" y1="32" x2="782" y2="212"/>
+  </g>
+
+  <!-- ID header row: x0=110, w=56 -->
+  <g text-anchor="middle" class="id">
+    <text x="138" y="52">D1</text><text x="194" y="52">D2</text><text x="250" y="52">D3</text>
+    <text x="306" y="52">B1</text><text x="362" y="52">B2</text><text x="418" y="52">B3</text>
+    <text x="474" y="52">V1</text><text x="530" y="52">V2</text><text x="586" y="52">V3</text>
+    <text x="642" y="52">P1</text><text x="698" y="52">P2</text><text x="754" y="52">M1</text>
+    <text x="810" y="52">X1</text><text x="866" y="52">X2</text><text x="922" y="52">X3</text>
+  </g>
+  <line x1="110" y1="62" x2="950" y2="62" stroke="#D1D5DB"/>
+
+  <!-- row labels -->
+  <text x="20" y="98" font-size="13" class="h">氛围编程</text>
+  <text x="20" y="114" font-size="11" class="g">人发起，Agent 执行</text>
+  <text x="20" y="152" font-size="13" class="h">软件工厂</text>
+  <text x="20" y="168" font-size="11" class="g">daemon 编排，独立验证</text>
+
+  <!-- vibe coding row (cy=94): ◐ ◐ ○ ◐ ◐ ◐ ○ ○ ○ — ◐ ◐ ◐ ○ ○ -->
+  <g>
+    <circle cx="138" cy="94" r="8" class="part"/><path d="M138 86 A8 8 0 0 0 138 102 Z" class="parth"/>
+    <circle cx="194" cy="94" r="8" class="part"/><path d="M194 86 A8 8 0 0 0 194 102 Z" class="parth"/>
+    <circle cx="250" cy="94" r="8" class="none"/>
+    <circle cx="306" cy="94" r="8" class="part"/><path d="M306 86 A8 8 0 0 0 306 102 Z" class="parth"/>
+    <circle cx="362" cy="94" r="8" class="part"/><path d="M362 86 A8 8 0 0 0 362 102 Z" class="parth"/>
+    <circle cx="418" cy="94" r="8" class="part"/><path d="M418 86 A8 8 0 0 0 418 102 Z" class="parth"/>
+    <circle cx="474" cy="94" r="8" class="none"/>
+    <circle cx="530" cy="94" r="8" class="none"/>
+    <circle cx="586" cy="94" r="8" class="none"/>
+    <text x="642" y="98" text-anchor="middle" class="na">不适用</text>
+    <circle cx="698" cy="94" r="8" class="part"/><path d="M698 86 A8 8 0 0 0 698 102 Z" class="parth"/>
+    <circle cx="754" cy="94" r="8" class="part"/><path d="M754 86 A8 8 0 0 0 754 102 Z" class="parth"/>
+    <circle cx="810" cy="94" r="8" class="part"/><path d="M810 86 A8 8 0 0 0 810 102 Z" class="parth"/>
+    <circle cx="866" cy="94" r="8" class="none"/>
+    <circle cx="922" cy="94" r="8" class="none"/>
+  </g>
+
+  <!-- factory row (cy=148): ● ● ◐ ● ● ◐ ● ● ● ● ◐ ◐ ◐ ◐ ◐ -->
+  <g>
+    <circle cx="138" cy="148" r="8" class="full"/>
+    <circle cx="194" cy="148" r="8" class="full"/>
+    <circle cx="250" cy="148" r="8" class="part"/><path d="M250 140 A8 8 0 0 0 250 156 Z" class="parth"/>
+    <circle cx="306" cy="148" r="8" class="full"/>
+    <circle cx="362" cy="148" r="8" class="full"/>
+    <circle cx="418" cy="148" r="8" class="part"/><path d="M418 140 A8 8 0 0 0 418 156 Z" class="parth"/>
+    <circle cx="474" cy="148" r="8" class="full"/>
+    <circle cx="530" cy="148" r="8" class="full"/>
+    <circle cx="586" cy="148" r="8" class="full"/>
+    <circle cx="642" cy="148" r="8" class="full"/>
+    <circle cx="698" cy="148" r="8" class="part"/><path d="M698 140 A8 8 0 0 0 698 156 Z" class="parth"/>
+    <circle cx="754" cy="148" r="8" class="part"/><path d="M754 140 A8 8 0 0 0 754 156 Z" class="parth"/>
+    <circle cx="810" cy="148" r="8" class="part"/><path d="M810 140 A8 8 0 0 0 810 156 Z" class="parth"/>
+    <circle cx="866" cy="148" r="8" class="part"/><path d="M866 140 A8 8 0 0 0 866 156 Z" class="parth"/>
+    <circle cx="922" cy="148" r="8" class="part"/><path d="M922 140 A8 8 0 0 0 922 156 Z" class="parth"/>
+  </g>
+
+  <!-- counts -->
+  <text x="110" y="196" font-size="11" class="g">完整 0 · 部分 8 · 未覆盖 6 · 不适用 1</text>
+  <text x="110" y="212" font-size="11" class="g">完整 8 · 部分 7 · 未覆盖 0</text>
+
+  <!-- legend -->
+  <circle cx="120" cy="236" r="7" class="full"/><text x="132" y="240" font-size="12" class="g">完整覆盖</text>
+  <circle cx="210" cy="236" r="7" class="part"/><path d="M210 229 A7 7 0 0 0 210 243 Z" class="parth"/><text x="222" y="240" font-size="12" class="g">部分覆盖</text>
+  <circle cx="310" cy="236" r="7" class="none"/><text x="322" y="240" font-size="12" class="g">未覆盖</text>
+</svg>

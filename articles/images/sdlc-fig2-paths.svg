@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Helvetica, Arial, sans-serif">
+  <style>
+    .t { fill: #111827; }
+    .g { fill: #6B7280; }
+    .box { fill: #F9FAFB; stroke: #D1D5DB; stroke-width: 1; }
+    .prem { fill: #111827; }
+    .arrow { fill: none; stroke: #9CA3AF; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9CA3AF"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" fill="#FFFFFF"/>
+
+  <!-- premise -->
+  <rect x="30" y="150" width="210" height="120" rx="8" class="prem"/>
+  <text x="135" y="192" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">前提反转</text>
+  <text x="135" y="218" font-size="13" text-anchor="middle" fill="#E5E7EB">写代码的成本趋近于零</text>
+  <text x="135" y="240" font-size="13" text-anchor="middle" fill="#E5E7EB">「代码贵、人写、人懂」不再成立</text>
+
+  <!-- arrows -->
+  <path d="M240 210 C270 210 270 75 300 75" class="arrow" marker-end="url(#ah)"/>
+  <path d="M240 210 H300" class="arrow" marker-end="url(#ah)"/>
+  <path d="M240 210 C270 210 270 345 300 345" class="arrow" marker-end="url(#ah)"/>
+
+  <!-- A -->
+  <rect x="300" y="30" width="630" height="95" rx="8" class="box"/>
+  <text x="320" y="58" font-size="15" font-weight="700" class="t">A · 瓶颈迁移　基质：时间</text>
+  <text x="320" y="82" font-size="13" class="t">整条价值流的吞吐等于最慢环节。构建坍缩后，读、判、批、开会、交接这些人类速度的环节成为新约束。</text>
+  <text x="320" y="106" font-size="13" class="g">表现：等待刺眼、交接排队、委员会按周开会、审查队列堆积</text>
+
+  <!-- B -->
+  <rect x="300" y="163" width="630" height="95" rx="8" class="box"/>
+  <text x="320" y="191" font-size="15" font-weight="700" class="t">B · 理解赤字　基质：认知</text>
+  <text x="320" y="215" font-size="13" class="t">生成速度远超理解与验证的速度。局部正确的输出，人无法充分审，Agent 自己也无法充分验。</text>
+  <text x="320" y="239" font-size="13" class="g">表现：验证税、意图漂移、熵增、修一个坏三个</text>
+
+  <!-- C -->
+  <rect x="300" y="296" width="630" height="95" rx="8" class="box"/>
+  <text x="320" y="324" font-size="15" font-weight="700" class="t">C · 制度滞后　基质：组织</text>
+  <text x="320" y="348" font-size="13" class="t">工件、角色、治理、度量仍按人类速度的输出设计，个人提效到不了组织。</text>
+  <text x="320" y="372" font-size="13" class="g">表现：效率隐藏、虚荣指标、角色未重定义、治理门失配</text>
+
+  <!-- criterion -->
+  <text x="30" y="408" font-size="12" class="g">完备性判据：由「代码变便宜」引起的问题，必然落在时间、认知或组织三者之一；三者都不沾的，不是这个问题域的事。</text>
+</svg>
