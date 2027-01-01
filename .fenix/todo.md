@@ -417,7 +417,7 @@
 
 ### 可改进
 - **生效核查缺散件类归一白名单，已生效处置必误报升级**
-  - 自进化：问题成立 / 建议合理 / ✓ 值得立项 · 处理：待处理 · 删除：否
+  - 自进化：问题成立 / 建议合理 / ✓ 值得立项 · 处理：待处理 · 删除：是
   - 影响：复发敞口：凡散件收编类处置组（spec-less 信号，即无宿主 spec 的守护级信号，落盘 spec=None）进入孤儿收敛巡检且信号恰好未随处置回写，生效核查按现有证据家族必然查不到生效证据、必然 fail-closed（查不到证据宁可升级人工也不假闭环的保守取向）误发 critical 升级并悬挂待人工——本次实测代价 1 条 critical 告警加一次人工核查；本窗第 7 度处置组（记录 64e6ac90b51e，同为 resolved 终态）若同样出现回写缺失即复现同型误报。
   - 证据：源码级证据链（.fenix/core/admin_monitor.py）：孤儿处置生效核查 _orphan_group_effect_evidence（行 10762 起）取组 spec 用 _normalize_orphan_group_spec（仅归一 None↔"global" 两种空形态），处置组记录的 spec="fenixd-website"（项目名）被当具体 spec 名去 state_machine.read_one 查 STATE（框架规格状态账）——无此条目落空；证据家族③（STATE 旁证）以 sig_spec is None 为门被跳过；家族②（提交旁证）只认「提交消息含 spec 名的 merge commit 或归档收尾提交」，散件收编提交（消息形如「[fenix] admin: 提交主树散件 WIP…」）两者皆非；家族①（解冻族 Transition 留痕）与散件收编无关——四路全空，fail-closed 升级必然发生。对照面：同一项目名在关联信号查询侧 _orphan_signal_query_spec 已有 SPEC_LESS_STORED_SIGNAL_TYPES 白名单（docstring 明载 stray_wip 类信号落盘 spec=None，须宽口径归一 None 才能命中）。
   - 调查评估：暴露于孤儿处置收敛生效核查（evo-add-admin-orphan-disposition-effect-check 能力）对散件收编处置的首次实战。已核实事实：升级记录原文、处置组全部记录的 spec 字段取值、两条归一函数源码逐行读核、收编提交入库事实（git show）——根因单因可裁决：2026-10-24 事故修复（evo-fix-stray-escalation-evidence-budget 2.1/R3）给查询侧补了 SPEC_LESS 宽口径归一，但生效核查侧的 sig_spec 未同步该白名单，同一项目名在两条归一路径上语义分叉，查询能命中信号、核查却认不出处置。与存量工作关系：现有证据家族（解冻留痕/提交旁证/STATE 旁证）全部以「spec 名」为匹配锚点，而散件收编处置的真实生效形态是「信号清单文件集已入库、离开 git 脏集」，不在任何家族识别面内，属结构性证据面缺口而非数据异常；12-20 条目「升级告警缺宿主终态自动失效」治理的是升级记录不清对，与本条「升级误发出」互补。结论：源码级单因、修复面小（归一对齐+新增一个证据家族），未参与该时段的新 agent 可据此直接起草 SPEC 提案。
